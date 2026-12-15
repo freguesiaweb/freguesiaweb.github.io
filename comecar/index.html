@@ -859,6 +859,13 @@ html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
 /* no celular o P do topo sai um pouco mais largo na fonte pequena: o gorro anda um pouco para a direita para assentar igual */
 @media (max-width: 600px) { .eyebrow-pu .gorro { left: -.13em; } }
 
+/* /comecar: etiqueta de Natal na 1ª mensalidade dos cartões dos planos (mesma etiqueta da home) */
+.cp-etiqueta { display: none; }
+html[data-promo="natal"] .cp-extra { position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; padding: 12px 14px 12px 14px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(233,196,120,.35); }
+
+html[data-promo="natal"] .cp-extra .cp-etiqueta { --et: 118px; position: static; grid-column: 1; display: flex; align-items: center; justify-content: center; width: var(--et); aspect-ratio: 360 / 464; margin: -30px 0 -2px; padding: calc(var(--et) * .517) calc(var(--et) * .25) 0 calc(var(--et) * .2444); word-spacing: 100vw; background: url(/img/natal/etiqueta.webp) no-repeat center / contain; color: #fff6e6; text-align: center; font: 800 calc(var(--et) * .19) / .95 var(--font-display, "Bricolage Grotesque", system-ui, sans-serif); letter-spacing: -0.045em; rotate: -6deg; text-shadow: 0 1px 2px rgba(60,0,0,.5); filter: drop-shadow(0 8px 10px rgba(0,0,0,.4)); }
+html[data-promo="natal"] .cp-extra .cp-etiqueta::first-line { font-size: .58em; letter-spacing: 0; }
+
 </style>
 </head>
 <body>
@@ -900,7 +907,7 @@ html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
             <div class="cp-oferta-top"><span data-promo-nome>Promoção de fim de ano</span><b data-tempo>30:00</b></div>
             <p>Implantação de <s>R$ 647</s> por <strong>R$ 497</strong> e a 1ª mensalidade a R$ 9,90.</p>
           </div>
-          <div><h2>Quero meu <span class="pu-g">PlanUp</span></h2><p class="cp-sub">Leva 30 segundos. A gente te chama no WhatsApp e marca uma conversa rápida por vídeo.</p></div>
+          <div><h2>Quero meu <span class="pu-g"><span class="pu-p">P<span class="enfeite natal gorro" aria-hidden="true"></span></span>lanUp</span></h2><p class="cp-sub">Leva 30 segundos. A gente te chama no WhatsApp e marca uma conversa rápida por vídeo.</p></div>
           <form class="f-cadastro" novalidate data-origem="comecar">
   <div class="fc-campos">
     <label>Seu nome<input type="text" name="nome" autocomplete="name" placeholder="Como você se chama?" required maxlength="80"></label>
@@ -977,7 +984,7 @@ html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
           <li>Horário marcado duas vezes no caderno.</li>
           <li>Cliente esquece e falta.</li>
         </ul></div>
-        <div class="cp-lado pu-lado"><h3>Com o <span class="pu">Plan<i>Up</i></span></h3><ul>
+        <div class="cp-lado pu-lado"><h3>Com o <span class="pu"><span class="pu-p">P<span class="enfeite natal gorro" aria-hidden="true"></span></span>lan<i>Up</i></span></h3><ul>
           <li>O cliente marca sozinho, 24 horas por dia.</li>
           <li>Só aparece o horário que está livre.</li>
           <li>Cada agendamento chega no seu WhatsApp.</li>
@@ -989,7 +996,7 @@ html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
 
   <section class="cp-sec" style="padding-top:0">
     <div class="cp-w">
-      <div class="cp-cab"><span class="cp-rotulo">Pronto e cuidado por nós</span><h2 class="cp-h2">Tudo o que vem no <span class="pu-g">PlanUp</span>.</h2></div>
+      <div class="cp-cab"><span class="cp-rotulo">Pronto e cuidado por nós</span><h2 class="cp-h2">Tudo o que vem no <span class="pu-g"><span class="pu-p">P<span class="enfeite natal gorro" aria-hidden="true"></span></span>lanUp</span>.</h2></div>
       <div class="cp-itens">
         <div class="cp-item"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></i><div><b>Agenda online 24 horas</b><p>O cliente escolhe serviço, dia e horário, até de madrugada.</p></div></div>
         <div class="cp-item"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></i><div><b>Site com a sua cara</b><p>Suas fotos, suas cores e seus serviços. Nada de perfil genérico.</p></div></div>
@@ -1014,24 +1021,24 @@ html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
 
   <section class="cp-sec cp-faixa" id="planos">
     <div class="cp-w">
-      <div class="cp-planos-cab"><span class="cp-rotulo">Planos do PlanUp</span><h2 class="cp-h2">Escolha o seu <span class="pu-g">PlanUp</span>.</h2><p class="cp-intro">Preços da promoção de fim de ano. Implantação uma vez, mensalidade todo mês.</p><span class="cp-chip-tempo"><span>Promoção reservada por</span><b data-tempo>30:00</b></span></div>
+      <div class="cp-planos-cab"><span class="cp-rotulo">Planos do PlanUp</span><h2 class="cp-h2">Escolha o seu <span class="pu-g"><span class="pu-p">P<span class="enfeite natal gorro" aria-hidden="true"></span></span>lanUp</span>.</h2><p class="cp-intro">Preços da promoção de fim de ano. Implantação uma vez, mensalidade todo mês.</p><span class="cp-chip-tempo"><span>Promoção reservada por</span><b data-tempo>30:00</b></span></div>
       <div class="cp-planos">
         <article class="cp-plano">
-          <div class="cp-plano-cab"><div><span class="pu">Plan<i>Up</i></span><h3>Essencial</h3></div></div>
+          <div class="cp-plano-cab"><div><span class="pu"><span class="pu-p">P<span class="enfeite natal gorro" aria-hidden="true"></span></span>lan<i>Up</i></span><h3>Essencial</h3></div></div>
           <p class="para">Organiza a sua agenda.</p>
           <div class="cp-mensal"><small>Mensalidade</small><b>R$ 79<span>/mês</span></b></div>
           <div class="cp-impl"><small>Implantação na promoção</small><s>R$ 647</s><span class="menos">−R$ 150</span><b>R$ 497</b></div>
-          <p class="cp-extra"><strong>1ª mensalidade por <em>R$ 9,90</em></strong>, junto com a implantação. Depois, R$ 79/mês. Fidelidade de 6 meses.</p>
+          <p class="cp-extra"><span class="enfeite natal cp-etiqueta" aria-hidden="true">R$ 9,90</span><span class="cp-extra-t"><strong>1ª mensalidade por <em>R$ 9,90</em></strong>, junto com a implantação. Depois, R$ 79/mês. Fidelidade de 6 meses.</span></p>
           <p class="cp-paga">Implantação à vista: Pix ou débito.</p>
           <a class="btn" href="#cadastro" data-ir data-plano="PlanUp Essencial">Quero o Essencial</a>
           <ul class="cp-inclui"><li>Site com agenda, planilha e WhatsApp</li><li>Endereço, hospedagem e manutenção</li><li>Painel de preços e horários</li><li>Suporte das 9h às 17h</li><li>2 pedidos de alteração por ano</li></ul>
         </article>
         <article class="cp-plano top">
-          <div class="cp-plano-cab"><div><span class="pu">Plan<i>Up</i></span><h3>Premium</h3></div><span class="cp-mais"><i>★</i><span>Mais completo</span></span></div>
+          <div class="cp-plano-cab"><div><span class="pu"><span class="pu-p">P<span class="enfeite natal gorro" aria-hidden="true"></span></span>lan<i>Up</i></span><h3>Premium</h3></div><span class="cp-mais"><i>★</i><span>Mais completo</span></span></div>
           <p class="para">Organiza a agenda e traz cliente novo.</p>
           <div class="cp-mensal"><small>Mensalidade</small><b>R$ 129<span>/mês</span></b></div>
           <div class="cp-impl"><small>Implantação na promoção</small><s>R$ 947</s><span class="menos">−R$ 250</span><b>R$ 697</b></div>
-          <p class="cp-extra"><strong>1ª mensalidade por <em>R$ 19,90</em></strong>, junto com a implantação. Depois, R$ 129/mês. Fidelidade de 6 meses.</p>
+          <p class="cp-extra"><span class="enfeite natal cp-etiqueta" aria-hidden="true">R$ 19,90</span><span class="cp-extra-t"><strong>1ª mensalidade por <em>R$ 19,90</em></strong>, junto com a implantação. Depois, R$ 129/mês. Fidelidade de 6 meses.</span></p>
           <p class="cp-paga">Implantação no Pix ou em até 3x no cartão.</p>
           <a class="btn" href="#cadastro" data-ir data-plano="PlanUp Premium">Quero o Premium <span class="seta">→</span></a>
           <ul class="cp-inclui"><li>Tudo do Essencial</li><li>Suporte 24 horas, com triagem</li><li>1 pedido de alteração por mês</li><li>Google Meu Negócio configurado</li><li>Kit de divulgação: QR code, story e mensagem</li><li>Check-up do site a cada 3 meses</li></ul>
@@ -1071,7 +1078,7 @@ html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
   <section class="cp-sec cp-fim">
     <div class="cp-w">
       <svg class="cp-f-fim" viewBox="0 0 955 799" aria-hidden="true"><use href="#ico"/></svg>
-      <h2 class="cp-h2">Seu <span class="pu-g">PlanUp</span> pode estar no ar semana que vem.</h2>
+      <h2 class="cp-h2">Seu <span class="pu-g"><span class="pu-p">P<span class="enfeite natal gorro" aria-hidden="true"></span></span>lanUp</span> pode estar no ar semana que vem.</h2>
       <p class="cp-intro">Deixe seu contato. Na conversa você vê como ficaria o seu site e qual plano faz sentido para você.</p>
       <a class="btn" href="#cadastro" data-ir>Quero meu PlanUp <span class="seta">→</span></a>
     </div>

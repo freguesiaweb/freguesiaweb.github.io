@@ -979,6 +979,13 @@ html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
 /* no celular o P do topo sai um pouco mais largo na fonte pequena: o gorro anda um pouco para a direita para assentar igual */
 @media (max-width: 600px) { .eyebrow-pu .gorro { left: -.13em; } }
 
+/* /comecar: etiqueta de Natal na 1ª mensalidade dos cartões dos planos (mesma etiqueta da home) */
+.cp-etiqueta { display: none; }
+html[data-promo="natal"] .cp-extra { position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; padding: 12px 14px 12px 14px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(233,196,120,.35); }
+
+html[data-promo="natal"] .cp-extra .cp-etiqueta { --et: 118px; position: static; grid-column: 1; display: flex; align-items: center; justify-content: center; width: var(--et); aspect-ratio: 360 / 464; margin: -30px 0 -2px; padding: calc(var(--et) * .517) calc(var(--et) * .25) 0 calc(var(--et) * .2444); word-spacing: 100vw; background: url(/img/natal/etiqueta.webp) no-repeat center / contain; color: #fff6e6; text-align: center; font: 800 calc(var(--et) * .19) / .95 var(--font-display, "Bricolage Grotesque", system-ui, sans-serif); letter-spacing: -0.045em; rotate: -6deg; text-shadow: 0 1px 2px rgba(60,0,0,.5); filter: drop-shadow(0 8px 10px rgba(0,0,0,.4)); }
+html[data-promo="natal"] .cp-extra .cp-etiqueta::first-line { font-size: .58em; letter-spacing: 0; }
+
 </style>
 </head>
 <body>
