@@ -918,8 +918,9 @@ html[data-promo="natal"] #home > .orbes { display: none; }
 html[data-promo="natal"] #investimento { background: linear-gradient(180deg, rgba(9,8,20,.55), rgba(9,8,20,.78) 40%, rgba(9,8,20,.9)), #0c0b18 url(/img/natal/fundo-pc.webp) center top / cover; }
 .en-preco { inset: 0; z-index: 1; overflow: hidden; }
 #investimento > .wrap { position: relative; z-index: 2; }
-.en-preco .ga { top: 120px; left: -40px; width: 300px; aspect-ratio: 540 / 380; rotate: 14deg; }
-.en-preco .ga.d { left: auto; right: -50px; top: 150px; width: 250px; scale: -1 1; rotate: 10deg; }
+/* galhos colados nas bordas da tela (o corte do galho fica fora da tela, em qualquer largura) */
+.en-preco .ga { top: 40px; left: -16px; width: clamp(300px, 26vw, 560px); aspect-ratio: 540 / 380; }
+.en-preco .ga.d { left: auto; right: -16px; top: 90px; width: clamp(280px, 24vw, 520px); scale: -1 1; }
 .en-preco .pr { top: 250px; right: 13%; width: 96px; aspect-ratio: 320 / 302; animation: flutua 6.5s ease-in-out -2s infinite alternate; }
 
 /* etiqueta de presente com a 1ª mensalidade: o valor fica grande, dentro da etiqueta */
@@ -938,7 +939,7 @@ html[data-promo="natal"] .primeiro small { grid-column: 2; width: auto; }
 @media (max-width: 959px) {
   .en-hero .bl { filter: none; } .en-hero .bv-l { width: 118px; top: -252px; right: -40px; -webkit-mask-image: linear-gradient(transparent 54%, #000 63%); mask-image: linear-gradient(transparent 54%, #000 63%); } .en-hero .bd-l { width: 84px; top: -190px; left: -20px; -webkit-mask-image: linear-gradient(transparent 57%, #000 65%); mask-image: linear-gradient(transparent 57%, #000 65%); } .en-hero .pr { width: 116px; bottom: 54px; left: -8px; }
   html[data-promo="natal"] #investimento { background-image: linear-gradient(180deg, rgba(9,8,20,.55), rgba(9,8,20,.8) 30%, rgba(9,8,20,.92)), url(/img/natal/fundo-cel.webp); background-size: cover; }
-  .en-preco .ga { width: 180px; left: -40px; top: 80px; } .en-preco .ga.d { width: 160px; right: -40px; top: 100px; } .en-preco .pr { display: none; }
+  .en-preco .ga { width: 190px; left: -12px; top: 10px; } .en-preco .ga.d { width: 170px; right: -12px; top: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .en-hero i, .en-preco i { transition: none; } }
 
@@ -948,7 +949,7 @@ html[data-promo="natal"] #duvidas { position: relative; }
 @media (min-width: 1100px) {
   html[data-promo="natal"] .en-lado { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
   .en-lado i { position: absolute; background: no-repeat center / contain; translate: var(--px, 0) var(--py, 0); transition: translate .6s cubic-bezier(.2,.7,.3,1); filter: drop-shadow(0 8px 10px rgba(70,30,20,.14)); }
-  .en-lado .borda { display: none; }
+  .en-lado .borda { display: none; rotate: 0deg !important; width: clamp(320px, 25vw, 560px) !important; }
   .en-lado .bv { aspect-ratio: 240 / 425; background-image: url(/img/natal/bola-vermelha.webp); transform-origin: 50% 0; animation: balanca 5s ease-in-out infinite alternate; }
   .en-lado .bd { aspect-ratio: 240 / 401; background-image: url(/img/natal/bola-dourada.webp); transform-origin: 50% 0; animation: balanca 4.2s ease-in-out -1.6s infinite alternate; }
   /* só a bola (sem a fita): mostra a parte de baixo da imagem */
@@ -1077,7 +1078,7 @@ html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
         <button class="pessoa" type="button" data-p="pedro"><div class="foto-p"><img src="img/equipe-1.webp" alt="Pedro Braga" loading="lazy" width="560" height="700"><span class="ver">Conhecer →</span><span class="faixa"></span></div><span class="papel">Engenharia · Back-end · Infraestrutura</span><b>Pedro Braga</b><span class="curto">Mantém a agenda funcionando e o site no ar.</span></button>
       </div>
     </section>
-    <section class="bloco wrap" id="historia"><span class="enfeite natal en-lado" aria-hidden="true"><i class="ga m meio" data-par="0.5" style="left:calc(50% + 430px);top:-10px;width:400px"></i></span>
+    <section class="bloco wrap" id="historia"><span class="enfeite natal en-lado" aria-hidden="true"><i class="ga m borda" data-par="0.5" style="right:calc(50% - 50vw + -14px);top:-10px;width:420px"></i></span>
       <div class="hist-topo">
         <div class="verbete"><span class="label">Nossa história</span><h2><span class="lock"><svg class="ico" aria-hidden="true"><use href="#ico"/></svg><span class="wm">fregues<span class="i">ı<b></b></span>a</span></span></h2><span class="fon">fre·gue·si·a · substantivo feminino</span><p class="def">A clientela que sempre volta.</p></div>
         <p class="hist-lede">O nome vem do comércio de bairro, onde o dono conhece cada cliente pelo nome. É esse cliente que volta que a gente ajuda você a atender melhor.</p>
@@ -1100,7 +1101,7 @@ html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
   </main>
 
   <section class="faixa-escura" id="investimento">
-    <span class="enfeite natal en-preco" aria-hidden="true"><i class="ga" data-par=".6"></i><i class="ga d" data-par=".9"></i><i class="pr" data-par="1.2"></i></span>
+    <span class="enfeite natal en-preco" aria-hidden="true"><i class="ga" data-par=".5"></i><i class="ga d" data-par=".7"></i></span>
     <div class="fitas topo-f" aria-hidden="true"><div class="fita e"><div class="fita-t"><span>Agendamento online</span><span>Painel da equipe</span><span>Lembrete de horário</span><span>Cartão fidelidade</span><span>Botão de WhatsApp</span><span>Avaliações do Google</span><span>Cardápio e catálogo</span><span>Domínio próprio</span><span>Agendamento online</span><span>Painel da equipe</span><span>Lembrete de horário</span><span>Cartão fidelidade</span><span>Botão de WhatsApp</span><span>Avaliações do Google</span><span>Cardápio e catálogo</span><span>Domínio próprio</span></div></div><div class="fita g"><div class="fita-t"><span>Agendamento online</span><span>Painel da equipe</span><span>Lembrete de horário</span><span>Cartão fidelidade</span><span>Botão de WhatsApp</span><span>Avaliações do Google</span><span>Cardápio e catálogo</span><span>Domínio próprio</span><span>Agendamento online</span><span>Painel da equipe</span><span>Lembrete de horário</span><span>Cartão fidelidade</span><span>Botão de WhatsApp</span><span>Avaliações do Google</span><span>Cardápio e catálogo</span><span>Domínio próprio</span></div></div></div>
     <div class="fitas base-f" aria-hidden="true"><div class="fita g"><div class="fita-t"><span>Agendamento online</span><span>Painel da equipe</span><span>Lembrete de horário</span><span>Cartão fidelidade</span><span>Botão de WhatsApp</span><span>Avaliações do Google</span><span>Cardápio e catálogo</span><span>Domínio próprio</span><span>Agendamento online</span><span>Painel da equipe</span><span>Lembrete de horário</span><span>Cartão fidelidade</span><span>Botão de WhatsApp</span><span>Avaliações do Google</span><span>Cardápio e catálogo</span><span>Domínio próprio</span></div></div></div>
     <div class="wrap">
@@ -1860,9 +1861,14 @@ html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
       bolas.forEach(function (b, k) { b.style.setProperty('--sw', (ang * (k ? 0.8 : 1)).toFixed(2) + 'deg'); });
       if (Math.abs(ang) > 0.02 || Math.abs(vel) > 0.02) requestAnimationFrame(passo); else { rodando = false; }
     }
+    // Só a rolagem rápida (ex.: voltar de uma vez para o topo) mexe as bolas. A rolagem devagar não mexe.
+    var tAnt = performance.now();
     addEventListener('scroll', function () {
-      var d = scrollY - ultimo; ultimo = scrollY;
-      vel += Math.max(-1.2, Math.min(1.2, d * 0.02));
+      var agoraT = performance.now(), d = scrollY - ultimo, dt = Math.max(16, agoraT - tAnt);
+      ultimo = scrollY; tAnt = agoraT;
+      var v = Math.abs(d) / dt; // px por ms
+      if (v < 3) return;
+      vel += Math.sign(d) * Math.min(1, (v - 3) * 0.12);
       if (!rodando) { rodando = true; requestAnimationFrame(passo); }
     }, { passive: true });
   }
