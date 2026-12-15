@@ -228,16 +228,6 @@ section.bloco { padding-block: 96px 0; position: relative; }
 .precos-cab .label { color: #ffb8a6; }
 .precos-cab h2 { font-size: clamp(2.2rem, 5vw, 3.6rem); font-weight: 800; }
 .precos-cab p { color: var(--night-muted); }
-.chave { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--night-line); border-radius: 999px; padding: 5px; background: var(--night-2); margin-top: 6px; }
-.chave .pilula-c { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: var(--night-ink); transition: transform .45s var(--ease-out), background .3s ease; }
-.chave[data-modo="anual"] .pilula-c { transform: translateX(100%); background: var(--grad); }
-.chave button { position: relative; z-index: 1; border: 0; background: transparent; color: var(--night-muted); font-weight: 700; font-size: .98rem; padding: 11px 26px; border-radius: 999px; cursor: pointer; transition: color .3s ease; white-space: nowrap; }
-.chave button[aria-pressed="true"] { color: #15131f; }
-.chave[data-modo="anual"] button[aria-pressed="true"] { color: #fff; }
-.chave.espia { box-shadow: 0 0 0 4px rgba(139,70,201,.35), 0 0 30px -4px rgba(240,106,75,.6); transition: box-shadow .4s ease; }
-.chave .econ { position: absolute; top: -16px; right: -18px; z-index: 2; background: var(--coral); color: #fff; font: 800 .68rem var(--font-body); letter-spacing: .02em; padding: 5px 9px; border-radius: 999px; box-shadow: 0 6px 16px -4px rgba(240,106,75,.8); animation: chama 1.8s ease-in-out infinite; pointer-events: none; white-space: nowrap; }
-.chave[data-modo="anual"] .econ { animation: none; background: #1f8a5b; box-shadow: none; }
-@keyframes chama { 50% { transform: scale(1.08) rotate(-3deg); } }
 .vantagens { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; font-size: .88rem; color: var(--night-muted); margin-top: 14px; }
 .cards-preco { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 900px; margin: 30px auto 0; align-items: stretch; }
 @media (max-width: 800px) {
@@ -262,17 +252,21 @@ section.bloco { padding-block: 96px 0; position: relative; }
 .card-p .pra { color: var(--night-muted); font-size: .94rem; }
 .precos2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .caixa-v { container-type: inline-size; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--night-line); padding: 12px 14px; display: grid; gap: 4px; align-content: start; position: relative; overflow: hidden; }
-.caixa-v small { color: var(--night-muted); font-size: .74rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.caixa-v small { color: var(--night-muted); font-size: .82rem; font-weight: 600; }
 .caixa-v .num { white-space: nowrap; font: 800 clamp(1.45rem, 5.6vw, 2.1rem)/1 var(--font-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
 .caixa-v .num em { font: 600 .85rem var(--font-body); font-style: normal; color: var(--night-muted); letter-spacing: 0; }
 @container (max-width: 150px) { .caixa-v .num em { display: block; margin-top: 6px; } }
-@container (max-width: 112px) { .caixa-v small { font-size: .62rem; letter-spacing: .01em; } }
-.caixa-v s { color: var(--night-muted); font-size: .85rem; height: 1.2em; opacity: 0; transform: translateY(-4px); transition: opacity .3s ease, transform .3s var(--ease-out); }
-.caixa-v .menos { justify-self: start; font-size: .72rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: #1f8a5b; color: #fff; opacity: 0; transform: scale(.7); transition: opacity .3s ease, transform .4s cubic-bezier(.34, 1.56, .64, 1); }
-.anual .caixa-v.impl s, .anual .caixa-v.impl .menos { opacity: 1; transform: none; }
-.anual .caixa-v.impl { border-color: rgba(31,138,91,.6); box-shadow: inset 0 0 30px -12px rgba(63,196,138,.5); }
-.gratis { display: flex; gap: 8px; align-items: center; font-size: .86rem; color: #7ee0ae; font-weight: 700; max-height: 0; line-height: 1.35; opacity: 0; overflow: hidden; transition: max-height .35s var(--ease-out), opacity .3s ease; }
-.anual .gratis { max-height: 3em; opacity: 1; }
+.caixa-v s { color: var(--night-muted); font-size: .85rem; height: 1.2em; }
+.caixa-v .menos { justify-self: start; font-size: .82rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: #1f8a5b; color: #fff; }
+.caixa-v.impl { border-color: rgba(31,138,91,.6); box-shadow: inset 0 0 30px -12px rgba(63,196,138,.5); }
+.promo-c { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; margin-top: 10px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--night-line); background: var(--night-2); font-size: .9rem; color: var(--night-ink); }
+.promo-c b { background: var(--grad); color: #fff; border-radius: 999px; padding: 3px 10px; font-size: .84rem; font-weight: 800; letter-spacing: .02em; }
+@media (max-width: 600px) { .promo-c { border-radius: 16px; } }
+.primeiro { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 14px; border-radius: 14px; background: rgba(31,138,91,.12); border: 1px solid rgba(63,196,138,.35); font-size: .9rem; color: var(--night-ink); }
+.primeiro s { color: var(--night-muted); }
+.primeiro strong { color: #8ff0c0; font: 800 1.15rem/1 var(--font-display); letter-spacing: -0.03em; }
+.primeiro small { width: 100%; color: var(--night-muted); font-size: .8rem; }
+.paga { font-size: .84rem; color: var(--night-muted); margin-top: -6px; }
 .card-p .btn { justify-content: center; width: 100%; background: var(--night-3); color: var(--night-ink); border-color: var(--night-line); }
 .card-p.top .btn { background: #fff; color: #15131f; border-color: #fff; }
 .inclui { display: grid; gap: 8px; font-size: .88rem; }
@@ -548,6 +542,10 @@ body { color: var(--cp-texto); font-size: 16px; }
 .cp-impl b { font: 800 1.7rem/1 var(--font-display); letter-spacing: -0.04em; color: #8ff0c0; white-space: nowrap; }
 .cp-extra { font-size: .9rem; color: var(--cp-suave); line-height: 1.45; }
 .cp-extra strong { color: #fff; }
+.cp-extra em { font-style: normal; color: #8ff0c0; white-space: nowrap; }
+/* faixa: espaço para os enfeites da fase à esquerda */
+.cp-aviso { overflow: hidden; }
+.cp-aviso .cp-w { position: relative; }
 .cp-plano .btn { justify-content: center; width: 100%; min-height: 54px; font-size: 1.02rem; }
 .cp-plano:not(.top) .btn { background: transparent; color: #fff; border-color: rgba(255,255,255,.3); }
 .cp-plano:not(.top) .btn:hover { border-color: #fff; box-shadow: none; }
@@ -559,15 +557,18 @@ body { color: var(--cp-texto); font-size: 16px; }
 .cp-mensal-nota b { color: #fff; }
 @media (min-width: 800px) { .cp-planos { grid-template-columns: 1fr 1fr; max-width: 920px; margin-inline: auto; } .cp-plano { padding: 30px 28px 28px; } }
 
-/* ---------- garantia ---------- */
-.cp-garantia { display: grid; gap: 22px; justify-items: center; text-align: center; border-radius: 28px; padding: 32px 22px; background: var(--cp-card); border: 1px solid var(--cp-linha); max-width: 920px; margin-inline: auto; }
-.cp-selo { position: relative; width: 120px; height: 120px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #4f3bd9, #8b46c9 50%, #f06a4b); box-shadow: 0 24px 50px -18px rgba(139,70,201,.9); }
-.cp-selo::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; border: 1.5px dashed rgba(255,255,255,.5); }
-.cp-selo b { display: block; font: 800 2.8rem/.85 var(--font-display); letter-spacing: -0.05em; }
-.cp-selo span { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-.cp-garantia h2 { font-size: clamp(1.6rem, 6.4vw, 2.3rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1.05; text-wrap: balance; }
-.cp-garantia p { color: var(--cp-suave); line-height: 1.55; margin-top: 12px; }
-@media (min-width: 760px) { .cp-garantia { grid-template-columns: auto 1fr; text-align: left; justify-items: start; padding: 40px; gap: 36px; align-items: center; } }
+/* ---------- como funciona o pagamento ---------- */
+.cp-pag { border-radius: 28px; padding: 32px 22px; background: var(--cp-card); border: 1px solid var(--cp-linha); max-width: 920px; margin-inline: auto; display: grid; gap: 24px; }
+.cp-pag h2 { font-size: clamp(1.6rem, 6.4vw, 2.3rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1.05; text-wrap: balance; text-align: center; }
+.cp-pag ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: pg; }
+.cp-pag li { counter-increment: pg; display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; padding: 16px; border-radius: 18px; background: rgba(255,255,255,.03); border: 1px solid var(--cp-linha); }
+.cp-pag li::before { content: counter(pg); width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 800 1.1rem/1 var(--font-display); color: #fff; background: linear-gradient(135deg, #4f3bd9, #8b46c9 50%, #f06a4b); }
+.cp-pag li b { display: block; font: 800 1.08rem/1.25 var(--font-display); letter-spacing: -0.02em; color: #fff; }
+.cp-pag li p { color: var(--cp-suave); line-height: 1.5; margin-top: 4px; font-size: .95rem; }
+.cp-pag li p strong { color: #fff; white-space: nowrap; }
+.cp-pag li p em { font-style: normal; color: #8ff0c0; font-weight: 800; }
+@media (min-width: 760px) { .cp-pag { padding: 40px; } .cp-pag ol { grid-template-columns: 1fr 1fr; } }
+.cp-paga { font-size: .86rem; color: var(--cp-suave); margin-top: -4px; }
 
 /* ---------- dúvidas ---------- */
 .cp-faq { display: grid; gap: 10px; max-width: 820px; margin-inline: auto; }
@@ -655,6 +656,208 @@ body { color: var(--cp-texto); font-size: 16px; }
 /* faixas mais claras entram e saem em degradê, sem corte seco */
 .cp-faixa { background: linear-gradient(180deg, var(--cp-bg) 0, var(--cp-bg2) 140px, var(--cp-bg2) calc(100% - 140px), var(--cp-bg) 100%); border-block: 0; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* ---------- promoção por fase (Natal, Ano Novo, última semana) ----------
+   A fase vem de promo.js em <html data-promo="natal|anonovo|ultima|fim">.
+   Regra dos ímpares: 3 enfeites de tamanhos e alturas diferentes, nunca em linha. */
+.cp-aviso, .promo-faixa { overflow: hidden; }
+.promo-faixa { position: relative; display: block; overflow: hidden; color: #fff; text-decoration: none; background: linear-gradient(100deg, #4f3bd9, #8b46c9 48%, #f06a4b); }
+html[data-promo="fim"] .promo-faixa { display: none; }
+/* um espaço só (--pf-gap): enfeite → título e texto → cronômetro ficam iguais */
+.promo-faixa, .cp-aviso { --pf-gap: 20px; --pf-enfeite: 40px; }
+@media (min-width: 760px) { .promo-faixa, .cp-aviso { --pf-gap: 28px; } }
+.cp-aviso a.cp-w { justify-content: center; gap: var(--pf-gap); }
+.pf-w { position: relative; display: flex; align-items: center; justify-content: center; gap: var(--pf-gap); min-height: 52px; padding-block: 6px; }
+.pf-txt { display: grid; gap: 2px; min-width: 0; }
+.pf-txt b { white-space: nowrap; font: 800 .82rem/1.15 var(--font-body, Figtree, sans-serif); letter-spacing: .08em; text-transform: uppercase; }
+.pf-txt span { font-size: .84rem; line-height: 1.25; color: rgba(255,255,255,.92); }
+.pf-c { display: none; }
+@media (max-width: 759px) {
+  .pf-l { display: none; } .pf-c { display: inline; }
+  .promo-faixa .pf-txt b, .cp-aviso .pf-esq b { text-transform: none; letter-spacing: 0; font-size: .88rem; }
+}
+.pf-conta { display: flex; gap: 4px; flex: none; }
+.pf-conta > span { display: grid; justify-items: center; min-width: 38px; padding: 4px 5px 3px; border-radius: 9px; background: #fff; color: #15131f; }
+.pf-conta b { font: 800 1.05rem/1 var(--font-display, "Bricolage Grotesque", sans-serif); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.pf-conta small { font: 700 .66rem/1.2 var(--font-body, Figtree, sans-serif); letter-spacing: .06em; text-transform: uppercase; color: #6b6680; }
+@media (min-width: 760px) { .promo-faixa .bolas { top: -30px; } .pf-txt { grid-auto-flow: column; align-items: baseline; gap: 14px; } .pf-txt b { font-size: .86rem; } .pf-txt span { font-size: .95rem; } .pf-w { justify-content: center; gap: 28px; } }
+
+/* enfeites: escondidos por padrão, cada fase acende os seus */
+.enfeite { position: absolute; pointer-events: none; display: none; }
+html[data-promo="natal"] .enfeite.natal, html[data-promo="anonovo"] .enfeite.anonovo { display: block; }
+
+/* bolas de árvore penduradas no topo da faixa: 3, de tamanhos e fios diferentes */
+/* o bloco de texto abre espaço à esquerda só quando a fase tem enfeite */
+.pf-esq { position: relative; min-width: 0; }
+html[data-promo="natal"] .pf-esq, html[data-promo="anonovo"] .pf-esq { padding-left: calc(var(--pf-enfeite) + var(--pf-gap)); }
+/* os fios começam acima da faixa (cortados pela borda), como se viessem do teto */
+.bolas { left: 0; top: -24px; width: var(--pf-enfeite); height: 60px; }
+@keyframes balanca { from { rotate: -6deg; } to { rotate: 6deg; } }
+@keyframes balanca-longa { from { rotate: -1.6deg; } to { rotate: 1.6deg; } }
+
+/* brilhos de Ano Novo: 3 estrelas de 4 pontas, tamanhos diferentes */
+.brilhos { left: 0; top: 50%; translate: 0 -50%; width: var(--pf-enfeite); height: 36px; }
+.brilhos svg { position: absolute; fill: #fff; animation: pisca 2.4s ease-in-out infinite; }
+.brilhos svg:nth-child(1) { left: 0; top: 4px; width: 22px; height: 22px; }
+.brilhos svg:nth-child(2) { left: 24px; top: 20px; width: 13px; height: 13px; fill: #ffd2c4; animation-delay: -.8s; }
+.brilhos svg:nth-child(3) { left: 32px; top: 0; width: 8px; height: 8px; animation-delay: -1.6s; }
+@keyframes pisca { 50% { opacity: .35; scale: .7; } }
+
+/* no Ano Novo, um brilho no logo */
+.lock, .lock-full { position: relative; }
+.brilho-logo { left: 1.05em; top: -.32em; width: .5em; fill: #fff; filter: drop-shadow(0 0 .12em rgba(240,106,75,.9)); animation: pisca 2.4s ease-in-out infinite; }
+:root:not([data-theme="dark"]) header.top .brilho-logo { fill: #f06a4b; filter: none; }
+@media (prefers-reduced-motion: reduce) { .bolas i, .en-hero i, .en-preco i, .brilhos svg, .brilho-logo { animation: none; } }
+
+/* texto da faixa numa linha só: assim o espaço até o cronômetro é sempre o --pf-gap */
+.pf-esq b, .pf-txt > span, .cp-aviso [data-aviso] { white-space: nowrap; }
+/* a última bola balança e "come" 3 px do espaço: compensa */
+html[data-promo="natal"] .pf-esq { padding-left: calc(var(--pf-enfeite) + var(--pf-gap) - 3px); }
+@media (max-width: 380px) {
+  .promo-faixa, .cp-aviso { --pf-gap: 16px; --pf-enfeite: 36px; }
+  .promo-faixa .pf-txt b, .cp-aviso .pf-esq b { font-size: .8rem; }
+  .pf-txt > span, .cp-aviso [data-aviso] > span { font-size: .8rem; }
+  .pf-conta > span { min-width: 33px; padding: 4px 3px 3px; }
+  .pf-conta b { font-size: .95rem; }
+  .cp-cont .cx { width: 42px; height: 44px; }
+  .cp-cont .cx b { font-size: 1.2rem; }
+  .brilhos svg:nth-child(1) { width: 19px; height: 19px; } .brilhos svg:nth-child(2) { left: 21px; } .brilhos svg:nth-child(3) { left: 28px; }
+}
+@media (max-width: 430px) { .cp-aviso .cp-cont { gap: 4px; } .cp-aviso .cp-cont .cx { width: 46px; } }
+@media (max-width: 380px) { .cp-aviso .cp-cont .cx { width: 40px; } }
+
+/* ---------- celular: a faixa inteira é o link; sem segundos, sem × ---------- */
+.pf-sep, .pf-pc, .pf-fim, .pf-x, .pf-conta > .pf-u.pf-pc { display: none; }
+.pf-mo { display: inline; }
+.promo-faixa .pf-bt { position: absolute; inset: 0; z-index: 2; font-size: 0; color: transparent; }
+.promo-faixa[hidden] { display: none; }
+
+/* ---------- computador: faixa larga, dígitos grandes com legenda, botão e × ---------- */
+@media (min-width: 760px) {
+  .promo-faixa .pf-w { min-height: 64px; }
+  .pf-fim { display: inline; font-weight: 700; font-size: .95rem; color: rgba(255,255,255,.92); white-space: nowrap; margin-right: calc(var(--pf-gap) * -.5); }
+  .pf-pc { display: inline; } .pf-mo { display: none; }
+  .pf-conta { align-items: flex-start; gap: 6px; }
+  .pf-conta > .pf-u { display: grid; background: none; color: #fff; min-width: 0; padding: 0 2px; }
+  .pf-conta > .pf-u.pf-pc { display: grid; }
+  .pf-conta b { font-size: 1.7rem; line-height: 1; color: #fff; }
+  .pf-conta small { color: rgba(255,255,255,.75); font-size: .62rem; margin-top: 3px; }
+  .pf-sep { display: block; font: 800 1.4rem/1.1 var(--font-display, "Bricolage Grotesque", sans-serif); font-style: normal; color: rgba(255,255,255,.6); }
+  .promo-faixa .pf-bt { position: static; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 20px; border-radius: 999px; background: #fff; color: #15131f; font: 700 .92rem var(--font-body, Figtree, sans-serif); text-decoration: none; white-space: nowrap; box-shadow: 0 8px 20px -10px rgba(21,19,31,.6); }
+  .promo-faixa .pf-bt:hover { transform: translateY(-1px); }
+  .pf-x { display: grid; place-items: center; position: absolute; right: 12px; top: 50%; translate: 0 -50%; width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; opacity: .8; }
+  .pf-x:hover { opacity: 1; background: rgba(255,255,255,.12); }
+  .pf-x:focus-visible, .promo-faixa .pf-bt:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  /* /comecar: mesmo desenho dos dígitos e botão claro */
+  .cp-aviso .cp-cont .cx { width: auto; height: auto; background: none; box-shadow: none; color: #fff; padding: 0 2px; }
+  .cp-aviso .cp-cont .cx b { font-size: 1.7rem; color: #fff; }
+  .cp-aviso .cp-cont .cx small { color: rgba(255,255,255,.75); font-size: .62rem; }
+  .cp-aviso .cp-cont > i { line-height: 1.2; color: rgba(255,255,255,.6); }
+  .cp-aviso .cp-aviso-bt { background: #fff; color: #15131f; }
+}
+@media (min-width: 760px) and (max-width: 1099px) { .promo-faixa .pf-txt > span { display: none; } }
+
+/* ================= Natal realista (imagens do Google Flow em /img/natal) =================
+   Os fundos CSS só baixam quando o elemento aparece, ou seja, só na fase de Natal. */
+.bolas i, .en-hero i, .en-preco i, .gorro { background: no-repeat center / contain; }
+.bd { background-image: url(/img/natal/bola-dourada.webp) !important; }
+.bv { background-image: url(/img/natal/bola-vermelha.webp) !important; }
+.pr { background-image: url(/img/natal/presente.webp) !important; }
+.ga { background-image: url(/img/natal/galho.webp) !important; }
+.gorro { background-image: url(/img/natal/gorro.webp) !important; }
+
+/* faixa: 3 bolas penduradas (dourada, vermelha maior, dourada menor); a fita vem de cima da faixa */
+.bolas { left: 0; top: -14px; width: var(--pf-enfeite); height: 64px; }
+.bolas i { position: absolute; top: 0; aspect-ratio: 240 / 410; transform-origin: 50% 0; animation: balanca 3.6s ease-in-out infinite alternate; filter: drop-shadow(0 3px 4px rgba(0,0,0,.45)); }
+.bolas .bd { left: 0; width: 15px; animation-delay: -.8s; }
+.bolas .bv { left: 11px; width: 22px; top: 4px; animation-duration: 4.4s; }
+.bolas .bd.p { left: 30px; width: 11px; top: -6px; animation-delay: -2s; }
+@media (min-width: 760px) { .promo-faixa .bolas { top: -10px; } }
+
+/* faixa e barra do /comecar no Natal: noite com luzes desfocadas e pinheiro nas pontas (sai do roxo e coral) */
+html[data-promo="natal"] .promo-faixa, html[data-promo="natal"] .cp-aviso {
+  background: linear-gradient(90deg, rgba(8,10,22,.15), rgba(8,10,22,.55) 30% 70%, rgba(8,10,22,.15)), #121428 url(/img/natal/fundo-pc.webp) center 46% / cover;
+}
+
+/* gorro no P do PlanUp: espelhado, a ponta cai para fora da palavra pela quina esquerda do P */
+.pu-p { position: relative; display: inline-block; line-height: 1; }
+/* encaixe feito pelo Gabriel no Photopea (16/12/2026), medido em em a partir da caixa do P: igual em qualquer tamanho */
+.gorro { left: -.1825em; top: -.175em; width: .6425em; aspect-ratio: 257 / 221; z-index: 2; filter: drop-shadow(0 .02em .03em rgba(0,0,0,.25)); }
+
+/* hero: 3 enfeites flutuando em volta do celular, com parallax (promo.js) */
+html[data-promo="natal"] #home > .orbes { display: none; }
+.en-hero { inset: 0; z-index: 3; }
+.en-hero i, .en-preco i { position: absolute; translate: var(--px, 0) var(--py, 0); transition: translate .5s cubic-bezier(.2,.7,.3,1); filter: drop-shadow(0 8px 10px rgba(70,30,20,.16)); }
+/* topo: bolas penduradas pela própria fita (esticada na imagem), descendo do alto da tela; presente grande embaixo */
+.en-hero .bl { background: no-repeat center / contain; transform-origin: 50% 0; transform: rotate(var(--sw, 0deg)); } /* --sw: balanço extra quando a página rola (promo.js) */
+.en-hero .bv-l { top: -300px; right: -120px; width: 180px; aspect-ratio: 240 / 875; background-image: url(/img/natal/bola-vermelha-longa.webp); animation: balanca-longa 5s ease-in-out infinite alternate; }
+.en-hero .bd-l { top: -250px; left: -40px; width: 116px; aspect-ratio: 240 / 851; background-image: url(/img/natal/bola-dourada-longa.webp); animation: balanca-longa 4.2s ease-in-out -1.4s infinite alternate; }
+.en-hero .pr { bottom: 30px; left: -70px; width: 210px; aspect-ratio: 320 / 302; animation: flutua 6s ease-in-out infinite alternate; }
+@keyframes flutua { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-10px) rotate(3deg); } }
+
+/* preços: fundo de noite com luzes, galhos nos cantos e um presente */
+html[data-promo="natal"] #investimento { background: linear-gradient(180deg, rgba(9,8,20,.55), rgba(9,8,20,.78) 40%, rgba(9,8,20,.9)), #0c0b18 url(/img/natal/fundo-pc.webp) center top / cover; }
+.en-preco { inset: 0; z-index: 1; overflow: hidden; }
+#investimento > .wrap { position: relative; z-index: 2; }
+.en-preco .ga { top: 120px; left: -40px; width: 300px; aspect-ratio: 540 / 380; rotate: 14deg; }
+.en-preco .ga.d { left: auto; right: -50px; top: 150px; width: 250px; scale: -1 1; rotate: 10deg; }
+.en-preco .pr { top: 250px; right: 13%; width: 96px; aspect-ratio: 320 / 302; animation: flutua 6.5s ease-in-out -2s infinite alternate; }
+
+/* etiqueta de presente com a 1ª mensalidade: o valor fica grande, dentro da etiqueta */
+html[data-promo="natal"] .primeiro { overflow: hidden; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto 1fr; column-gap: 16px; row-gap: 2px; align-items: start; padding: 14px 16px 14px 12px; background: rgba(255,255,255,.04); border-color: rgba(233,196,120,.35); }
+/* a caixa do texto acompanha o quadro dourado da etiqueta (x 88–270 e y 200–450 de 360x464), então o valor fica no centro dela mesmo inclinado */
+html[data-promo="natal"] .primeiro strong { --et: 150px; grid-row: 1 / 4; grid-column: 1; display: flex; align-items: center; justify-content: center; width: var(--et); aspect-ratio: 360 / 464; margin: -34px 0 0; padding: calc(var(--et) * .517) calc(var(--et) * .25) 0 calc(var(--et) * .2444); word-spacing: 100vw; background: url(/img/natal/etiqueta.webp) no-repeat center / contain; color: #fff6e6; text-align: center; font-size: calc(var(--et) * .19); line-height: .95; letter-spacing: -0.045em; rotate: -6deg; text-shadow: 0 1px 2px rgba(60,0,0,.5); filter: drop-shadow(0 10px 12px rgba(0,0,0,.45)); }
+html[data-promo="natal"] .primeiro strong::first-line { font-size: .58em; letter-spacing: 0; }
+html[data-promo="natal"] .primeiro > span { grid-column: 2; font-weight: 700; padding-top: 6px; }
+html[data-promo="natal"] .primeiro s { grid-column: 2; }
+html[data-promo="natal"] .primeiro small { grid-column: 2; width: auto; }
+
+@media (max-width: 600px) {
+  html[data-promo="natal"] .primeiro { column-gap: 10px; padding-left: 16px; }
+  html[data-promo="natal"] .primeiro strong { --et: 112px; margin-top: -26px; }
+}
+@media (max-width: 959px) {
+  .en-hero .bl { filter: none; } .en-hero .bv-l { width: 118px; top: -252px; right: -40px; -webkit-mask-image: linear-gradient(transparent 54%, #000 63%); mask-image: linear-gradient(transparent 54%, #000 63%); } .en-hero .bd-l { width: 84px; top: -190px; left: -20px; -webkit-mask-image: linear-gradient(transparent 57%, #000 65%); mask-image: linear-gradient(transparent 57%, #000 65%); } .en-hero .pr { width: 116px; bottom: 54px; left: -8px; }
+  html[data-promo="natal"] #investimento { background-image: linear-gradient(180deg, rgba(9,8,20,.55), rgba(9,8,20,.8) 30%, rgba(9,8,20,.92)), url(/img/natal/fundo-cel.webp); background-size: cover; }
+  .en-preco .ga { width: 180px; left: -40px; top: 80px; } .en-preco .ga.d { width: 160px; right: -40px; top: 100px; } .en-preco .pr { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .en-hero i, .en-preco i { transition: none; } }
+
+/* Natal: enfeites ao longo da home, em grupos (computador). Galhos nas bordas a partir de 1200px; grupos no meio a partir de 1100px. */
+.en-lado { display: none; }
+html[data-promo="natal"] #duvidas { position: relative; }
+@media (min-width: 1100px) {
+  html[data-promo="natal"] .en-lado { display: block; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+  .en-lado i { position: absolute; background: no-repeat center / contain; translate: var(--px, 0) var(--py, 0); transition: translate .6s cubic-bezier(.2,.7,.3,1); filter: drop-shadow(0 8px 10px rgba(70,30,20,.14)); }
+  .en-lado .borda { display: none; }
+  .en-lado .bv { aspect-ratio: 240 / 425; background-image: url(/img/natal/bola-vermelha.webp); transform-origin: 50% 0; animation: balanca 5s ease-in-out infinite alternate; }
+  .en-lado .bd { aspect-ratio: 240 / 401; background-image: url(/img/natal/bola-dourada.webp); transform-origin: 50% 0; animation: balanca 4.2s ease-in-out -1.6s infinite alternate; }
+  /* só a bola (sem a fita): mostra a parte de baixo da imagem */
+  .en-lado .sf { background-size: 100% auto; background-position: 50% 100%; animation: flutua 6s ease-in-out -1s infinite alternate; }
+  .en-lado .bv.sf { aspect-ratio: 240 / 270; } .en-lado .bd.sf { aspect-ratio: 240 / 265; }
+  .en-lado .pr { aspect-ratio: 320 / 302; background-image: url(/img/natal/presente.webp); animation: flutua 6s ease-in-out infinite alternate; }
+  .en-lado .ga { aspect-ratio: 540 / 380; background-image: url(/img/natal/galho.webp); rotate: -6deg; z-index: 1; }
+  .en-lado .ga.m { scale: -1 1; rotate: 6deg; }
+}
+@media (min-width: 1200px) { .en-lado .borda { display: block; } }
+.en-lado .larga { display: none !important; }
+@media (min-width: 1600px) { .en-lado .larga { display: block !important; } }
+@media (prefers-reduced-motion: reduce) { .en-lado i { animation: none !important; transition: none; } }
+
+/* Natal: luz e raios em volta do celular em tons natalinos (vermelho e dourado), no tema claro e no escuro */
+html[data-promo="natal"] .palco { --l1: 214, 58, 62 !important; --l2: 196, 132, 52 !important; --rc: 255, 232, 176 !important; --rs: 214, 150, 52 !important; }
+
+/* gorro balança de leve quando o mouse passa pelo PlanUp (só computador); o eixo fica na cabeça do P */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .gorro { transform-origin: 62% 80%; }
+  .pu:hover .gorro, .grad:hover .gorro, .pu-p:hover .gorro { animation: gorro-balanca 1.1s ease-in-out; }
+}
+@keyframes gorro-balanca { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-9deg); } 45% { transform: rotate(6deg); } 70% { transform: rotate(-3deg); } 88% { transform: rotate(1deg); } }
+
+/* o gorro do título de preços não encosta no rótulo "Investimento" acima */
+html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
+/* no celular o P do topo sai um pouco mais largo na fonte pequena: o gorro anda um pouco para a direita para assentar igual */
+@media (max-width: 600px) { .eyebrow-pu .gorro { left: -.13em; } }
+
 </style>
 </head>
 <body>
@@ -662,7 +865,7 @@ body { color: var(--cp-texto); font-size: 16px; }
 
 <div class="cp-aviso" id="cp-aviso">
   <a class="cp-w" href="#cadastro" data-ir>
-    <span class="cp-aviso-txt"><b><span class="longo">Condição especial do plano anual</span><span class="curto">Condição do anual</span></b><span data-aviso><span class="curto">R$ 497 + 12º mês grátis</span><span class="longo">Implantação por R$ 497 e o 12º mês grátis. Termina em:</span></span></span>
+    <span class="cp-aviso-txt pf-esq"><span class="enfeite natal bolas" aria-hidden="true"><i class="bd"></i><i class="bv"></i><i class="bd p"></i></span><span class="enfeite anonovo brilhos" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></span><b><span class="pf-l" data-promo-nome>Promoção de fim de ano</span><span class="pf-c" data-promo-curto>Promoção de fim de ano</span></b><span data-aviso><span class="curto">1ª mensalidade a R$ 9,90</span><span class="longo">Implantação com desconto e 1ª mensalidade a R$ 9,90. Termina em:</span></span></span>
     <span class="cp-cont" aria-label="Tempo restante"><span class="cx"><b data-min>30</b><small>min</small></span><i>:</i><span class="cx"><b data-seg>00</b><small>seg</small></span></span>
     <span class="cp-aviso-bt">Garantir agora →</span>
   </a>
@@ -678,7 +881,7 @@ body { color: var(--cp-texto); font-size: 16px; }
   <section class="cp-heroi">
     <div class="cp-w cp-heroi-grade">
       <div class="cp-heroi-txt">
-        <div class="cp-produto"><span class="pu">Plan<i>Up</i></span><span>Site com agenda<br>online da Freguesia</span></div>
+        <div class="cp-produto"><span class="pu"><span class="pu-p">P<span class="enfeite natal gorro" aria-hidden="true"></span></span>lan<i>Up</i></span><span>Site com agenda<br>online da Freguesia</span></div>
         <h1 class="cp-h1">Sua agenda online no ar em <span class="grad">7&nbsp;dias.</span></h1>
         <p class="cp-lede">Seu cliente marca sozinho, até de madrugada, e o horário chega no seu WhatsApp. <b>A gente monta e cuida de tudo por uma mensalidade.</b></p>
         <ul class="cp-ticks">
@@ -693,8 +896,8 @@ body { color: var(--cp-texto); font-size: 16px; }
         <svg class="cp-f" viewBox="0 0 955 799" aria-hidden="true"><use href="#ico"/></svg>
         <div class="cp-cartao">
           <div class="cp-oferta">
-            <div class="cp-oferta-top"><span>Condição do anual</span><b data-tempo>30:00</b></div>
-            <p>Implantação de <s>R$ 647</s> por <strong>R$ 497</strong> e o 12º mês grátis.</p>
+            <div class="cp-oferta-top"><span data-promo-nome>Promoção de fim de ano</span><b data-tempo>30:00</b></div>
+            <p>Implantação de <s>R$ 647</s> por <strong>R$ 497</strong> e a 1ª mensalidade a R$ 9,90.</p>
           </div>
           <div><h2>Quero meu <span class="pu-g">PlanUp</span></h2><p class="cp-sub">Leva 30 segundos. A gente te chama no WhatsApp e marca uma conversa rápida por vídeo.</p></div>
           <form class="f-cadastro" novalidate data-origem="comecar">
@@ -810,37 +1013,43 @@ body { color: var(--cp-texto); font-size: 16px; }
 
   <section class="cp-sec cp-faixa" id="planos">
     <div class="cp-w">
-      <div class="cp-planos-cab"><span class="cp-rotulo">Planos do PlanUp</span><h2 class="cp-h2">Escolha o seu <span class="pu-g">PlanUp</span>.</h2><p class="cp-intro">Valores do plano anual. Implantação uma vez, mensalidade todo mês.</p><span class="cp-chip-tempo"><span>Condição reservada por</span><b data-tempo>30:00</b></span></div>
+      <div class="cp-planos-cab"><span class="cp-rotulo">Planos do PlanUp</span><h2 class="cp-h2">Escolha o seu <span class="pu-g">PlanUp</span>.</h2><p class="cp-intro">Preços da promoção de fim de ano. Implantação uma vez, mensalidade todo mês.</p><span class="cp-chip-tempo"><span>Promoção reservada por</span><b data-tempo>30:00</b></span></div>
       <div class="cp-planos">
         <article class="cp-plano">
           <div class="cp-plano-cab"><div><span class="pu">Plan<i>Up</i></span><h3>Essencial</h3></div></div>
           <p class="para">Organiza a sua agenda.</p>
           <div class="cp-mensal"><small>Mensalidade</small><b>R$ 79<span>/mês</span></b></div>
-          <div class="cp-impl"><small>Implantação no anual</small><s>R$ 647</s><span class="menos">−R$ 150</span><b>R$ 497</b></div>
-          <p class="cp-extra"><strong>12º mês grátis</strong> · fidelidade de 12 meses</p>
-          <a class="btn" href="#cadastro" data-ir data-plano="PlanUp Essencial Anual">Quero o Essencial</a>
+          <div class="cp-impl"><small>Implantação na promoção</small><s>R$ 647</s><span class="menos">−R$ 150</span><b>R$ 497</b></div>
+          <p class="cp-extra"><strong>1ª mensalidade por <em>R$ 9,90</em></strong>, junto com a implantação. Depois, R$ 79/mês. Fidelidade de 6 meses.</p>
+          <p class="cp-paga">Implantação à vista: Pix ou débito.</p>
+          <a class="btn" href="#cadastro" data-ir data-plano="PlanUp Essencial">Quero o Essencial</a>
           <ul class="cp-inclui"><li>Site com agenda, planilha e WhatsApp</li><li>Endereço, hospedagem e manutenção</li><li>Painel de preços e horários</li><li>Suporte das 9h às 17h</li><li>2 pedidos de alteração por ano</li></ul>
         </article>
         <article class="cp-plano top">
           <div class="cp-plano-cab"><div><span class="pu">Plan<i>Up</i></span><h3>Premium</h3></div><span class="cp-mais"><i>★</i><span>Mais completo</span></span></div>
           <p class="para">Organiza a agenda e traz cliente novo.</p>
           <div class="cp-mensal"><small>Mensalidade</small><b>R$ 129<span>/mês</span></b></div>
-          <div class="cp-impl"><small>Implantação no anual</small><s>R$ 947</s><span class="menos">−R$ 250</span><b>R$ 697</b></div>
-          <p class="cp-extra"><strong>12º mês grátis</strong> · fidelidade de 12 meses</p>
-          <a class="btn" href="#cadastro" data-ir data-plano="PlanUp Premium Anual">Quero o Premium <span class="seta">→</span></a>
+          <div class="cp-impl"><small>Implantação na promoção</small><s>R$ 947</s><span class="menos">−R$ 250</span><b>R$ 697</b></div>
+          <p class="cp-extra"><strong>1ª mensalidade por <em>R$ 19,90</em></strong>, junto com a implantação. Depois, R$ 129/mês. Fidelidade de 6 meses.</p>
+          <p class="cp-paga">Implantação no Pix ou em até 3x no cartão.</p>
+          <a class="btn" href="#cadastro" data-ir data-plano="PlanUp Premium">Quero o Premium <span class="seta">→</span></a>
           <ul class="cp-inclui"><li>Tudo do Essencial</li><li>Suporte 24 horas, com triagem</li><li>1 pedido de alteração por mês</li><li>Google Meu Negócio configurado</li><li>Kit de divulgação: QR code, story e mensagem</li><li>Check-up do site a cada 3 meses</li></ul>
         </article>
       </div>
-      <p class="cp-mensal-nota">Prefere o <b>mensal</b>? A mensalidade é a mesma; a implantação fica em R$ 647 ou R$ 947, com fidelidade de 6 meses. Pix sem acréscimo ou até 3x no cartão.</p>
     </div>
   </section>
 
   <section class="cp-sec">
     <div class="cp-w">
-      <div class="cp-garantia">
-        <div class="cp-selo"><div><b>7</b><span>dias</span></div></div>
-        <div><h2>No ar em 7 dias, ou a primeira mensalidade é nossa.</h2><p>O prazo conta a partir do briefing completo: a lista com seus serviços, preços, fotos e horários. Passou disso, você não paga a primeira mensalidade.</p></div>
-      </div>
+      <div class="cp-pag">
+        <h2>Como funciona o pagamento.</h2>
+        <ol>
+          <li><div><b>Na assinatura, um pagamento só</b><p>Implantação + 1ª mensalidade da promoção: <strong>R$ 497 + <em>R$ 9,90</em></strong> no Essencial ou <strong>R$ 697 + <em>R$ 19,90</em></strong> no Premium.</p></div></li>
+          <li><div><b>Do 2º mês em diante</b><p>R$ 79 ou R$ 129 por mês, cobrados todo mês, como uma assinatura.</p></div></li>
+          <li><div><b>Fidelidade de 6 meses</b><p>Contados da assinatura do contrato. Depois, segue mês a mês.</p></div></li>
+          <li><div><b>Como pagar a implantação</b><p>Essencial: à vista, no Pix ou no débito. Premium: no Pix ou em até 3x no cartão, com a taxa da maquininha por sua conta.</p></div></li>
+        </ol>
+</div>
     </div>
   </section>
 
@@ -853,7 +1062,7 @@ body { color: var(--cp-texto); font-size: 16px; }
         <details><summary>Já uso um app de agendamento. Por que mudar?</summary><p>No app, você configura tudo e fica dentro do perfil dele. No PlanUp, o site é seu, com seu nome e seu endereço, e quem configura e cuida somos nós.</p></details>
         <details><summary>Serve para o meu negócio?</summary><p>Se você vive de hora marcada, serve: salão, barbearia, pet shop, clínica, consultório, estética e estúdio. Na dúvida, cadastre-se e a gente conversa.</p></details>
         <details><summary>E se eu quiser cancelar?</summary><p>Domínio, Gmail, planilhas e a lista de clientes são seus. O código e o visual do site são da Freguesia, e o site sai do ar.</p></details>
-        <details><summary>Como eu pago?</summary><p>A implantação no Pix, sem acréscimo, ou em até 3x no cartão. A mensalidade é cobrada todo mês.</p></details>
+        <details><summary>Como eu pago?</summary><p>Na assinatura, você paga a implantação e a 1ª mensalidade da promoção juntas. No Essencial, à vista, no Pix ou no débito. No Premium, no Pix ou em até 3x no cartão. Do 2º mês em diante, a mensalidade é cobrada todo mês.</p></details>
       </div>
     </div>
   </section>
@@ -864,14 +1073,13 @@ body { color: var(--cp-texto); font-size: 16px; }
       <h2 class="cp-h2">Seu <span class="pu-g">PlanUp</span> pode estar no ar semana que vem.</h2>
       <p class="cp-intro">Deixe seu contato. Na conversa você vê como ficaria o seu site e qual plano faz sentido para você.</p>
       <a class="btn" href="#cadastro" data-ir>Quero meu PlanUp <span class="seta">→</span></a>
-      <p class="cp-ps"><b>PS:</b> se o seu site não estiver no ar em 7 dias depois do briefing, a primeira mensalidade é nossa.</p>
     </div>
   </section>
 </main>
 
 <footer class="cp-rodape"><div class="cp-w"><span>© 2026 Freguesia · freguesiaweb.com.br</span><span><a href="../">Conheça a Freguesia</a> · <a href="https://instagram.com/freguesiaweb" target="_blank" rel="noopener">@freguesiaweb</a></span></div></footer>
 
-<div class="cp-barra" id="cp-barra"><span class="tempo">Condição do anual<b data-tempo>30:00</b></span><a class="btn" href="#cadastro" data-ir>Quero meu PlanUp <span class="seta">→</span></a></div>
+<div class="cp-barra" id="cp-barra"><span class="tempo">Promoção<b data-tempo>30:00</b></span><a class="btn" href="#cadastro" data-ir>Quero meu PlanUp <span class="seta">→</span></a></div>
 
 <script>
 // Cadastro (captação): o mesmo formulário no site (#cadastro) e na futura página /comecar.
@@ -992,10 +1200,10 @@ body { color: var(--cp-texto); font-size: 16px; }
 (function () {
   var calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ---------- contagem de 30 minutos da condição do anual ----------
+  // ---------- contagem de 30 minutos da promoção ----------
   // Começa na primeira visita e fica guardada no navegador: recarregar ou voltar depois não zera.
   // Não muda preço. Quando acaba, o relógio some e o convite é para falar hoje.
-  var CHAVE = 'freguesia-condicao-anual', DURA = 30 * 60 * 1000, fim;
+  var CHAVE = 'freguesia-promocao', DURA = 30 * 60 * 1000, fim;
   try { fim = Number(localStorage.getItem(CHAVE)); if (!fim) { fim = Date.now() + DURA; localStorage.setItem(CHAVE, String(fim)); } } catch (e) { fim = Date.now() + DURA; }
   var tempos = document.querySelectorAll('[data-tempo]'), cMin = document.querySelector('[data-min]'), cSeg = document.querySelector('[data-seg]');
   function pinta() {
@@ -1005,8 +1213,8 @@ body { color: var(--cp-texto); font-size: 16px; }
     cMin.textContent = txt.slice(0, 2); cSeg.textContent = txt.slice(3);
     if (!falta) {
       document.documentElement.classList.add('fim');
-      document.querySelector('[data-aviso]').textContent = 'R$ 497 + 12º mês grátis. Fale com a gente hoje.';
-      document.querySelector('.cp-oferta p').innerHTML = 'Implantação de <s>R$ 647</s> por <strong>R$ 497</strong> e o 12º mês grátis. Fale com a gente hoje.';
+      document.querySelector('[data-aviso]').textContent = '1ª mensalidade a R$ 9,90. Fale com a gente hoje.';
+      document.querySelector('.cp-oferta p').innerHTML = 'Implantação de <s>R$ 647</s> por <strong>R$ 497</strong> e a 1ª mensalidade a R$ 9,90. Fale com a gente hoje.';
       var chip = document.querySelector('.cp-chip-tempo span'); if (chip) chip.textContent = 'Fale com a gente hoje para garantir';
       return;
     }
@@ -1047,6 +1255,104 @@ body { color: var(--cp-texto); font-size: 16px; }
   var ds = document.querySelectorAll('.cp-faq details');
   ds.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) ds.forEach(function (o) { if (o !== d) o.open = false; }); }); });
 })();
+</script>
+<script>
+// Promoção por fase: troca sozinha pela data, no horário de Brasília. Ninguém precisa publicar à meia-noite.
+// Fases em freguesia-docs/empresa.md (calendário da promoção). Para testar uma data: ?promo=2026-12-28
+(function () {
+  var FASES = [
+    { id: 'natal',   nome: 'Promoção de Natal',         curto: 'Promoção de Natal',     ate: '2026-12-26T23:59:59-03:00', conta: '2026-12-26T23:59:59-03:00' },
+    { id: 'anonovo', nome: 'Promoção de Ano Novo',      curto: 'Promoção de Ano Novo',  ate: '2027-01-02T23:59:59-03:00', conta: '2027-01-09T23:59:59-03:00' },
+    { id: 'ultima',  nome: 'Última semana da promoção', curto: 'Última semana',         ate: '2027-01-09T23:59:59-03:00', conta: '2027-01-09T23:59:59-03:00' }
+  ];
+  var desloca = 0, q = null;
+  try { q = new URLSearchParams(location.search).get('promo'); } catch (e) {}
+  if (q) { var t = Date.parse(q + 'T12:00:00-03:00'); if (!isNaN(t)) desloca = t - Date.now(); }
+  function agora() { return Date.now() + desloca; }
+  // Botão de desligar: true tira faixa, cronômetro e enfeites na hora, mesmo antes de 10/01 (os preços dos cartões não mudam: a condição depois de 10/01 está [A DECIDIR] no Financeiro).
+  // Sem isso, o site normal volta sozinho em 10/01/2027. Os enfeites nunca apagam nada do site: só ficam por cima, nas fases da promoção.
+  var ENCERRADA = false;
+  var fase = null;
+  if (!ENCERRADA) for (var i = 0; i < FASES.length; i++) if (agora() <= Date.parse(FASES[i].ate)) { fase = FASES[i]; break; }
+  var raiz = document.documentElement;
+  if (!fase) { raiz.setAttribute('data-promo', 'fim'); return; }
+  raiz.setAttribute('data-promo', fase.id);
+  document.querySelectorAll('[data-promo-nome]').forEach(function (el) { el.textContent = fase.nome; });
+  document.querySelectorAll('[data-promo-curto]').forEach(function (el) { el.textContent = fase.curto; });
+  // contagem até o fim da fase (Natal: 26/12; depois: 09/01). Celular: dias, horas e minutos; computador: também segundos
+  // computador: o × fecha a faixa até o fim da visita
+  var faixa = document.getElementById('promo-faixa'), FECHOU = 'freguesia-faixa-fechada';
+  try { if (faixa && sessionStorage.getItem(FECHOU)) faixa.hidden = true; } catch (e) {}
+  var x = faixa && faixa.querySelector('.pf-x');
+  if (x) x.addEventListener('click', function () { faixa.hidden = true; try { sessionStorage.setItem(FECHOU, '1'); } catch (e) {} });
+  parallax();
+  var caixas = document.querySelectorAll('[data-promo-conta]');
+  if (!caixas.length) return;
+  var fim = Date.parse(fase.conta);
+  function dois(n) { return String(n).padStart(2, '0'); }
+  function pinta() {
+    var f = Math.max(0, fim - agora()), m = Math.floor(f / 60000);
+    caixas.forEach(function (c) {
+      c.querySelector('[data-d]').textContent = dois(Math.floor(m / 1440));
+      c.querySelector('[data-h]').textContent = dois(Math.floor(m / 60) % 24);
+      c.querySelector('[data-m]').textContent = dois(m % 60);
+      var sg = c.querySelector('[data-s]'); if (sg) sg.textContent = dois(Math.floor(f / 1000) % 60);
+    });
+    if (f > 0) setTimeout(pinta, 1000 - (agora() % 1000) + 20);
+  }
+  pinta();
+
+  // Parallax dos enfeites ([data-par] = profundidade). Computador: segue o mouse.
+  // Celular: segue a rolagem e, onde o aparelho libera sem pedir permissão (Android), a inclinação.
+  // O iPhone pede permissão para o movimento; não pedimos, fica só a rolagem.
+  function parallax() {
+    var els = [].slice.call(document.querySelectorAll('[data-par]'));
+    if (!els.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var mx = 0, my = 0, pend = false;
+    function aplica() {
+      pend = false;
+      var vh = innerHeight;
+      els.forEach(function (el) {
+        if (!el.offsetParent) return;
+        var k = +el.getAttribute('data-par') || 1, r = el.getBoundingClientRect();
+        var rol = Math.max(-70, Math.min(70, ((r.top + r.height / 2) - vh / 2) * -0.06 * k)); // fora da tela não precisa ir longe
+        el.style.setProperty('--px', (mx * 14 * k).toFixed(1) + 'px');
+        el.style.setProperty('--py', (my * 10 * k + rol).toFixed(1) + 'px');
+      });
+    }
+    function pede() { if (!pend) { pend = true; requestAnimationFrame(aplica); } }
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      addEventListener('mousemove', function (e) { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; pede(); }, { passive: true });
+    } else if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+      addEventListener('deviceorientation', function (e) {
+        if (e.gamma == null) return;
+        mx = Math.max(-1, Math.min(1, e.gamma / 30)) * .5; my = Math.max(-1, Math.min(1, (e.beta - 45) / 30)) * .5; pede();
+      }, { passive: true });
+    }
+    addEventListener('scroll', pede, { passive: true });
+    pede();
+    balanco();
+  }
+
+  // As bolas penduradas do topo balançam mais quando a página rola, como um pêndulo, e voltam devagar.
+  function balanco() {
+    var bolas = [].slice.call(document.querySelectorAll('.en-hero .bl'));
+    if (!bolas.length) return;
+    var ang = 0, vel = 0, ultimo = scrollY, rodando = false;
+    function passo() {
+      var acel = -ang * 0.06 - vel * 0.08;   // mola que puxa de volta + atrito
+      vel += acel; ang += vel;
+      bolas.forEach(function (b, k) { b.style.setProperty('--sw', (ang * (k ? 0.8 : 1)).toFixed(2) + 'deg'); });
+      if (Math.abs(ang) > 0.02 || Math.abs(vel) > 0.02) requestAnimationFrame(passo); else { rodando = false; }
+    }
+    addEventListener('scroll', function () {
+      var d = scrollY - ultimo; ultimo = scrollY;
+      vel += Math.max(-1.2, Math.min(1.2, d * 0.02));
+      if (!rodando) { rodando = true; requestAnimationFrame(passo); }
+    }, { passive: true });
+  }
+})();
+
 </script>
 </body>
 </html>
