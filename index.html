@@ -556,15 +556,7 @@ dialog::backdrop { background: rgba(8,7,12,.7); backdrop-filter: blur(6px); }
 .precos-cab p { color: var(--night-muted); }
 .vantagens { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; font-size: .88rem; color: var(--night-muted); margin-top: 14px; }
 .cards-preco { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 900px; margin: 30px auto 0; align-items: stretch; }
-@media (max-width: 800px) {
-  .cards-preco { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 22px -20px 0; padding: 26px 20px 30px; scrollbar-width: none; overscroll-behavior-x: contain; max-width: none; }
-  .cards-preco::-webkit-scrollbar { display: none; }
-  .cards-preco .card-p { flex: none; width: 84%; scroll-snap-align: center; }
-  .pontos-p { display: flex; }
-}
-.pontos-p { display: none; justify-content: center; gap: 6px; margin-top: -10px; }
-.pontos-p i { width: 7px; height: 7px; border-radius: 99px; background: var(--night-line); transition: width .3s var(--ease-out), background .3s ease; }
-.pontos-p i.on { width: 22px; background: var(--grad); }
+@media (max-width: 800px) { .cards-preco { grid-template-columns: 1fr; gap: 16px; margin-top: 22px; } }
 .card-p { position: relative; border: 1px solid var(--night-line); background: var(--night-2); border-radius: 22px; padding: 26px 24px; display: grid; gap: 16px; align-content: start; min-width: 0; transition: transform .35s var(--ease-out), opacity .3s ease, box-shadow .35s ease, filter .3s ease; }
 .card-p.top { background: linear-gradient(160deg, #2c2152, #1b1532 55%, #2d1822); border-color: transparent; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 80px -30px rgba(139,70,201,.8), 0 0 60px -10px rgba(240,106,75,.35); }
 .card-p.top::before { content: ""; position: absolute; inset: -1px; border-radius: 23px; padding: 1px; background: var(--grad); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
@@ -581,7 +573,7 @@ dialog::backdrop { background: rgba(8,7,12,.7); backdrop-filter: blur(6px); }
 .caixa-v small { color: var(--night-muted); font-size: .82rem; font-weight: 600; }
 .caixa-v .num { white-space: nowrap; font: 800 clamp(1.45rem, 5.6vw, 2.1rem)/1 var(--font-display); letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
 .caixa-v .num em { font: 600 .85rem var(--font-body); font-style: normal; color: var(--night-muted); letter-spacing: 0; }
-@container (max-width: 150px) { .caixa-v .num em { display: block; margin-top: 6px; } }
+@container (max-width: 170px) { .caixa-v .num { font-size: 17cqi; } .caixa-v .num em { font-size: .72rem; } }
 .caixa-v s { color: var(--night-muted); font-size: .85rem; height: 1.2em; }
 .caixa-v .menos { justify-self: start; font-size: .82rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: #1f8a5b; color: #fff; }
 .caixa-v.impl { border-color: rgba(31,138,91,.6); box-shadow: inset 0 0 30px -12px rgba(63,196,138,.5); }
@@ -591,6 +583,7 @@ dialog::backdrop { background: rgba(8,7,12,.7); backdrop-filter: blur(6px); }
 .primeiro { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 14px; border-radius: 14px; background: rgba(31,138,91,.12); border: 1px solid rgba(63,196,138,.35); font-size: .9rem; color: var(--night-ink); }
 .primeiro s { color: var(--night-muted); }
 .primeiro strong { color: #8ff0c0; font: 800 1.15rem/1 var(--font-display); letter-spacing: -0.03em; }
+.primeiro small span { display: block; }
 .primeiro small { width: 100%; color: var(--night-muted); font-size: .8rem; }
 .paga { font-size: .84rem; color: var(--night-muted); margin-top: -6px; }
 .card-p .btn { justify-content: center; width: 100%; background: var(--night-3); color: var(--night-ink); border-color: var(--night-line); }
@@ -600,8 +593,44 @@ dialog::backdrop { background: rgba(8,7,12,.7); backdrop-filter: blur(6px); }
 .inclui ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
 .inclui li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; color: var(--night-ink); }
 .inclui li::before { content: "✓"; color: #3fc48a; font-weight: 800; }
-.inclui li.nao { color: var(--night-muted); }
-.inclui li.nao::before { content: "×"; color: #ff7d7d; }
+.inclui li { position: relative; }
+.inclui sup { font-size: .7em; color: var(--night-muted); margin-left: 1px; }
+.paga sup, .primeiro sup { font-size: .75em; }
+/* o que o Premium tem a mais: "+" no que melhora, estrela dourada nos bônus */
+.inclui li.mais::before { content: "+"; color: #c7a6ff; font-size: 1.1em; line-height: 1.15; }
+.inclui li.b::before { content: "★"; color: #f3c56b; text-shadow: 0 0 10px rgba(243,197,107,.55); }
+.inclui li.b .nm { font-weight: 700; color: #f6d58e; background: linear-gradient(100deg, #f3c56b 0 40%, #fff7e0 50%, #f3c56b 60% 100%) 120% 0 / 250% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.inclui ul.brilha li.b .nm { animation: brilho 1.5s var(--ease-out) both; }
+.inclui ul.brilha li.b:nth-child(7) .nm { animation-delay: .12s; } .inclui ul.brilha li.b:nth-child(8) .nm { animation-delay: .24s; } .inclui ul.brilha li.b:nth-child(9) .nm { animation-delay: .36s; }
+@media (hover: hover) { .inclui li.b:hover .nm { animation: brilho2 1.1s var(--ease-out); } }
+@keyframes brilho { from { background-position: 120% 0; } to { background-position: -20% 0; } }
+@keyframes brilho2 { from { background-position: 120% 0; } to { background-position: -20% 0; } }
+/* (?) com a explicação: sobe com fade, sem empurrar a lista */
+.dica { position: relative; display: inline-block; width: 14px; height: 14px; margin-left: 6px; vertical-align: -1px; padding: 0; border: 0; border-radius: 50%; background: none; color: rgba(255,255,255,.5); cursor: help; transition: color .2s ease; }
+.dica svg { display: block; width: 100%; height: 100%; }
+.dica::after { content: ""; position: absolute; inset: -12px; }
+.inclui li.b .dica { color: rgba(243,197,107,.75); }
+.dica:hover, .dica:focus-visible, .dica[aria-expanded="true"] { color: #fff; }
+.balao { position: absolute; z-index: 6; left: 26px; right: 0; bottom: calc(100% + 8px); padding: 9px 12px; border-radius: 12px; background: #fff; color: #1b1730; font-size: .8rem; font-weight: 500; line-height: 1.4; box-shadow: 0 14px 30px -10px rgba(0,0,0,.6); opacity: 0; translate: 0 6px; pointer-events: none; transition: opacity .2s ease, translate .25s var(--ease-out); }
+.dica[aria-expanded="true"] + .balao, .dica:focus-visible + .balao { opacity: 1; translate: 0 0; }
+@media (hover: hover) { .dica:hover + .balao { opacity: 1; translate: 0 0; } }
+/* no Essencial, uma linha discreta lembra o que vem a mais no Premium (ocupa o espaço vazio ao lado) */
+.no-premium { margin-top: 6px; padding-top: 12px; border-top: 1px dashed var(--night-line); color: var(--night-muted); font-size: .82rem; line-height: 1.5; }
+.no-premium b { color: #e9c98a; font-weight: 600; }
+/* comparativo: só no celular, fechado */
+.comparar { display: none; max-width: 900px; margin: 16px auto 0; border: 1px solid var(--night-line); border-radius: 18px; background: var(--night-2); }
+.comparar summary { cursor: pointer; list-style: none; padding: 14px 18px; font: 700 .95rem var(--font-display); display: flex; justify-content: space-between; align-items: center; }
+.comparar summary::-webkit-details-marker { display: none; }
+.comparar summary::after { content: "+"; font-size: 1.3rem; color: var(--night-muted); }
+.comparar[open] summary::after { content: "−"; }
+.comparar table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+.comparar th, .comparar td { padding: 9px 10px; border-top: 1px solid var(--night-line); text-align: center; }
+.comparar th[scope="row"] { text-align: left; font-weight: 500; color: var(--night-ink); padding-left: 18px; }
+.comparar thead th { font: 700 .8rem var(--font-display); color: var(--night-muted); }
+.comparar thead th:last-child, .comparar td:last-child { background: rgba(139,70,201,.12); }
+.comparar i { font-style: normal; font-weight: 800; } .comparar .ok { color: #3fc48a; } .comparar .st { color: #f3c56b; } .comparar .nao { color: var(--night-muted); }
+@media (max-width: 800px) { .comparar { display: block; } }
+.letras span { display: block; } .letras span + span { margin-top: 4px; }
 .sob-medida { max-width: 900px; margin: 26px auto 0; position: relative; border-radius: 22px; padding: 2px; background: linear-gradient(100deg, #4f3bd9, #8b46c9, #f06a4b, #8b46c9, #4f3bd9); background-size: 300% 100%; animation: borda 8s linear infinite; }
 @keyframes borda { to { background-position: 300% 0; } }
 .sob-medida > div { border-radius: 20px; background: var(--night-2); padding: 22px 26px; display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; }
@@ -924,13 +953,16 @@ html[data-promo="natal"] #investimento { background: linear-gradient(180deg, rgb
 .en-preco .pr { top: 250px; right: 13%; width: 96px; aspect-ratio: 320 / 302; animation: flutua 6.5s ease-in-out -2s infinite alternate; }
 
 /* etiqueta de presente com a 1ª mensalidade: o valor fica grande, dentro da etiqueta */
-html[data-promo="natal"] .primeiro { overflow: hidden; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto 1fr; column-gap: 16px; row-gap: 2px; align-items: start; padding: 14px 16px 14px 12px; background: rgba(255,255,255,.04); border-color: rgba(233,196,120,.35); }
+html[data-promo="natal"] .primeiro { overflow: hidden; display: grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto auto auto 1fr; column-gap: 16px; row-gap: 2px; align-items: start; padding: 14px 16px 14px 12px; background: rgba(255,255,255,.04); border-color: rgba(233,196,120,.35); }
 /* a caixa do texto acompanha o quadro dourado da etiqueta (x 88–270 e y 200–450 de 360x464), então o valor fica no centro dela mesmo inclinado */
 html[data-promo="natal"] .primeiro strong { --et: 150px; grid-row: 1 / 4; grid-column: 1; display: flex; align-items: center; justify-content: center; width: var(--et); aspect-ratio: 360 / 464; margin: -34px 0 0; padding: calc(var(--et) * .517) calc(var(--et) * .25) 0 calc(var(--et) * .2444); word-spacing: 100vw; background: url(/img/natal/etiqueta.webp) no-repeat center / contain; color: #fff6e6; text-align: center; font-size: calc(var(--et) * .19); line-height: .95; letter-spacing: -0.045em; rotate: -6deg; text-shadow: 0 1px 2px rgba(60,0,0,.5); filter: drop-shadow(0 10px 12px rgba(0,0,0,.45)); }
 html[data-promo="natal"] .primeiro strong::first-line { font-size: .58em; letter-spacing: 0; }
-html[data-promo="natal"] .primeiro > span { grid-column: 2; font-weight: 700; padding-top: 6px; }
-html[data-promo="natal"] .primeiro s { grid-column: 2; }
-html[data-promo="natal"] .primeiro small { grid-column: 2; width: auto; }
+html[data-promo="natal"] .primeiro strong { grid-row: 1 / 6; }
+/* à direita da etiqueta: rótulo, o preço cheio riscado em destaque e a regra numa linha curta */
+html[data-promo="natal"] .primeiro > span { grid-row: 2; grid-column: 2; font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #e9c98a; }
+html[data-promo="natal"] .primeiro s { grid-row: 3; grid-column: 2; font: 800 1.7rem/1.1 var(--font-display, sans-serif); letter-spacing: -0.04em; color: rgba(255,255,255,.5); text-decoration-color: #ff7d6b; text-decoration-thickness: 3px; white-space: nowrap; }
+html[data-promo="natal"] .primeiro s::before { content: "de "; font-size: .5em; font-weight: 600; letter-spacing: 0; text-decoration: none; display: inline-block; margin-right: 2px; }
+html[data-promo="natal"] .primeiro small { grid-row: 4; grid-column: 2; width: auto; margin-top: 4px; font-size: .8rem; line-height: 1.4; }
 
 @media (max-width: 600px) {
   html[data-promo="natal"] .primeiro { column-gap: 10px; padding-left: 16px; }
@@ -978,13 +1010,6 @@ html[data-promo="natal"] .palco { --l1: 214, 58, 62 !important; --l2: 196, 132, 
 html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
 /* no celular o P do topo sai um pouco mais largo na fonte pequena: o gorro anda um pouco para a direita para assentar igual */
 @media (max-width: 600px) { .eyebrow-pu .gorro { left: -.13em; } }
-
-/* /comecar: etiqueta de Natal na 1ª mensalidade dos cartões dos planos (mesma etiqueta da home) */
-.cp-etiqueta { display: none; }
-html[data-promo="natal"] .cp-extra { position: relative; overflow: hidden; display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; padding: 12px 14px 12px 14px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(233,196,120,.35); }
-
-html[data-promo="natal"] .cp-extra .cp-etiqueta { --et: 118px; position: static; grid-column: 1; display: flex; align-items: center; justify-content: center; width: var(--et); aspect-ratio: 360 / 464; margin: -30px 0 -2px; padding: calc(var(--et) * .517) calc(var(--et) * .25) 0 calc(var(--et) * .2444); word-spacing: 100vw; background: url(/img/natal/etiqueta.webp) no-repeat center / contain; color: #fff6e6; text-align: center; font: 800 calc(var(--et) * .19) / .95 var(--font-display, "Bricolage Grotesque", system-ui, sans-serif); letter-spacing: -0.045em; rotate: -6deg; text-shadow: 0 1px 2px rgba(60,0,0,.5); filter: drop-shadow(0 8px 10px rgba(0,0,0,.4)); }
-html[data-promo="natal"] .cp-extra .cp-etiqueta::first-line { font-size: .58em; letter-spacing: 0; }
 
 </style>
 </head>
@@ -1125,12 +1150,10 @@ html[data-promo="natal"] .cp-extra .cp-etiqueta::first-line { font-size: .58em; 
             <div class="caixa-v"><small>Mensalidade</small><span class="num">R$ 79<em>/mês</em></span></div>
             <div class="caixa-v impl"><small>Implantação</small><span class="num">R$ 497</span><s>R$ 647</s><span class="menos">−R$ 150</span></div>
           </div>
-          <p class="primeiro"><span>1ª mensalidade</span><s>R$ 79</s><strong>R$ 9,90</strong><small>Junto com a implantação, num pagamento só. Depois, R$ 79/mês.</small></p>
+          <p class="primeiro"><span>1ª mensalidade</span><s>R$&nbsp;79</s><strong>R$ 9,90</strong><small><span>Junto com a implantação.</span><span>Depois, R$&nbsp;79/mês.</span></small></p>
           <p class="paga">Implantação à vista: Pix ou débito.</p>
           <a class="btn" href="https://wa.me/5561995078697?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Freguesia%20e%20quero%20o%20PlanUp%20Essencial.%20Podemos%20marcar%20uma%20conversa%3F" target="_blank" rel="noopener">Quero o Essencial</a>
-          <div class="inclui"><b>O que inclui</b><ul>
-            <li>Site com agenda, planilha e WhatsApp</li><li>Domínio, hospedagem e manutenção</li><li>Painel de preços e horários</li><li>Suporte das 9h às 17h</li><li>2 pedidos de alteração por ano</li>
-            <li class="nao">Google Meu Negócio</li><li class="nao">Kit de divulgação</li><li class="nao">Cartão por profissional</li></ul></div>
+          <div class="inclui"><b>O que inclui</b><ul><li><span>Site com agenda, planilha e WhatsApp</span></li><li><span>Domínio, hospedagem e manutenção</span></li><li><span>Painel de preços e horários</span></li><li><span>Suporte em horário comercial</span></li><li><span>2 pedidos de alteração a cada 6 meses<sup>*</sup></span></li></ul><p class="no-premium">No Premium, também: <b>Posicionamento no Google, Kit de Lançamento, Agenda por profissional e Check-up a cada 3 meses</b>.</p></div>
         </article>
         <article class="card-p top">
           <div class="topo-c"><h3><span class="prod"><span class="pu">Plan<i>Up</i></span></span>Premium</h3><span class="selo">Mais completo</span></div>
@@ -1139,16 +1162,15 @@ html[data-promo="natal"] .cp-extra .cp-etiqueta::first-line { font-size: .58em; 
             <div class="caixa-v"><small>Mensalidade</small><span class="num">R$ 129<em>/mês</em></span></div>
             <div class="caixa-v impl"><small>Implantação</small><span class="num">R$ 697</span><s>R$ 947</s><span class="menos">−R$ 250</span></div>
           </div>
-          <p class="primeiro"><span>1ª mensalidade</span><s>R$ 129</s><strong>R$ 19,90</strong><small>Junto com a implantação, num pagamento só. Depois, R$ 129/mês.</small></p>
-          <p class="paga">Implantação no Pix ou em até 3x no cartão.</p>
+          <p class="primeiro"><span>1ª mensalidade</span><s>R$&nbsp;129</s><strong>R$ 19,90</strong><small><span>Junto com a implantação.</span><span>Depois, R$&nbsp;129/mês.</span></small></p>
+          <p class="paga">Implantação no Pix ou em até 3x no cartão<sup>**</sup>.</p>
           <a class="btn" href="https://wa.me/5561995078697?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Freguesia%20e%20quero%20o%20PlanUp%20Premium.%20Podemos%20marcar%20uma%20conversa%3F" target="_blank" rel="noopener">Quero o Premium <span class="seta">→</span></a>
-          <div class="inclui"><b>Tudo do Essencial, mais</b><ul>
-            <li>Suporte 24 horas, com triagem</li><li>1 pedido de alteração por mês</li><li>Google Meu Negócio configurado</li><li>Kit de divulgação: QR code, story e mensagem</li><li>Cartão por profissional</li><li>Check-up do site a cada 3 meses</li></ul></div>
+          <div class="inclui"><b>O que inclui</b><ul><li><span>Site com agenda, planilha e WhatsApp</span></li><li><span>Domínio, hospedagem e manutenção</span></li><li><span>Painel de preços e horários</span></li><li class="mais"><span>Atendimento prioritário<button class="dica" type="button" aria-expanded="false" aria-controls="dica-suporte" aria-label="O que é Atendimento prioritário?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.4"/><path d="M9.2 9.1a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.6-2.8 2.6"/><path d="M12 17.1h.01" stroke-width="2.8"/></svg></button><span class="balao" id="dica-suporte" role="note">Mande o pedido a qualquer hora: a confirmação vem na hora e a solução sai na frente da fila.</span></span></li><li class="mais"><span>1 pedido de alteração por mês<sup>*</sup></span></li><li class="b"><span><span class="nm">Posicionamento no Google</span><button class="dica" type="button" aria-expanded="false" aria-controls="dica-0" aria-label="O que é Posicionamento no Google?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.4"/><path d="M9.2 9.1a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.6-2.8 2.6"/><path d="M12 17.1h.01" stroke-width="2.8"/></svg></button><span class="balao" id="dica-0" role="note">Seu negócio bem apresentado na busca e no Maps: fotos, horário, serviços e o botão de agendar.</span></span></li><li class="b"><span><span class="nm">Kit de Lançamento</span><button class="dica" type="button" aria-expanded="false" aria-controls="dica-1" aria-label="O que é Kit de Lançamento?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.4"/><path d="M9.2 9.1a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.6-2.8 2.6"/><path d="M12 17.1h.01" stroke-width="2.8"/></svg></button><span class="balao" id="dica-1" role="note">Arte de stories com a sua marca, QR code do agendamento pronto para imprimir e mensagens para o seu WhatsApp.</span></span></li><li class="b"><span><span class="nm">Agenda por profissional</span><button class="dica" type="button" aria-expanded="false" aria-controls="dica-2" aria-label="O que é Agenda por profissional?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.4"/><path d="M9.2 9.1a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.6-2.8 2.6"/><path d="M12 17.1h.01" stroke-width="2.8"/></svg></button><span class="balao" id="dica-2" role="note">Cada profissional com foto e um link que abre a agenda já com ele escolhido. Bom para a bio.</span></span></li><li class="b"><span><span class="nm">Check-up a cada 3 meses</span><button class="dica" type="button" aria-expanded="false" aria-controls="dica-3" aria-label="O que é Check-up a cada 3 meses?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.4"/><path d="M9.2 9.1a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.6-2.8 2.6"/><path d="M12 17.1h.01" stroke-width="2.8"/></svg></button><span class="balao" id="dica-3" role="note">A gente confere o site e a agenda e te avisa que está tudo certo.</span></span></li></ul></div>
         </article>
       </div>
-      <div class="pontos-p" id="pontos-p" aria-hidden="true"><i class="on"></i><i></i></div>
+      <details class="comparar"><summary>Compare os planos lado a lado</summary><table><thead><tr><th></th><th scope="col">Essencial</th><th scope="col">Premium</th></tr></thead><tbody><tr><th scope="row">Site com agenda, planilha e WhatsApp</th><td><i class="ok" aria-label="Sim">✓</i></td><td><i class="ok" aria-label="Sim">✓</i></td></tr><tr><th scope="row">Domínio, hospedagem e manutenção</th><td><i class="ok" aria-label="Sim">✓</i></td><td><i class="ok" aria-label="Sim">✓</i></td></tr><tr><th scope="row">Painel de preços e horários</th><td><i class="ok" aria-label="Sim">✓</i></td><td><i class="ok" aria-label="Sim">✓</i></td></tr><tr><th scope="row">Suporte</th><td>Horário comercial</td><td>Prioritário</td></tr><tr><th scope="row">Pedidos de alteração<sup>*</sup></th><td>2 a cada 6 meses</td><td>1 por mês</td></tr><tr><th scope="row">Posicionamento no Google</th><td><i class="nao" aria-label="Não">—</i></td><td><i class="st" aria-label="Sim">★</i></td></tr><tr><th scope="row">Kit de Lançamento</th><td><i class="nao" aria-label="Não">—</i></td><td><i class="st" aria-label="Sim">★</i></td></tr><tr><th scope="row">Agenda por profissional</th><td><i class="nao" aria-label="Não">—</i></td><td><i class="st" aria-label="Sim">★</i></td></tr><tr><th scope="row">Check-up a cada 3 meses</th><td><i class="nao" aria-label="Não">—</i></td><td><i class="st" aria-label="Sim">★</i></td></tr></tbody></table></details>
       <div class="sob-medida"><div><span class="ic" aria-hidden="true">✦</span><div><b>Seu projeto é diferente?</b><p>Fora do PlanUp, a gente faz sob medida: fidelidade com QR code, lojinha, página de captação ou site sem agenda. A gente conversa e monta o orçamento.</p></div><a class="btn" href="https://wa.me/5561995078697?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Freguesia%20e%20tenho%20um%20projeto%20diferente.%20Podemos%20conversar%20sobre%20um%20or%C3%A7amento%3F" target="_blank" rel="noopener">Pedir orçamento <span class="seta">→</span></a></div></div>
-      <p class="letras" id="letras">Fidelidade de 6 meses. Preços da promoção de fim de ano. No cartão, a taxa do parcelamento fica com o cliente.</p>
+      <p class="letras" id="letras"><span>* Os pedidos de alteração não acumulam: o que não for usado no período não passa para o próximo.</span><span>** No cartão, a taxa do parcelamento fica com o cliente.</span><span>Fidelidade de 6 meses. Preços da promoção de fim de ano.</span></p>
     </div>
   </section>
 
@@ -1453,23 +1475,6 @@ html[data-promo="natal"] .cp-extra .cp-etiqueta::first-line { font-size: .58em; 
   // ---------- investimento ----------
   var cards = $('#cards-preco');
 
-  // celular: os planos viram carrossel. Pontinhos mostram qual está na tela
-  var pontos = $$('#pontos-p i');
-  cards.addEventListener('scroll', function () { var k = Math.round(cards.scrollLeft / Math.max(1, cards.scrollWidth - cards.clientWidth)); pontos.forEach(function (p, i) { p.classList.toggle('on', i === k); }); }, { passive: true });
-  cards.addEventListener('pointerdown', function () { mexeu = true; }); cards.addEventListener('touchstart', function () { mexeu = true; }, { passive: true });
-  // espia: desliza até mostrar boa parte do Premium e volta para o Essencial
-  function espiaCarrossel() {
-    if (mexeu || cards.scrollWidth <= cards.clientWidth + 4) return;
-    var premium = $$('.card-p', cards)[1]; cards.style.scrollSnapType = 'none';
-    cards.scrollTo({ left: premium.offsetLeft - cards.clientWidth * .45, behavior: 'smooth' });
-    setTimeout(function () { cards.scrollTo({ left: 0, behavior: 'smooth' }); setTimeout(function () { cards.style.scrollSnapType = ''; }, 700); }, 1300);
-  }
-  // ao chegar nos planos, o carrossel do celular mostra que tem o Premium ao lado
-  var mexeu = false;
-  if (!calmo) new IntersectionObserver(function (es, ob) {
-    if (!es[0].isIntersecting) return; ob.disconnect();
-    setTimeout(espiaCarrossel, 700);
-  }, { threshold: .6 }).observe(cards);
 
   // ---------- dúvidas: abrem ao passar o mouse ----------
   function abre(d) { if (d.open) return; d.open = true; if (calmo) return; var r = $('.resp', d), h = r.offsetHeight; r.animate([{ height: '0px', opacity: 0 }, { height: h + 'px', opacity: 1 }], { duration: 320, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }); }
@@ -1879,6 +1884,22 @@ html[data-promo="natal"] .cp-extra .cp-etiqueta::first-line { font-size: .58em; 
       if (!rodando) { rodando = true; requestAnimationFrame(passo); }
     }, { passive: true });
   }
+})();
+
+// (?) dos planos: no computador abre ao passar o mouse (CSS); no toque, abre e fecha no toque.
+(function () {
+  var dicas = [].slice.call(document.querySelectorAll('.inclui .dica'));
+  function fecha(exceto) { dicas.forEach(function (d) { if (d !== exceto) d.setAttribute('aria-expanded', 'false'); }); }
+  dicas.forEach(function (d) {
+    d.addEventListener('click', function (e) { e.stopPropagation(); var a = d.getAttribute('aria-expanded') === 'true'; fecha(d); d.setAttribute('aria-expanded', a ? 'false' : 'true'); });
+  });
+  document.addEventListener('click', function () { fecha(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fecha(); });
+  // bônus do Premium brilham uma vez quando o cartão aparece na tela (o mouse faz brilhar de novo)
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  [].slice.call(document.querySelectorAll('.inclui li.b')).forEach(function (li) { li.closest('ul').classList.add('espera'); });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('espera'); e.target.classList.add('brilha'); io.unobserve(e.target); } }); }, { threshold: .6 });
+  [].slice.call(document.querySelectorAll('.inclui ul.espera')).forEach(function (u) { io.observe(u); });
 })();
 
 </script>
