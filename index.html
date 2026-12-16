@@ -825,6 +825,12 @@ footer.rodape { margin-top: 64px; border-top: 1px solid var(--line); padding-blo
 .fc-dica.erro { color: var(--coral-ink); }
 .fc-dica button { font: inherit; font-weight: 700; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 
+/* próximo passo depois do cadastro: um bloco só, a reunião de briefing */
+.fc-prox { display: grid; gap: 6px; padding: 18px 0 0; border-top: 1px solid var(--line); }
+.fc-prox > span { font: 700 .72rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--coral-ink, #f06a4b); }
+.fc-prox b { font-size: 1.08rem; }
+.fc-prox p { margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.55; }
+
 .login-card h1 { font-size: 2rem; font-weight: 800; }
 .login-card p { color: var(--muted); font-size: .95rem; margin-top: 6px; }
 .login form { display: grid; gap: 14px; }
@@ -1260,7 +1266,7 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
       <span class="bolha-f b1"></span><span class="bolha-f b2"></span><span class="bolha-f b3"></span><span class="grade-f"></span>
       <span class="label">Próximo passo</span>
       <h2>Vamos tirar sua agenda do <span class="grad">WhatsApp?</span></h2>
-      <p>Cadastre-se em 30 segundos e agende uma reunião online com a nossa equipe, sem compromisso.</p>
+      <p>Cadastre-se em 30 segundos e agende a sua reunião de briefing. Você conhece um protótipo do seu site, sem compromisso.</p>
       <a class="btn btn-grande" id="btn-grande" href="#cadastro">Agendar reunião <span class="seta">→</span></a>
       <div class="provas"><span>No ar em 7 dias</span><span>Reunião sem compromisso</span><span>Pix sem acréscimo</span></div>
     </div>
@@ -1302,7 +1308,7 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
   <div class="login-fundo" aria-hidden="true"><div class="lf-col c1"><span class="lf-nome"><b>Elainy Ferraz</b>Salão de beleza</span><div class="lf-trilho"><img src="img/elainy-home-inteira.webp" alt="" loading="lazy"><img src="img/elainy-home-inteira.webp" alt="" loading="lazy"></div></div><div class="lf-col c2"><span class="lf-nome"><b>Dr. Marcelo Alvarenga</b>Odontologia</span><div class="lf-trilho"><img src="img/drm-home-inteira.webp" alt="" loading="lazy"><img src="img/drm-home-inteira.webp" alt="" loading="lazy"></div></div><div class="lf-col c3"><span class="lf-nome"><b>BarbermaN</b>Barbearia</span><div class="lf-trilho"><img src="img/bm-inicio.webp" alt="" loading="lazy"><img src="img/bm-cartao.webp" alt="" loading="lazy"><img src="img/bm-qr.webp" alt="" loading="lazy"><img src="img/bm-lista.webp" alt="" loading="lazy"><img src="img/bm-carimbado.webp" alt="" loading="lazy"><img src="img/bm-inicio.webp" alt="" loading="lazy"><img src="img/bm-cartao.webp" alt="" loading="lazy"><img src="img/bm-qr.webp" alt="" loading="lazy"><img src="img/bm-lista.webp" alt="" loading="lazy"><img src="img/bm-carimbado.webp" alt="" loading="lazy"></div></div></div>
   <div class="login-card cad-card">
     <a class="marca" href="#inicio" aria-label="Freguesia Web, início"><span class="lock"><svg class="ico" aria-hidden="true"><use href="#ico"/></svg><span class="wm">fregues<span class="i">ı<b></b></span>a</span></span></a>
-    <div><span class="eyebrow-pu"><span class="pu">Plan<i>Up</i></span><span>Site com agenda online</span></span><h1>Agende sua reunião.</h1><p>Preencha seus dados e nossa equipe entra em contato para agendar uma reunião online. Nela, entendemos como funciona o agendamento do seu negócio e apresentamos como ficaria o seu site.</p><p class="cad-interesse" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span></span> <b></b></p></div>
+    <div><span class="eyebrow-pu"><span class="pu">Plan<i>Up</i></span><span>Site com agenda online</span></span><h1>Agende sua reunião.</h1><p>O primeiro passo para o seu site com agenda online. Na reunião de briefing, entendemos o seu negócio e apresentamos um protótipo do seu site, já com a sua identidade.</p><p class="cad-interesse" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span></span> <b></b></p></div>
     <form class="f-cadastro" novalidate data-origem="site">
   <div class="fc-campos">
     <label>Seu nome<input type="text" name="nome" autocomplete="name" placeholder="Nome e sobrenome" required maxlength="80"></label>
@@ -1329,16 +1335,16 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
 <div class="fc-ok" hidden>
   <div class="fc-ok-cab">
     <span class="fc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
-    <div><h3>Cadastro recebido, <span class="fc-nome"></span>.</h3><p>Obrigado pelo interesse na Freguesia.</p></div>
+    <div><h3>Cadastro recebido, <span class="fc-nome"></span>.</h3><p>Falta só um passo: agendar a sua reunião.</p></div>
   </div>
-  <ol class="fc-passos">
-    <li><b>Agende a reunião</b><span>Pelo WhatsApp, você escolhe o melhor dia e horário. A reunião é online, pelo Google Meet ou pelo Zoom.</span></li>
-    <li><b>Entendemos o seu negócio</b><span>Como funciona o agendamento hoje e o que você precisa.</span></li>
-    <li><b>Apresentamos a proposta</b><span>Como ficaria o seu site, o plano indicado e o prazo de entrega.</span></li>
-  </ol>
+  <div class="fc-prox">
+    <span>Próximo passo</span>
+    <b>Reunião de briefing, online</b>
+    <p>Entendemos a rotina do seu negócio e reunimos tudo o que a produção do seu site precisa. Você conhece um protótipo do seu site, já com a sua identidade, e recebe a proposta do plano ideal.</p>
+  </div>
   <div class="fc-acoes">
-    <a class="btn fc-wa" href="#" target="_blank" rel="noopener"><span class="fc-wa-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span>Agendar reunião pelo WhatsApp <span class="seta">→</span></a>
-    <small>Se preferir, nossa equipe entra em contato em horário comercial.</small>
+    <a class="btn fc-wa" href="#" target="_blank" rel="noopener"><span class="fc-wa-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></span>Agendar minha reunião <span class="seta">→</span></a>
+    <small>Prefere aguardar? Nossa equipe entra em contato em horário comercial.</small>
   </div>
 </div>
 
@@ -1721,7 +1727,7 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
     var p = a.dataset.plano || '', orc = p === 'Projeto sob medida', ref = /^Referência: /.test(p);
     cadForm.plano.value = p;
     cadTit.innerHTML = orc ? 'Solicite seu orçamento.' : TIT0;
-    cadTxt.textContent = orc ? 'Preencha seus dados e nossa equipe entra em contato para agendar uma reunião online. Nela, entendemos o que você precisa e preparamos o orçamento.' : TXT0;
+    cadTxt.textContent = orc ? 'Na reunião de briefing, entendemos o seu projeto e apresentamos uma proposta sob medida.' : TXT0;
     cadChip.hidden = !p;
     cadChip.querySelector('span').textContent = orc ? 'Pedido:' : ref ? 'Inspirado em:' : 'Plano escolhido:';
     cadChip.querySelector('b').textContent = orc ? 'orçamento sob medida' : ref ? p.slice(12) : p;
