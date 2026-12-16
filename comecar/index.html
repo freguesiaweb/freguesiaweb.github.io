@@ -3,6 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+// Fase da promoção, decidida no <head>: a página já abre com o preço certo, sem piscar o preço velho.
+// Troca sozinha pela data, no horário de Brasília. Ninguém precisa publicar à meia-noite.
+// Calendário em freguesia-docs/empresa.md. Para testar uma data: ?promo=2027-01-10
+// Natal até 26/12; Ano Novo de 27/12 a 09/01 (uma fase só, sem "última semana", decisão de 16/12/2026).
+// De 10/01/2027 em diante: data-promo="fim" = sem faixa, sem cronômetro, sem enfeites e preço cheio
+// (implantação e 1ª mensalidade cheias; valores em fonte/planos/planos.py).
+(function () {
+  var FASES = [
+    { id: 'natal',   nome: 'Promoção de Natal',    curto: 'Promoção de Natal',    ate: '2026-12-26T23:59:59-03:00', conta: '2026-12-26T23:59:59-03:00' },
+    { id: 'anonovo', nome: 'Promoção de Ano Novo', curto: 'Promoção de Ano Novo', ate: '2027-01-09T23:59:59-03:00', conta: '2027-01-09T23:59:59-03:00' }
+  ];
+  // Botão de desligar: true encerra a promoção na hora (faixa, cronômetro, enfeites e preço promocional), mesmo antes de 10/01.
+  var ENCERRADA = false;
+  var desloca = 0, q = null;
+  try { q = new URLSearchParams(location.search).get('promo'); } catch (e) {}
+  if (q) { var t = Date.parse(q + 'T12:00:00-03:00'); if (!isNaN(t)) desloca = t - Date.now(); }
+  var agora = Date.now() + desloca, fase = null;
+  if (!ENCERRADA) for (var i = 0; i < FASES.length; i++) if (agora <= Date.parse(FASES[i].ate)) { fase = FASES[i]; break; }
+  window.FREG_PROMO = { fase: fase, desloca: desloca };
+  document.documentElement.setAttribute('data-promo', fase ? fase.id : 'fim');
+})();
+</script>
 <title>PlanUp · Sua agenda online no ar em 7 dias · Freguesia</title>
 <meta name="description" content="Com o PlanUp, seu cliente marca sozinho pelo seu site, até de madrugada, e tudo chega no seu WhatsApp. A gente monta em 7 dias e cuida todo mês.">
 <meta property="og:type" content="website">
@@ -378,6 +401,14 @@ section.bloco { padding-block: 96px 0; position: relative; }
 .fc-ok-cab { display: flex; align-items: center; gap: 16px; }
 .fc-check { flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--grad); color: #fff; display: grid; place-items: center; box-shadow: 0 12px 28px -12px rgba(139,70,201,.8); }
 .fc-check svg { width: 24px; height: 24px; }
+/* "verificado": o círculo cresce com um pulo, o visto se desenha e um anel se espalha */
+.fc-check { position: relative; animation: fc-pula .55s cubic-bezier(.34,1.56,.64,1) .1s both; }
+.fc-check::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(192,101,224,.7); animation: fc-anel .9s ease-out .45s both; }
+.fc-check path { stroke-dasharray: 22; stroke-dashoffset: 22; animation: fc-risca .4s ease-out .5s forwards; }
+@keyframes fc-pula { from { transform: scale(0); opacity: 0; } }
+@keyframes fc-anel { from { transform: scale(1); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+@keyframes fc-risca { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .fc-check, .fc-check::after { animation: none; } .fc-check path { animation: none; stroke-dashoffset: 0; } }
 .fc-ok h3 { font-size: 1.55rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
 .fc-ok-cab p { color: var(--muted); font-size: .95rem; margin-top: 4px; }
 .fc-passos { list-style: none; margin: 0; padding: 18px 0 0; border-top: 1px solid var(--line); display: grid; gap: 14px; counter-reset: fcp; }
@@ -682,7 +713,7 @@ body { color: var(--cp-texto); font-size: 16px; }
 .cp-faixa { background: linear-gradient(180deg, var(--cp-bg) 0, var(--cp-bg2) 140px, var(--cp-bg2) calc(100% - 140px), var(--cp-bg) 100%); border-block: 0; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 /* ---------- promoção por fase (Natal, Ano Novo, última semana) ----------
-   A fase vem de promo.js em <html data-promo="natal|anonovo|ultima|fim">.
+   A fase vem de promo-fase.js (no <head>) em <html data-promo="natal|anonovo|fim">.
    Regra dos ímpares: 3 enfeites de tamanhos e alturas diferentes, nunca em linha. */
 .cp-aviso, .promo-faixa { overflow: hidden; }
 .promo-faixa { position: relative; display: block; overflow: hidden; color: #fff; text-decoration: none; background: linear-gradient(100deg, #4f3bd9, #8b46c9 48%, #f06a4b); }
@@ -806,6 +837,9 @@ html[data-promo="natal"] .promo-faixa, html[data-promo="natal"] .cp-aviso {
 /* gorro no P do PlanUp: espelhado, a ponta cai para fora da palavra pela quina esquerda do P */
 .pu-p { position: relative; display: inline-block; line-height: 1; }
 /* encaixe feito pelo Gabriel no Photopea (16/12/2026), medido em em a partir da caixa do P: igual em qualquer tamanho */
+/* iPhone (Safari): o texto em degradê (background-clip: text) não pinta dentro de um inline-block filho,
+   então o P sumia e só o gorro aparecia. O P ganha o próprio degradê, na cor do começo da palavra. */
+.grad .pu-p, .pu-g .pu-p { background: linear-gradient(100deg, #8f7dff, #a477ee); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 .gorro { left: -.1825em; top: -.175em; width: .6425em; aspect-ratio: 257 / 221; z-index: 2; filter: drop-shadow(0 .02em .03em rgba(0,0,0,.25)); }
 
 /* hero: 3 enfeites flutuando em volta do celular, com parallax (promo.js) */
@@ -850,8 +884,21 @@ html[data-promo="natal"] .primeiro small { grid-row: 4; grid-column: 2; width: a
 }
 @media (max-width: 959px) {
   .en-hero .bl { filter: none; } .en-hero .bv-l { width: 118px; top: -252px; right: -40px; -webkit-mask-image: linear-gradient(transparent 54%, #000 63%); mask-image: linear-gradient(transparent 54%, #000 63%); } .en-hero .bd-l { width: 84px; top: -190px; left: -20px; -webkit-mask-image: linear-gradient(transparent 57%, #000 65%); mask-image: linear-gradient(transparent 57%, #000 65%); } .en-hero .pr { width: 116px; bottom: 54px; left: -8px; }
-  html[data-promo="natal"] #investimento { background-image: linear-gradient(180deg, rgba(9,8,20,.55), rgba(9,8,20,.8) 30%, rgba(9,8,20,.92)), url(/img/natal/fundo-cel.webp); background-size: cover; }
-  .en-preco .ga { width: 190px; left: -12px; top: 10px; } .en-preco .ga.d { width: 170px; right: -12px; top: 30px; }
+  /* celular: só as luzes, sem galhos (pedido do Gabriel em 16/12: o fundo com ramos poluía). Luzes desfocadas em dourado e vermelho, em CSS. */
+  html[data-promo="natal"] #investimento { background:
+    radial-gradient(circle at 8% 4%, rgba(255,200,110,.55) 0 7px, rgba(255,200,110,0) 22px),
+    radial-gradient(circle at 22% 9%, rgba(255,210,130,.35) 0 11px, rgba(255,210,130,0) 30px),
+    radial-gradient(circle at 88% 3%, rgba(255,196,100,.5) 0 9px, rgba(255,196,100,0) 26px),
+    radial-gradient(circle at 74% 11%, rgba(230,80,70,.32) 0 12px, rgba(230,80,70,0) 34px),
+    radial-gradient(circle at 95% 17%, rgba(255,214,140,.4) 0 6px, rgba(255,214,140,0) 18px),
+    radial-gradient(circle at 4% 22%, rgba(230,80,70,.28) 0 10px, rgba(230,80,70,0) 30px),
+    radial-gradient(circle at 92% 46%, rgba(255,200,110,.22) 0 14px, rgba(255,200,110,0) 40px),
+    radial-gradient(circle at 6% 62%, rgba(255,200,110,.2) 0 12px, rgba(255,200,110,0) 36px),
+    radial-gradient(circle at 90% 84%, rgba(230,80,70,.22) 0 12px, rgba(230,80,70,0) 36px),
+    radial-gradient(circle at 12% 93%, rgba(255,210,130,.26) 0 9px, rgba(255,210,130,0) 28px),
+    radial-gradient(120% 60% at 50% 0%, rgba(80,40,120,.45), rgba(80,40,120,0) 70%),
+    linear-gradient(180deg, #121027, #0c0b18 45%, #0a0914); }
+  .en-preco .ga { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .en-hero i, .en-preco i { transition: none; } }
 
@@ -890,6 +937,16 @@ html[data-promo="natal"] .palco { --l1: 214, 58, 62 !important; --l2: 196, 132, 
 html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
 /* no celular o P do topo sai um pouco mais largo na fonte pequena: o gorro anda um pouco para a direita para assentar igual */
 @media (max-width: 600px) { .eyebrow-pu .gorro { left: -.13em; } }
+
+/* ---------- preço da promoção x preço cheio ----------
+   Os dois vão para a página (valores em fonte/planos/planos.py). Até 09/01 aparece o da promoção; de 10/01 em diante, o cheio. */
+html:not([data-promo="fim"]) .so-cheio, html[data-promo="fim"] .so-promo { display: none !important; }
+/* fim da promoção: o cartão do PlanUp fica só com mensalidade e implantação cheias */
+/* sem desconto, a implantação perde o verde (que indicava o desconto) e fica igual à mensalidade */
+html[data-promo="fim"] .caixa-v.impl { border-color: var(--night-line); box-shadow: none; }
+html[data-promo="fim"] .cp-impl { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.12); }
+html[data-promo="fim"] .cp-impl b { color: #fff; }
+html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-promo="fim"] .cp-chip-tempo, html[data-promo="fim"] .cp-barra .tempo { display: none !important; }
 
 </style>
 </head>
@@ -1046,14 +1103,14 @@ html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
 
   <section class="cp-sec cp-faixa" id="planos">
     <div class="cp-w">
-      <div class="cp-planos-cab"><span class="cp-rotulo">Planos do PlanUp</span><h2 class="cp-h2">Escolha o seu <span class="pu-g"><span class="pu-p">P<span class="enfeite natal gorro" aria-hidden="true"></span></span>lanUp</span>.</h2><p class="cp-intro">Preços da promoção de fim de ano. Implantação uma vez, mensalidade todo mês.</p><span class="cp-chip-tempo"><span>Promoção reservada por</span><b data-tempo>30:00</b></span></div>
+      <div class="cp-planos-cab"><span class="cp-rotulo">Planos do PlanUp</span><h2 class="cp-h2">Escolha o seu <span class="pu-g"><span class="pu-p">P<span class="enfeite natal gorro" aria-hidden="true"></span></span>lanUp</span>.</h2><p class="cp-intro"><span class="so-promo">Preços da promoção de fim de ano. </span>Implantação uma vez, mensalidade todo mês.</p><span class="cp-chip-tempo"><span>Promoção reservada por</span><b data-tempo>30:00</b></span></div>
       <div class="cp-planos">
         <article class="cp-plano">
           <div class="cp-plano-cab"><div><span class="pu"><span class="pu-p">P<span class="enfeite natal gorro" aria-hidden="true"></span></span>lan<i>Up</i></span><h3>Essencial</h3></div></div>
           <p class="para">Organiza a sua agenda.</p>
           <div class="cp-mensal"><small>Mensalidade</small><b>R$ 79<span>/mês</span></b></div>
-          <div class="cp-impl"><small>Implantação na promoção</small><s>R$ 647</s><span class="menos">−R$ 150</span><b>R$ 497</b></div>
-          <p class="primeiro"><span>1ª mensalidade</span><s>R$&nbsp;79</s><strong>R$ 9,90</strong><small><span>Junto com a implantação.</span><span>Depois, R$&nbsp;79/mês.</span></small></p>
+          <div class="cp-impl"><small><span class="so-promo">Implantação na promoção</span><span class="so-cheio">Implantação</span></small><s class="so-promo">R$ 647</s><span class="menos so-promo">−R$ 150</span><b class="so-promo">R$ 497</b><b class="so-cheio">R$ 647</b></div>
+          <p class="primeiro so-promo"><span>1ª mensalidade</span><s>R$&nbsp;79</s><strong>R$ 9,90</strong><small><span>Junto com a implantação.</span><span>Depois, R$&nbsp;79/mês.</span></small></p>
           <p class="cp-paga">Implantação à vista: Pix ou débito.</p>
           <a class="btn" href="#cadastro" data-ir data-plano="PlanUp Essencial">Quero o Essencial</a>
           <div class="inclui"><b>O que inclui</b><ul><li><span>Site com agenda, planilha e WhatsApp</span></li><li><span>Domínio, hospedagem e manutenção</span></li><li><span>Painel de preços e horários</span></li><li><span>Suporte em horário comercial</span></li><li><span>2 pedidos de alteração a cada 6 meses<sup>*</sup></span></li></ul><p class="no-premium">No Premium, também: <b>Posicionamento no Google, Kit de Lançamento, Agenda por profissional e Check-up a cada 3 meses</b>.</p></div>
@@ -1062,8 +1119,8 @@ html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
           <div class="cp-plano-cab"><div><span class="pu"><span class="pu-p">P<span class="enfeite natal gorro" aria-hidden="true"></span></span>lan<i>Up</i></span><h3>Premium</h3></div><span class="cp-mais"><i>★</i><span>Mais completo</span></span></div>
           <p class="para">Organiza a agenda e traz cliente novo.</p>
           <div class="cp-mensal"><small>Mensalidade</small><b>R$ 129<span>/mês</span></b></div>
-          <div class="cp-impl"><small>Implantação na promoção</small><s>R$ 947</s><span class="menos">−R$ 250</span><b>R$ 697</b></div>
-          <p class="primeiro"><span>1ª mensalidade</span><s>R$&nbsp;129</s><strong>R$ 19,90</strong><small><span>Junto com a implantação.</span><span>Depois, R$&nbsp;129/mês.</span></small></p>
+          <div class="cp-impl"><small><span class="so-promo">Implantação na promoção</span><span class="so-cheio">Implantação</span></small><s class="so-promo">R$ 947</s><span class="menos so-promo">−R$ 250</span><b class="so-promo">R$ 697</b><b class="so-cheio">R$ 947</b></div>
+          <p class="primeiro so-promo"><span>1ª mensalidade</span><s>R$&nbsp;129</s><strong>R$ 19,90</strong><small><span>Junto com a implantação.</span><span>Depois, R$&nbsp;129/mês.</span></small></p>
           <p class="cp-paga">Implantação no Pix ou em até 3x no cartão<sup>**</sup></p>
           <a class="btn" href="#cadastro" data-ir data-plano="PlanUp Premium">Quero o Premium <span class="seta">→</span></a>
           <div class="inclui"><b>O que inclui</b><ul><li><span>Site com agenda, planilha e WhatsApp</span></li><li><span>Domínio, hospedagem e manutenção</span></li><li><span>Painel de preços e horários</span></li><li class="mais"><span>Atendimento prioritário<button class="dica" type="button" aria-expanded="false" aria-controls="dica-suporte" aria-label="O que é Atendimento prioritário?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.4"/><path d="M9.2 9.1a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.6-2.8 2.6"/><path d="M12 17.1h.01" stroke-width="2.8"/></svg></button><span class="balao" id="dica-suporte" role="note">Mande o pedido a qualquer hora: a confirmação vem na hora e a solução sai na frente da fila.</span></span></li><li class="mais"><span>1 pedido de alteração por mês<sup>*</sup></span></li><li class="b"><span><span class="nm">Posicionamento no Google</span><button class="dica" type="button" aria-expanded="false" aria-controls="dica-0" aria-label="O que é Posicionamento no Google?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.4"/><path d="M9.2 9.1a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.6-2.8 2.6"/><path d="M12 17.1h.01" stroke-width="2.8"/></svg></button><span class="balao" id="dica-0" role="note">Seu negócio bem apresentado na busca e no Maps: fotos, horário, serviços e o botão de agendar.</span></span></li><li class="b"><span><span class="nm">Kit de Lançamento</span><button class="dica" type="button" aria-expanded="false" aria-controls="dica-1" aria-label="O que é Kit de Lançamento?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.4"/><path d="M9.2 9.1a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.6-2.8 2.6"/><path d="M12 17.1h.01" stroke-width="2.8"/></svg></button><span class="balao" id="dica-1" role="note">Arte de stories com a sua marca, QR code do agendamento pronto para imprimir e mensagens para o seu WhatsApp.</span></span></li><li class="b"><span><span class="nm">Agenda por profissional</span><button class="dica" type="button" aria-expanded="false" aria-controls="dica-2" aria-label="O que é Agenda por profissional?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.4"/><path d="M9.2 9.1a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.6-2.8 2.6"/><path d="M12 17.1h.01" stroke-width="2.8"/></svg></button><span class="balao" id="dica-2" role="note">Cada profissional com foto e um link que abre a agenda já com ele escolhido. Bom para a bio.</span></span></li><li class="b"><span><span class="nm">Check-up a cada 3 meses</span><button class="dica" type="button" aria-expanded="false" aria-controls="dica-3" aria-label="O que é Check-up a cada 3 meses?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.4"/><path d="M9.2 9.1a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.6-2.8 2.6"/><path d="M12 17.1h.01" stroke-width="2.8"/></svg></button><span class="balao" id="dica-3" role="note">A gente confere o site e a agenda e te avisa que está tudo certo.</span></span></li></ul></div>
@@ -1079,7 +1136,7 @@ html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
       <div class="cp-pag">
         <h2>Como funciona o pagamento.</h2>
         <ol>
-          <li><div><b>Na assinatura, um pagamento só</b><p>Implantação + 1ª mensalidade da promoção: <strong>R$ 497 + <em>R$ 9,90</em></strong> no Essencial ou <strong>R$ 697 + <em>R$ 19,90</em></strong> no Premium.</p></div></li>
+          <li><div><b>Na assinatura, um pagamento só</b><p class="so-promo">Implantação + 1ª mensalidade da promoção: <strong>R$ 497 + <em>R$ 9,90</em></strong> no Essencial ou <strong>R$ 697 + <em>R$ 19,90</em></strong> no Premium.</p><p class="so-cheio">Implantação + 1ª mensalidade: <strong>R$ 647 + R$ 79</strong> no Essencial ou <strong>R$ 947 + R$ 129</strong> no Premium.</p></div></li>
           <li><div><b>Do 2º mês em diante</b><p>R$ 79 ou R$ 129 por mês, cobrados todo mês, como uma assinatura.</p></div></li>
           <li><div><b>Fidelidade de 6 meses</b><p>Contados da assinatura do contrato. Depois, segue mês a mês.</p></div></li>
           <li><div><b>Como pagar a implantação</b><p>Essencial: à vista, no Pix ou no débito. Premium: no Pix ou em até 3x no cartão, com a taxa da maquininha por sua conta.</p></div></li>
@@ -1217,7 +1274,9 @@ html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
         var envio = LEADS_URL ? fetch(LEADS_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dados), keepalive: true }) : new Promise(function (r) { setTimeout(r, 600); });
         envio.catch(function () {}).then(function () {
           var primeiro = nome.split(/\s+/)[0];
-          var msg = 'Olá! Sou ' + nome + ', do ' + negocio + ' (' + seg.toLowerCase() + '). Acabei de me cadastrar no site e quero marcar a conversa sobre o ' + (f.plano.value || 'PlanUp') + '.';
+          var pl = f.plano.value;
+          var sobre = !pl ? 'o PlanUp' : pl === 'Projeto sob medida' ? 'um projeto sob medida' : /^Referência: /.test(pl) ? 'um site como o que vocês fizeram para ' + pl.slice(12) : 'o ' + pl;
+          var msg = 'Olá! Sou ' + nome + ', do ' + negocio + ' (' + seg.toLowerCase() + '). Acabei de me cadastrar no site e quero marcar a conversa sobre ' + sobre + '.';
           ok.querySelector('.fc-nome').textContent = primeiro.charAt(0).toUpperCase() + primeiro.slice(1);
           ok.querySelector('.fc-wa').href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(msg);
           f.hidden = true; ok.hidden = false;
@@ -1238,6 +1297,8 @@ html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
   // ---------- contagem de 30 minutos da promoção ----------
   // Começa na primeira visita e fica guardada no navegador: recarregar ou voltar depois não zera.
   // Não muda preço. Quando acaba, o relógio some e o convite é para falar hoje.
+  // De 10/01 em diante (fase "fim") não há promoção: sem relógio (promo.css esconde a faixa, a oferta e o chip).
+  if (document.documentElement.getAttribute('data-promo') !== 'fim') (function () {
   var CHAVE = 'freguesia-promocao', DURA = 30 * 60 * 1000, fim;
   try { fim = Number(localStorage.getItem(CHAVE)); if (!fim) { fim = Date.now() + DURA; localStorage.setItem(CHAVE, String(fim)); } } catch (e) { fim = Date.now() + DURA; }
   var tempos = document.querySelectorAll('[data-tempo]'), cMin = document.querySelector('[data-min]'), cSeg = document.querySelector('[data-seg]');
@@ -1256,6 +1317,7 @@ html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
     setTimeout(pinta, 1000 - (Date.now() % 1000));
   }
   pinta();
+  })();
 
   // ---------- celular do "como funciona": troca de tela e acende o passo ----------
   var cel = document.getElementById('cp-cel'), telas = cel ? cel.querySelectorAll('.troca img') : [], passos = document.querySelectorAll('.cp-passos button'), atual = 0, ciclo;
@@ -1292,26 +1354,12 @@ html[data-promo="natal"] #investimento h2:has(.gorro) { margin-top: .4em; }
 })();
 </script>
 <script>
-// Promoção por fase: troca sozinha pela data, no horário de Brasília. Ninguém precisa publicar à meia-noite.
-// Fases em freguesia-docs/empresa.md (calendário da promoção). Para testar uma data: ?promo=2026-12-28
+// Promoção por fase: faixa, cronômetro e enfeites. A fase vem de promo-fase.js (no <head>).
 (function () {
-  var FASES = [
-    { id: 'natal',   nome: 'Promoção de Natal',         curto: 'Promoção de Natal',     ate: '2026-12-26T23:59:59-03:00', conta: '2026-12-26T23:59:59-03:00' },
-    { id: 'anonovo', nome: 'Promoção de Ano Novo',      curto: 'Promoção de Ano Novo',  ate: '2027-01-02T23:59:59-03:00', conta: '2027-01-09T23:59:59-03:00' },
-    { id: 'ultima',  nome: 'Última semana da promoção', curto: 'Última semana',         ate: '2027-01-09T23:59:59-03:00', conta: '2027-01-09T23:59:59-03:00' }
-  ];
-  var desloca = 0, q = null;
-  try { q = new URLSearchParams(location.search).get('promo'); } catch (e) {}
-  if (q) { var t = Date.parse(q + 'T12:00:00-03:00'); if (!isNaN(t)) desloca = t - Date.now(); }
+  // A fase já foi decidida no <head> (promo-fase.js). Aqui só a faixa, o cronômetro e os enfeites.
+  var P = window.FREG_PROMO || { fase: null, desloca: 0 }, desloca = P.desloca, fase = P.fase;
   function agora() { return Date.now() + desloca; }
-  // Botão de desligar: true tira faixa, cronômetro e enfeites na hora, mesmo antes de 10/01 (os preços dos cartões não mudam: a condição depois de 10/01 está [A DECIDIR] no Financeiro).
-  // Sem isso, o site normal volta sozinho em 10/01/2027. Os enfeites nunca apagam nada do site: só ficam por cima, nas fases da promoção.
-  var ENCERRADA = false;
-  var fase = null;
-  if (!ENCERRADA) for (var i = 0; i < FASES.length; i++) if (agora() <= Date.parse(FASES[i].ate)) { fase = FASES[i]; break; }
-  var raiz = document.documentElement;
-  if (!fase) { raiz.setAttribute('data-promo', 'fim'); return; }
-  raiz.setAttribute('data-promo', fase.id);
+  if (!fase) return;
   document.querySelectorAll('[data-promo-nome]').forEach(function (el) { el.textContent = fase.nome; });
   document.querySelectorAll('[data-promo-curto]').forEach(function (el) { el.textContent = fase.curto; });
   // contagem até o fim da fase (Natal: 26/12; depois: 09/01). Celular: dias, horas e minutos; computador: também segundos
