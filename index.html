@@ -229,6 +229,7 @@ nav.menu a:hover { color: var(--ink); }
 .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 4px color-mix(in srgb, var(--coral) 18%, transparent); }
 .hero h1 { font-size: clamp(2.7rem, 6.8vw, 5.4rem); font-weight: 800; letter-spacing: -0.058em; line-height: .94; }
 .hero h1 .linha { display: block; overflow: hidden; padding-bottom: .06em; }
+
 .hero h1 .linha > span { display: inline-block; }
 .hero .lede { color: var(--muted); font-size: 1.12rem; max-width: 27em; }
 .ctas { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -285,6 +286,18 @@ nav.menu a:hover { color: var(--ink); }
 .heroi { --w: 290px; }
 .palco:not(.entra) .heroi { opacity: 0; }
 .palco.entra .heroi { animation: cel-entra 1.2s var(--ease-out) .3s backwards; }
+/* Telas baixas (notebook, zoom do Windows em 125-150%): título, celular e espaços encolhem pela ALTURA da tela,
+   para o topo inteiro (título, botões e números) caber sem rolar. 140px = faixa da promoção + menu. */
+@media (min-width: 961px) {
+  .hero { min-height: calc(100svh - 140px); }
+  .hero h1 { font-size: clamp(2.7rem, min(6.8vw, 9.4svh), 5.4rem); }
+  .palco .heroi, .heroi { --w: clamp(200px, calc((100svh - 300px) / 2.1), 290px); }
+}
+@media (min-width: 961px) and (max-height: 860px) {
+  .hero { padding-block: 20px; gap: 24px; }
+  .hero-txt { gap: 16px; }
+  .hero .lede { font-size: 1.02rem; }
+}
 @keyframes cel-entra { from { opacity: 0; transform: translateY(60px) rotate(4deg); } }
 .troca img { position: absolute; inset: 0; opacity: 0; transform: translateX(12%); transition: opacity .5s var(--ease-out), transform .6s var(--ease-out); }
 .troca img.on { opacity: 1; transform: none; }
@@ -831,6 +844,21 @@ footer.rodape { margin-top: 64px; border-top: 1px solid var(--line); padding-blo
 .fc-prox b { font-size: 1.08rem; }
 .fc-prox p { margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.55; }
 
+/* Escolha do plano no cadastro: 3 cartões (Essencial, Premium, orçamento) com o resumo do valor */
+.fc-plano { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; min-width: 0; }
+.fc-plano legend { font-weight: 600; font-size: .9rem; margin-bottom: 6px; padding: 0; }
+.f-cadastro label.fc-op, .fc-op { display: flex; gap: 10px; align-items: flex-start; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; transition: border-color .2s ease, box-shadow .2s ease; font-weight: 400; }
+.fc-op:hover { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.fc-op:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+.fc-op input { margin: 3px 0 0; accent-color: var(--accent); flex: none; width: 16px; height: 16px; }
+.fc-op-c { display: grid; gap: 2px; min-width: 0; }
+.fc-op-c b { font-size: .95rem; color: var(--ink); }
+.fc-v { font-size: .82rem; color: var(--muted); line-height: 1.4; }
+.fc-v s { opacity: .7; }
+.fc-v strong { color: var(--ok, #1f8a5b); font-weight: 700; }
+.fc-plano.erro .fc-op { border-color: #d14b4b; }
+.fc-v .nw, .fc-v strong, .fc-v s { white-space: nowrap; }
+
 .login-card h1 { font-size: 2rem; font-weight: 800; }
 .login-card p { color: var(--muted); font-size: .95rem; margin-top: 6px; }
 .login form { display: grid; gap: 14px; }
@@ -946,6 +974,8 @@ html[data-promo="natal"] .pf-esq { padding-left: calc(var(--pf-enfeite) + var(--
   .cp-aviso .cp-aviso-bt { background: #fff; color: #15131f; }
 }
 @media (min-width: 760px) and (max-width: 1099px) { .promo-faixa .pf-txt > span { display: none; } }
+/* tablet: sem o "Termina em", para o nome da promoção não encavalar com o relógio */
+@media (min-width: 760px) and (max-width: 1023px) { .pf-fim { display: none; } .promo-faixa .pf-w { padding-right: 60px; } }
 
 /* ================= Natal realista (imagens do Google Flow em /img/natal) =================
    Os fundos CSS só baixam quando o elemento aparece, ou seja, só na fase de Natal. */
@@ -1325,6 +1355,17 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
       <option>Outro negócio com hora marcada</option>
     </select></span></label>
     <label class="fc-largo"><span>E-mail <small>(opcional)</small></span><input type="email" name="email" autocomplete="email" placeholder="voce@seunegocio.com.br" maxlength="120"><span class="fc-dica" aria-live="polite"></span></label>
+    <fieldset class="fc-plano fc-largo">
+      <legend>O que você procura?</legend>
+      <label class="fc-op"><input type="radio" name="escolha" value="PlanUp Essencial"><span class="fc-op-c"><b>PlanUp Essencial</b>
+        <span class="fc-v so-promo">Implantação <s>R$ 647</s> <strong>R$ 497</strong> · <span class="nw">R$ 79/mês</span> · <span class="nw">1ª mensalidade</span> <strong>R$ 9,90</strong></span>
+        <span class="fc-v so-cheio">Implantação R$ 647 · R$ 79/mês</span></span></label>
+      <label class="fc-op"><input type="radio" name="escolha" value="PlanUp Premium"><span class="fc-op-c"><b>PlanUp Premium</b>
+        <span class="fc-v so-promo">Implantação <s>R$ 947</s> <strong>R$ 697</strong> · <span class="nw">R$ 129/mês</span> · <span class="nw">1ª mensalidade</span> <strong>R$ 19,90</strong></span>
+        <span class="fc-v so-cheio">Implantação R$ 947 · R$ 129/mês</span></span></label>
+      <label class="fc-op"><input type="radio" name="escolha" value="Projeto sob medida"><span class="fc-op-c"><b>Faça um orçamento</b>
+        <span class="fc-v">Projeto sob medida: fidelidade, lojinha, site sem agenda. Valor combinado na reunião.</span></span></label>
+    </fieldset>
     <input type="hidden" name="plano" value="">
     <label class="fc-mel" aria-hidden="true">Site<input type="text" name="site_url" tabindex="-1" autocomplete="off"></label>
   </div>
@@ -1726,9 +1767,12 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
     var a = e.target.closest && e.target.closest('a[href="#cadastro"]'); if (!a || !cadForm) return;
     var p = a.dataset.plano || '', orc = p === 'Projeto sob medida', ref = /^Referência: /.test(p);
     cadForm.plano.value = p;
+    // botão de plano ou de orçamento já marca a opção no formulário; os outros ("Quero meu site", "Quero um assim") deixam a pessoa escolher
+    [].forEach.call(cadForm.querySelectorAll('input[name=escolha]'), function (r) { r.checked = r.value === p; });
     cadTit.innerHTML = orc ? 'Solicite seu orçamento.' : TIT0;
     cadTxt.textContent = orc ? 'Na reunião de briefing, entendemos o seu projeto e apresentamos uma proposta sob medida.' : TXT0;
-    cadChip.hidden = !p;
+    cadChip.hidden = !ref; // o plano agora aparece marcado no formulário; o aviso no topo fica só para "Inspirado em"
+
     cadChip.querySelector('span').textContent = orc ? 'Pedido:' : ref ? 'Inspirado em:' : 'Plano escolhido:';
     cadChip.querySelector('b').textContent = orc ? 'orçamento sob medida' : ref ? p.slice(12) : p;
   });
@@ -1840,11 +1884,16 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
       });
     }
     f.email.addEventListener('blur', confereEmail);
+    [].forEach.call(f.querySelectorAll('input[name=escolha]'), function (r) { r.addEventListener('change', function () { var g = f.querySelector('.fc-plano'); if (g) g.classList.remove('erro'); if (aviso.textContent === 'Escolha um plano ou o orçamento.') aviso.textContent = ''; }); });
     f.email.addEventListener('input', function () { if (dica.classList.contains('erro')) mostraDica(''); });
 
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var nome = f.nome.value.trim(), zap = f.whatsapp.value.replace(/\D/g, ''), negocio = f.negocio.value.trim(), seg = f.segmento.value, email = f.email.value.trim();
+      var escolha = f.querySelector('input[name=escolha]:checked'), ref = (f.plano.value.match(/^Referência: (.+)/) || [])[1];
+      var grupo = f.querySelector('.fc-plano'); if (grupo) grupo.classList.toggle('erro', !escolha);
+      if (grupo && !escolha) { aviso.textContent = 'Escolha um plano ou o orçamento.'; grupo.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+      if (escolha) f.plano.value = escolha.value + (ref ? ' · Referência: ' + ref : '');
       var erro = nome.length < 2 ? 'Informe o seu nome.' : !zapOk(zap) ? 'Confira o WhatsApp, com DDD. Ex.: (61) 99999-9999.' : !negocio ? 'Informe o nome do negócio.' : !seg ? 'Selecione o segmento.' : !f.aceite.checked ? 'Para continuar, autorize o contato pelo WhatsApp.' : '';
       if (erro) { aviso.textContent = erro; return; }
       if (f.site_url.value) return; // robô
@@ -1856,7 +1905,9 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
         envio.catch(function () {}).then(function () {
           var primeiro = nome.split(/\s+/)[0];
           var pl = f.plano.value;
-          var sobre = !pl ? 'o PlanUp' : pl === 'Projeto sob medida' ? 'um projeto sob medida' : /^Referência: /.test(pl) ? 'um site como o que vocês fizeram para ' + pl.slice(12) : 'o ' + pl;
+          var base = pl.split(' · Referência: ')[0], refTxt = (pl.split(' · Referência: ')[1] || '');
+          var sobre = !base ? 'o PlanUp' : base === 'Projeto sob medida' ? 'um orçamento sob medida' : 'o ' + base;
+          if (refTxt) sobre += ', com um site como o que vocês fizeram para ' + refTxt;
           var msg = 'Olá! Meu nome é ' + nome + ' (' + negocio + ', ' + seg.toLowerCase() + '). Fiz o meu cadastro no site e gostaria de agendar uma reunião sobre ' + sobre + '.';
           ok.querySelector('.fc-nome').textContent = primeiro.charAt(0).toUpperCase() + primeiro.slice(1);
           ok.querySelector('.fc-wa').href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(msg);
