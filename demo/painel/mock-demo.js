@@ -1,0 +1,169 @@
+// Painel de DEMONSTRAÇÃO da Freguesia: o painel de verdade (Painel.gs) rodando no navegador, sem o Google.
+// Negócio fictício "Studio Exemplo" (salão e barbearia), com clientes fictícios.
+// O que a pessoa muda fica SALVO NESTE NAVEGADOR (localStorage): F5, fechar e abrir de novo, e continua lá.
+// "Restaurar exemplo" apaga o que foi salvo e volta aos dados iniciais.
+(function () {
+  const CHAVE = 'freguesia-demo-painel-v1';
+  const OFF = -3 * 3600e3;
+  const pad = (n) => String(n).padStart(2, '0');
+  window.Utilities = {
+    parseDate(s) {
+      const m = s.match(/^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}))?$/);
+      return new Date(Date.UTC(+m[1], m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)) - OFF);
+    },
+    formatDate(d, tz, p) {
+      const x = new Date(d.getTime() + OFF);
+      const map = { yyyy: x.getUTCFullYear(), MM: pad(x.getUTCMonth() + 1), dd: pad(x.getUTCDate()), HH: pad(x.getUTCHours()), mm: pad(x.getUTCMinutes()), u: x.getUTCDay() || 7, d: x.getUTCDate(), M: x.getUTCMonth() + 1 };
+      return p.split(/('[^']*')/).map((part) => (part.startsWith("'") ? part.slice(1, -1) : part.replace(/yyyy|MM|dd|HH|mm|u|d|M/g, (k) => map[k]))).join('');
+    },
+    getUuid: () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)),
+  };
+  const U = window.Utilities;
+  const uuid = () => U.getUuid().replace(/-/g, '');
+  const hoje = U.formatDate(new Date(), '', 'yyyy-MM-dd');
+  const at = (h) => U.parseDate(hoje + ' ' + h);
+
+  // ---------- estado: agendas, planilha, propriedades e cache (tudo isso é salvo) ----------
+  const estado = { n: 0, cals: {}, sheets: {}, props: {}, cache: {} };
+  window.__DEMO_PROPS = estado.props;
+  window.__DEMO_CACHE = estado.cache;
+
+  function wrap(ev, lista) {
+    return {
+      getId: () => ev.id, getTitle: () => ev.t, getDescription: () => ev.d || '', isAllDayEvent: () => !!ev.allDay,
+      getStartTime: () => new Date(ev.s), getEndTime: () => new Date(ev.e),
+      deleteEvent: () => lista.splice(lista.indexOf(ev), 1),
+    };
+  }
+  function cal(id) {
+    const l = estado.cals[id];
+    return {
+      getId: () => id,
+      getEvents: (a, b) => l.filter((e) => e.s < b.getTime() && e.e > a.getTime()).sort((x, y) => x.s - y.s).map((e) => wrap(e, l)),
+      createEvent: (t, s, e, o) => { const ev = { id: 'ev' + ++estado.n + '@demo', t, s: s.getTime(), e: e.getTime(), d: (o && o.description) || '' }; l.push(ev); return wrap(ev, l); },
+      createAllDayEvent: (t, d, fim) => { const ev = { id: 'ev' + ++estado.n + '@demo', t, s: d.getTime(), e: fim ? fim.getTime() : d.getTime() + 864e5, allDay: true }; l.push(ev); return wrap(ev, l); },
+      getEventById: (id) => { const e = l.find((x) => x.id === id); return e ? wrap(e, l) : null; },
+    };
+  }
+  window.CalendarApp = {
+    getCalendarById: (id) => (estado.cals[id] ? cal(id) : null),
+    getCalendarsByName: () => [],
+    createCalendar: () => { const id = 'cal' + ++estado.n; estado.cals[id] = []; return cal(id); },
+  };
+  window.Calendar = { Acl: { insert() {}, remove() {} } };
+
+  // ---------- dados iniciais do Studio Exemplo ----------
+  const PROFS = [['Bia Souza', 'calB', 'Cabelo, Maquiagem'], ['Carla Nunes', 'calC', 'Unhas'], ['Rafael Lima', 'calR', 'Barbearia']];
+  const SERV = [ // [categoria, nome, minutos, preço, profissional]
+    ['Cabelo', 'Corte feminino', 60, 90, 'Bia Souza'], ['Cabelo', 'Escova', 45, 60, 'Bia Souza'], ['Cabelo', 'Coloração', 120, 220, 'Bia Souza'],
+    ['Maquiagem', 'Maquiagem social', 60, 150, 'Bia Souza'],
+    ['Unhas', 'Manicure', 40, 40, 'Carla Nunes'], ['Unhas', 'Pedicure', 50, 45, 'Carla Nunes'], ['Unhas', 'Mão e pé', 90, 80, 'Carla Nunes'],
+    ['Barbearia', 'Corte masculino', 30, 50, 'Rafael Lima'], ['Barbearia', 'Barba', 30, 40, 'Rafael Lima'], ['Barbearia', 'Corte e barba', 60, 85, 'Rafael Lima'],
+  ];
+  // nomes e telefones FICTÍCIOS (DDD 11, números que não existem: 9 0000-xxxx)
+  const POOL = ['Ana Martins', 'Juliana Rocha', 'Fernanda Lima', 'Patrícia Alves', 'Camila Ribeiro', 'Luana Prado', 'Marina Costa', 'Gabriela Dias',
+    'Lucas Wagner', 'Tiago Reis', 'Marcos Vieira', 'Pedro Becker', 'Renata Moura', 'Sofia Teixeira', 'Bruno Farias', 'Helena Duarte']
+    .map((nome, i) => [nome, '1190000' + String(1000 + i * 37).slice(-4), i % 3 ? '' : nome.split(' ')[0].toLowerCase() + '@exemplo.com']);
+  const hh = (m) => pad(Math.floor(m / 60)) + ':' + pad(m % 60);
+  const calDe = (prof) => PROFS.find((p) => p[0] === prof)[1];
+
+  function semear() {
+    estado.n = 0; estado.cals = { calB: [], calC: [], calR: [] };
+    Object.keys(estado.props).forEach((k) => delete estado.props[k]);
+    Object.keys(estado.cache).forEach((k) => delete estado.cache[k]);
+    const linhas = [['h']];
+    for (let off = -30; off <= 21; off++) {
+      const dia = new Date(Date.now() + off * 864e5);
+      const wd = Number(U.formatDate(dia, '', 'u')) % 7;
+      if (wd === 0) continue; // domingo: fechado
+      const iso = U.formatDate(dia, '', 'yyyy-MM-dd');
+      PROFS.forEach(([prof], pi) => {
+        let ini = 9 * 60 + pi * 30;
+        const qtd = off > 10 ? (Math.abs(off + pi) % 3) : 3 + (Math.abs(off * 7 + pi * 3) % 4);
+        for (let k = 0; k < qtd; k++) {
+          const servs = SERV.filter((s) => s[4] === prof), sv = servs[(Math.abs(off) + k + pi) % servs.length];
+          const c = POOL[(Math.abs(off) * 5 + k * 3 + pi * 7) % POOL.length];
+          if (ini + sv[2] > 19 * 60) break;
+          if (ini < 13 * 60 && ini + sv[2] > 12 * 60) ini = 13 * 60; // almoço
+          const quando = U.parseDate(iso + ' ' + hh(ini));
+          const agora = off === 0 ? Number(U.formatDate(new Date(), '', 'HH')) * 60 + Number(U.formatDate(new Date(), '', 'mm')) : 0;
+          const passado = off < 0 || (off === 0 && ini + sv[2] <= agora);
+          const emCurso = off === 0 && ini <= agora && agora < ini + sv[2];
+          const status = passado ? ((off + k + pi) % 9 === 0 ? 'Não compareceu' : 'Concluído') : (emCurso ? 'Em atendimento' : 'Confirmado');
+          const pago = status === 'Concluído', forma = ['Pix', 'Cartão de crédito', 'Dinheiro', 'Cartão de débito'][(k + pi) % 4];
+          let eventos = '';
+          if (!passado && status !== 'Cancelado') { const e = cal(calDe(prof)).createEvent(c[0] + ' • ' + sv[1], quando, new Date(quando.getTime() + sv[2] * 6e4)); eventos = calDe(prof) + '::' + e.getId(); }
+          linhas.push([new Date(quando.getTime() - (2 + k) * 864e5), quando, hh(ini), c[0], prof, c[1], c[2], sv[1], sv[3], '', status, uuid(), eventos,
+            pago ? 'Pago' : 'Pendente', pago ? forma : '', pago ? sv[3] : '', ['Site', 'Site', 'Recepção', 'Painel'][(k + pi) % 4],
+            JSON.stringify([{ servico: sv[1], profId: prof.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-'), prof, ini: hh(ini), fim: hh(ini + sv[2]) }]),
+            pago ? quando : '', 'Não precisa', '', '']);
+          ini += sv[2] + 15;
+        }
+      });
+    }
+    cal('calB').createEvent('🔒 Curso de coloração', at('18:00'), at('19:00'));
+    estado.sheets = {
+      'Profissionais': [['h'], ...PROFS.map(([nome, calId, cats]) => [true, nome, cats, calId, '', ''])],
+      'Serviços': [['h'], ...SERV.map(([cat, nome, min, preco]) => [true, cat, nome, '', min, preco, false])],
+      'Horários': [['h'], ['Segunda', true, '09:00', '19:00', '12:00', '13:00'], ['Terça', true, '09:00', '19:00', '12:00', '13:00'], ['Quarta', true, '09:00', '19:00', '12:00', '13:00'],
+        ['Quinta', true, '09:00', '19:00', '12:00', '13:00'], ['Sexta', true, '09:00', '19:00', '12:00', '13:00'], ['Sábado', true, '09:00', '15:00', '', ''], ['Domingo', false, '', '', '', '']],
+      'Configurações': [['h'], ['intervalo_entre_horarios_min', 15, ''], ['categorias', 'Cabelo, Maquiagem, Unhas, Barbearia', '']],
+      'Escala': [['h']],
+      'Agendamentos': linhas,
+    };
+  }
+
+  // ---------- salvar e carregar (datas voltam a ser datas) ----------
+  const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
+  let restaurando = false;
+  function salvar() {
+    if (restaurando) return;
+    try { localStorage.setItem(CHAVE, JSON.stringify({ v: 1, salvoEm: Date.now(), n: estado.n, cals: estado.cals, sheets: estado.sheets, props: estado.props, cache: estado.cache })); } catch (e) { console.warn('[demo] não deu para salvar:', e); }
+  }
+  function carregar() {
+    try {
+      const txt = localStorage.getItem(CHAVE); if (!txt) return false;
+      const d = JSON.parse(txt, (k, v) => (typeof v === 'string' && ISO.test(v) ? new Date(v) : v));
+      if (!d || d.v !== 1 || !d.sheets || !d.sheets.Agendamentos) return false;
+      estado.n = d.n || 0; estado.cals = d.cals || {}; estado.sheets = d.sheets;
+      Object.assign(estado.props, d.props || {}); Object.assign(estado.cache, d.cache || {});
+      return true;
+    } catch (e) { return false; }
+  }
+  window.__DEMO_RESTAURADO = carregar();
+  if (!window.__DEMO_RESTAURADO) semear();
+  window.__demoRestaurar = function () { restaurando = true; try { localStorage.removeItem(CHAVE); } catch (e) {} location.reload(); };
+
+  // ---------- planilha simulada ----------
+  function sheet(name) {
+    const data = estado.sheets[name];
+    return {
+      getLastRow: () => data.length,
+      getLastColumn: () => Math.max(...data.map((x) => x.length)),
+      getRange: (row, c, nr, nc) => ({
+        getValues: () => data.slice(row - 1, row - 1 + (nr || 1)).map((x) => Array.from({ length: nc || 1 }, (_, i) => (x[c - 1 + i] === undefined ? '' : x[c - 1 + i]))),
+        getDisplayValues() { return this.getValues().map((x) => x.map(String)); },
+        setValue: (v) => { data[row - 1][c - 1] = v; },
+        setValues: (vs) => vs.forEach((l, i) => { data[row - 1 + i] = data[row - 1 + i] || []; l.forEach((v, j) => { data[row - 1 + i][c - 1 + j] = v; }); }),
+      }),
+      appendRow: (x) => data.push(x),
+    };
+  }
+  window.SpreadsheetApp = {
+    openById: () => ({
+      getSheetByName: (nm) => (estado.sheets[nm] ? sheet(nm) : null),
+      insertSheet: (nm) => { estado.sheets[nm] = estado.sheets[nm] || []; return sheet(nm); },
+    }),
+  };
+  window.LockService = { getScriptLock: () => ({ waitLock() {}, releaseLock() {}, tryLock: () => true }) };
+  Object.defineProperty(window, '__sheets', { get: () => estado.sheets });
+
+  // ---------- "POST para o Google": roda o Painel.gs aqui e salva depois de cada ação ----------
+  window.ContentService = { MimeType: { JSON: 'json' }, createTextOutput: (t) => ({ setMimeType() { return this; }, getContent: () => t }) };
+  window.__PAINEL_MOCK = (fn, args) => new Promise((ok) => setTimeout(() => {
+    const resp = JSON.parse(doPost({ postData: { contents: JSON.stringify({ fn, args }) } }).getContent());
+    salvar();
+    ok(resp);
+  }, 220));
+  addEventListener('pagehide', salvar);
+})();

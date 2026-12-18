@@ -1,0 +1,68 @@
+/* Tema Freguesia para o painel de demonstração (vem DEPOIS do painel.css do modelo e só troca a aparência).
+   Cores e fontes do manual da marca (freguesia-docs/identidade): violeta #4f3bd9, ameixa #8b46c9, coral #f06a4b,
+   tinta #15131f, creme #faf8f4. Títulos em Bricolage Grotesque, textos em Figtree. Botão principal escuro, em pílula. */
+:root {
+  --bg: #faf8f4; --surface: #fff; --ink: #15131f; --ink-2: #3d3a4a; --muted: #6b6578;
+  --line: #e8e2d8; --line-strong: #a39db6; --brand: #4f3bd9; --brand-50: #eeebff; --gold-light: #f06a4b;
+  --gold-grad: linear-gradient(100deg, #4f3bd9 0%, #8b46c9 45%, #f06a4b 100%);
+  --ok: #1f8a5b; --ok-50: #e3f4ea; --warn: #9a5b00; --warn-50: #fdf3dc; --bad: #c0392b; --bad-50: #fcecea;
+  --info: #4f3bd9; --info-50: #eeebff; --wa: #1a7d43;
+  --radius: 16px; --font: 'Figtree', system-ui, sans-serif; --display: 'Bricolage Grotesque', 'Figtree', sans-serif;
+  --sombra: 0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(21,19,31,.06), 0 18px 40px -22px rgba(79,59,217,.35), 0 8px 18px -14px rgba(240,106,75,.25);
+}
+body { background: var(--bg); }
+h1, h2, h3, .login h1, .marca__txt b, .tile b, .sec-t, .dia__label { font-family: var(--display); letter-spacing: -0.02em; }
+.login h1 { font-weight: 800; font-size: 1.9rem; letter-spacing: -0.035em; }
+.tile b { font-weight: 700; }
+
+/* botões: o principal é escuro (tinta), como no site; o degradê fica para os destaques */
+.btn { background: var(--ink); font-weight: 700; letter-spacing: 0; }
+.btn:hover { box-shadow: 0 10px 24px -10px rgba(79,59,217,.55), 0 6px 14px -10px rgba(240,106,75,.5); }
+.btn--ghost { background: #fff; color: var(--ink); border-color: var(--line); }
+.btn--wa { background: var(--wa); }
+.input:focus { border-color: var(--brand); box-shadow: 0 0 0 4px rgba(79,59,217,.16); }
+:focus-visible { outline-color: var(--brand); }
+
+/* topo */
+.top { background: rgba(255,255,255,.92); backdrop-filter: saturate(1.4) blur(10px); }
+.marca img, .marca svg { width: 40px; height: 40px; }
+.marca__txt b { color: var(--ink); font-weight: 800; }
+.marca__txt small { color: #b8432a; letter-spacing: .16em; }
+
+/* login */
+.login { background: radial-gradient(55% 45% at 20% 0%, rgba(79,59,217,.14), transparent 70%), radial-gradient(45% 40% at 90% 10%, rgba(240,106,75,.12), transparent 70%), var(--bg); }
+.login__card { border-radius: 26px; box-shadow: var(--sombra); }
+.login__logo-demo { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.login__logo-demo svg { width: 52px; height: 52px; }
+.login__logo-demo b { font: 800 1.6rem/1 var(--display); letter-spacing: -0.04em; color: var(--ink); }
+.login__titulo { color: #b8432a; letter-spacing: .18em; font-weight: 700; }
+.demo-acesso { margin: 0 0 18px; padding: 12px 14px; border-radius: 14px; background: var(--brand-50); border: 1px solid rgba(79,59,217,.25); font-size: .88rem; color: var(--ink-2); line-height: 1.5; }
+.demo-acesso b { color: var(--ink); }
+.demo-acesso button { font: inherit; font-weight: 700; color: var(--brand); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; }
+
+/* cartões e destaques */
+.card, .tile, .mes__dia, dialog, .janela { border-radius: var(--radius); }
+.card--agora { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(79,59,217,.18); }
+.card--juntas { box-shadow: inset 4px 0 0 #f06a4b; }
+.pill--pendente { background: #f2eee7; }
+.card.st-concluido, .card.st-falta { background: #fdfcfa; }
+.bloq { background: repeating-linear-gradient(135deg, #f6f1ff, #f6f1ff 8px, #fdf1ec 8px, #fdf1ec 16px); }
+.mes__dia.passado { background: #fbf9f5; }
+.mes__dia[aria-current=date] { background: var(--brand-50); border-color: var(--brand); box-shadow: 0 0 0 3px rgba(79,59,217,.2); }
+.mes__qtd.n2 { background: #ffd9cc; color: #7a2c19; }
+.mes__vazio { color: #c9c2b6; }
+
+/* faixa de demonstração (fixa no rodapé, não cobre o topo do painel) */
+.demo-faixa { position: fixed; left: 50%; bottom: 14px; translate: -50% 0; z-index: 50; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
+  width: max-content; max-width: calc(100vw - 24px); padding: 8px 10px 8px 14px; border-radius: 999px; background: rgba(21,19,31,.92); color: #f4f2fa;
+  font: 500 .82rem/1.3 var(--font); box-shadow: 0 14px 34px -14px rgba(21,19,31,.6); backdrop-filter: blur(8px); }
+.demo-faixa i { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #4f3bd9, #f06a4b); flex: none; }
+.demo-faixa button, .demo-faixa a { font: 700 .8rem var(--font); color: #15131f; background: #fff; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.demo-faixa a { background: linear-gradient(100deg, #4f3bd9, #8b46c9 50%, #f06a4b); color: #fff; }
+.demo-faixa .curto { display: none; font-weight: 700; }
+@media (max-width: 640px) {
+  .demo-faixa { bottom: 10px; gap: 8px; padding: 6px 6px 6px 12px; font-size: .74rem; flex-wrap: nowrap; }
+  .demo-faixa span { display: none; } .demo-faixa .curto { display: inline; }
+  .demo-faixa button, .demo-faixa a { padding: 6px 10px; font-size: .74rem; }
+}
+body { padding-bottom: 70px; }
