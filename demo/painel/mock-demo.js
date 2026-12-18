@@ -114,25 +114,87 @@
   }
 
   // ---------- salvar e carregar (datas voltam a ser datas) ----------
+  // Local (localStorage): tudo, inclusive as sessões de login deste aparelho.
+  // Compartilhado (aba "Demo" da planilha da Freguesia, pela API): só a planilha simulada e as agendas.
+  // Assim, o que se muda no computador aparece no celular e vice-versa; o login continua sendo de cada aparelho.
+  const API = 'https://script.google.com/macros/s/AKfycbw800gnGubEaoGGhembjeyU76nSlBbsd6So9NzEfmICq-170cr5oRHeLHid3vGuSfJ8/exec';
   const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
-  let restaurando = false;
+  const reviver = (k, v) => (typeof v === 'string' && ISO.test(v) ? new Date(v) : v);
+  let restaurando = false, versao = 0, enviado = '';
+  const compartilhado = () => JSON.stringify({ v: 1, n: estado.n, cals: estado.cals, sheets: estado.sheets });
   function salvar() {
     if (restaurando) return;
-    try { localStorage.setItem(CHAVE, JSON.stringify({ v: 1, salvoEm: Date.now(), n: estado.n, cals: estado.cals, sheets: estado.sheets, props: estado.props, cache: estado.cache })); } catch (e) { console.warn('[demo] não deu para salvar:', e); }
+    try { localStorage.setItem(CHAVE, JSON.stringify({ v: 1, salvoEm: Date.now(), versao, n: estado.n, cals: estado.cals, sheets: estado.sheets, props: estado.props, cache: estado.cache })); } catch (e) { console.warn('[demo] não deu para salvar:', e); }
   }
   function carregar() {
     try {
       const txt = localStorage.getItem(CHAVE); if (!txt) return false;
-      const d = JSON.parse(txt, (k, v) => (typeof v === 'string' && ISO.test(v) ? new Date(v) : v));
+      const d = JSON.parse(txt, reviver);
       if (!d || d.v !== 1 || !d.sheets || !d.sheets.Agendamentos) return false;
-      estado.n = d.n || 0; estado.cals = d.cals || {}; estado.sheets = d.sheets;
+      estado.n = d.n || 0; estado.cals = d.cals || {}; estado.sheets = d.sheets; versao = d.versao || 0;
       Object.assign(estado.props, d.props || {}); Object.assign(estado.cache, d.cache || {});
       return true;
     } catch (e) { return false; }
   }
   window.__DEMO_RESTAURADO = carregar();
   if (!window.__DEMO_RESTAURADO) semear();
-  window.__demoRestaurar = function () { restaurando = true; try { localStorage.removeItem(CHAVE); } catch (e) {} location.reload(); };
+  enviado = window.__DEMO_RESTAURADO ? compartilhado() : '';
+
+  // ---- sincronização com a planilha ----
+  function api(dados) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dados) }).then((r) => r.json());
+  }
+  let enviando = null, deNovo = false, timerEnvio = 0;
+  function enviar() {
+    if (!API || restaurando) return Promise.resolve();
+    const atual = compartilhado();
+    if (atual === enviado) return Promise.resolve();
+    if (enviando) { deNovo = true; return enviando; }
+    enviando = api({ acao: 'demoSalvar', estado: atual })
+      .then((r) => { if (r && r.ok) { enviado = atual; versao = r.versao; salvar(); } })
+      .catch(() => {})
+      .then(() => { enviando = null; if (deNovo) { deNovo = false; return enviar(); } });
+    return enviando;
+  }
+  function agendarEnvio() { clearTimeout(timerEnvio); timerEnvio = setTimeout(enviar, 600); }
+  function aplicarRemoto(txt, v) {
+    const d = JSON.parse(txt, reviver);
+    if (!d || !d.sheets || !d.sheets.Agendamentos) return;
+    estado.n = d.n || 0; estado.cals = d.cals || {}; estado.sheets = d.sheets; versao = v;
+    Object.keys(estado.cache).forEach((k) => delete estado.cache[k]); // cache do painel pode ter dado velho
+    enviado = compartilhado(); salvar();
+    if (window.__demoRecarregar) window.__demoRecarregar();
+  }
+  let buscando = false;
+  function buscar() {
+    if (!API || buscando || restaurando || enviando || compartilhado() !== enviado) return; // mudança daqui ainda não enviada: ela vence
+    buscando = true;
+    api({ acao: 'demoLer', desde: versao })
+      .then((r) => {
+        if (!r || !r.ok) return;
+        if (r.estado && r.versao > versao) aplicarRemoto(r.estado, r.versao);
+        else if (!r.versao) { enviado = ''; enviar(); } // planilha ainda vazia: esta demonstração vira a compartilhada
+      })
+      .catch(() => {})
+      .then(() => { buscando = false; });
+  }
+  window.__demoSincronizar = buscar;
+  if (API) {
+    buscar();
+    setInterval(() => { if (!document.hidden) buscar(); }, 8000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) buscar(); });
+    addEventListener('focus', buscar);
+  }
+  // "Restaurar exemplo": dados iniciais aqui e na planilha (os outros aparelhos recebem em segundos)
+  window.__demoRestaurar = function () {
+    semear(); versao = 0; enviado = '';
+    const fim = () => { restaurando = true; try { localStorage.removeItem(CHAVE); } catch (e) {} location.reload(); };
+    if (!API) return fim();
+    const atual = compartilhado();
+    api({ acao: 'demoSalvar', estado: atual }).then((r) => {
+      restaurando = false; enviado = atual; versao = (r && r.versao) || 0; salvar(); restaurando = true; location.reload();
+    }).catch(fim);
+  };
 
   // ---------- planilha simulada ----------
   function sheet(name) {
@@ -163,6 +225,7 @@
   window.__PAINEL_MOCK = (fn, args) => new Promise((ok) => setTimeout(() => {
     const resp = JSON.parse(doPost({ postData: { contents: JSON.stringify({ fn, args }) } }).getContent());
     salvar();
+    agendarEnvio();
     ok(resp);
   }, 220));
   addEventListener('pagehide', salvar);

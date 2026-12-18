@@ -66,3 +66,15 @@ h1, h2, h3, .login h1, .marca__txt b, .tile b, .sec-t, .dia__label { font-family
   .demo-faixa button, .demo-faixa a { padding: 6px 10px; font-size: .74rem; }
 }
 body { padding-bottom: 70px; }
+
+/* chave de modo claro e escuro (igual à do site) */
+.tema { position: relative; width: 52px; height: 30px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; padding: 0; flex: none; }
+.tema i { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+.tema svg { width: 13px; height: 13px; color: var(--bg); }
+.tema .lua { display: none; }
+.top__in .tema { margin-left: auto; margin-right: 6px; }
+.login__card { position: relative; }
+.login__card .tema { position: absolute; top: 16px; right: 16px; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+/* celular: a chave de tema cabe no topo sem encostar no nome */
+@media (max-width: 640px) { .marca__txt small { display: none; } .top__in .tema { margin-right: 0; } .top__in { gap: 10px; } }

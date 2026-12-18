@@ -1,0 +1,78 @@
+/* Modo escuro do painel de demonstração. O montar_demo.py aplica este bloco duas vezes:
+   quando a pessoa escolhe o escuro (data-theme="dark") e quando o aparelho está no escuro e ela não escolheu o claro.
+   :root[data-theme="dark"] = o seletor da raiz. Cores do manual: noite #14121b, superfície #1f1c2a, texto #f1eff7. */
+:root[data-theme="dark"] {
+  --bg: #14121b; --surface: #1f1c2a; --ink: #f1eff7; --ink-2: #cfcade; --muted: #a39db6;
+  --line: #2f2b3d; --line-strong: #5b5570; --brand: #9483ff; --brand-50: #252040; --gold-light: #ff7d5e;
+  --ok: #3fc48a; --ok-50: #14301f; --warn: #e8b04a; --warn-50: #3a2b0e; --bad: #ff7a6b; --bad-50: #3a1717;
+  --info: #9483ff; --info-50: #252040; --wa: #25a35a;
+  --sombra: 0 1px 0 rgba(255,255,255,.04) inset, 0 18px 40px -22px rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+:root[data-theme="dark"] body { background: var(--bg); }
+:root[data-theme="dark"] .top { background: rgba(20,18,27,.9); }
+:root[data-theme="dark"] .btn { background: #f1eff7; color: #15131f; }
+:root[data-theme="dark"] .btn--ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+:root[data-theme="dark"] .btn--wa { background: var(--wa); color: #fff; }
+:root[data-theme="dark"] .login { background: radial-gradient(55% 45% at 20% 0%, rgba(148,131,255,.16), transparent 70%), radial-gradient(45% 40% at 90% 10%, rgba(255,125,94,.12), transparent 70%), var(--bg); }
+:root[data-theme="dark"] .login__card { background: var(--surface); border-color: var(--line); }
+:root[data-theme="dark"] .demo-acesso { background: #252040; border-color: rgba(148,131,255,.35); color: var(--ink-2); }
+:root[data-theme="dark"] .demo-acesso b { color: var(--ink); }
+:root[data-theme="dark"] .demo-acesso button { color: #b9adff; }
+:root[data-theme="dark"] .marca__txt small, :root[data-theme="dark"] .login__titulo { color: #ff9a80; }
+:root[data-theme="dark"] .pill--pendente { background: #2a2636; }
+:root[data-theme="dark"] .card.st-concluido, :root[data-theme="dark"] .card.st-falta { background: #1b1925; }
+:root[data-theme="dark"] .bloq { background: repeating-linear-gradient(135deg, #221d33, #221d33 8px, #2a1f22 8px, #2a1f22 16px); }
+:root[data-theme="dark"] .mes__dia.passado { background: #1a1823; }
+:root[data-theme="dark"] .mes__qtd.n2 { background: #4a2a22; color: #ffb39e; }
+:root[data-theme="dark"] .mes__vazio { color: #4a4560; }
+:root[data-theme="dark"] .input, :root[data-theme="dark"] input, :root[data-theme="dark"] select, :root[data-theme="dark"] textarea { background: #17151f; color: var(--ink); border-color: var(--line); }
+:root[data-theme="dark"] dialog { background: var(--surface); color: var(--ink); }
+:root[data-theme="dark"] .demo-faixa { background: rgba(241,239,247,.95); color: #15131f; }
+:root[data-theme="dark"] .demo-faixa button { background: #15131f; color: #fff; }
+/* no escuro, a "tinta" vira clara: texto escuro em cima dela e dos destaques violeta */
+:root[data-theme="dark"] .visao button[aria-pressed=true], :root[data-theme="dark"] .toast { color: var(--bg); }
+:root[data-theme="dark"] .agora-tag, :root[data-theme="dark"] .livres button[aria-pressed=true], :root[data-theme="dark"] .mes__qtd.n3 { color: #15131f; }
+:root[data-theme="dark"] .livres button.junto[aria-pressed=true], :root[data-theme="dark"] .livres button.junto[aria-pressed=true] small { color: #15131f; }
+
+@media (prefers-color-scheme: dark) {
+/* Modo escuro do painel de demonstração. O montar_demo.py aplica este bloco duas vezes:
+   quando a pessoa escolhe o escuro (data-theme="dark") e quando o aparelho está no escuro e ela não escolheu o claro.
+   :root:not([data-theme="light"]) = o seletor da raiz. Cores do manual: noite #14121b, superfície #1f1c2a, texto #f1eff7. */
+:root:not([data-theme="light"]) {
+  --bg: #14121b; --surface: #1f1c2a; --ink: #f1eff7; --ink-2: #cfcade; --muted: #a39db6;
+  --line: #2f2b3d; --line-strong: #5b5570; --brand: #9483ff; --brand-50: #252040; --gold-light: #ff7d5e;
+  --ok: #3fc48a; --ok-50: #14301f; --warn: #e8b04a; --warn-50: #3a2b0e; --bad: #ff7a6b; --bad-50: #3a1717;
+  --info: #9483ff; --info-50: #252040; --wa: #25a35a;
+  --sombra: 0 1px 0 rgba(255,255,255,.04) inset, 0 18px 40px -22px rgba(0,0,0,.6);
+  color-scheme: dark;
+}
+:root:not([data-theme="light"]) body { background: var(--bg); }
+:root:not([data-theme="light"]) .top { background: rgba(20,18,27,.9); }
+:root:not([data-theme="light"]) .btn { background: #f1eff7; color: #15131f; }
+:root:not([data-theme="light"]) .btn--ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+:root:not([data-theme="light"]) .btn--wa { background: var(--wa); color: #fff; }
+:root:not([data-theme="light"]) .login { background: radial-gradient(55% 45% at 20% 0%, rgba(148,131,255,.16), transparent 70%), radial-gradient(45% 40% at 90% 10%, rgba(255,125,94,.12), transparent 70%), var(--bg); }
+:root:not([data-theme="light"]) .login__card { background: var(--surface); border-color: var(--line); }
+:root:not([data-theme="light"]) .demo-acesso { background: #252040; border-color: rgba(148,131,255,.35); color: var(--ink-2); }
+:root:not([data-theme="light"]) .demo-acesso b { color: var(--ink); }
+:root:not([data-theme="light"]) .demo-acesso button { color: #b9adff; }
+:root:not([data-theme="light"]) .marca__txt small, :root:not([data-theme="light"]) .login__titulo { color: #ff9a80; }
+:root:not([data-theme="light"]) .pill--pendente { background: #2a2636; }
+:root:not([data-theme="light"]) .card.st-concluido, :root:not([data-theme="light"]) .card.st-falta { background: #1b1925; }
+:root:not([data-theme="light"]) .bloq { background: repeating-linear-gradient(135deg, #221d33, #221d33 8px, #2a1f22 8px, #2a1f22 16px); }
+:root:not([data-theme="light"]) .mes__dia.passado { background: #1a1823; }
+:root:not([data-theme="light"]) .mes__qtd.n2 { background: #4a2a22; color: #ffb39e; }
+:root:not([data-theme="light"]) .mes__vazio { color: #4a4560; }
+:root:not([data-theme="light"]) .input, :root:not([data-theme="light"]) input, :root:not([data-theme="light"]) select, :root:not([data-theme="light"]) textarea { background: #17151f; color: var(--ink); border-color: var(--line); }
+:root:not([data-theme="light"]) dialog { background: var(--surface); color: var(--ink); }
+:root:not([data-theme="light"]) .demo-faixa { background: rgba(241,239,247,.95); color: #15131f; }
+:root:not([data-theme="light"]) .demo-faixa button { background: #15131f; color: #fff; }
+/* no escuro, a "tinta" vira clara: texto escuro em cima dela e dos destaques violeta */
+:root:not([data-theme="light"]) .visao button[aria-pressed=true], :root:not([data-theme="light"]) .toast { color: var(--bg); }
+:root:not([data-theme="light"]) .agora-tag, :root:not([data-theme="light"]) .livres button[aria-pressed=true], :root:not([data-theme="light"]) .mes__qtd.n3 { color: #15131f; }
+:root:not([data-theme="light"]) .livres button.junto[aria-pressed=true], :root:not([data-theme="light"]) .livres button.junto[aria-pressed=true] small { color: #15131f; }
+
+}
+:root[data-theme="dark"] .tema i { transform: translateX(22px); } :root[data-theme="dark"] .tema .sol { display: none; } :root[data-theme="dark"] .tema .lua { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tema i { transform: translateX(22px); } :root:not([data-theme="light"]) .tema .sol { display: none; } :root:not([data-theme="light"]) .tema .lua { display: block; } }

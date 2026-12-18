@@ -1505,6 +1505,7 @@
     if (TOKEN && !document.hidden && !document.querySelector('dialog[open]')) carregar(null, true);
   }, 60000);
 
+  window.__demoRecarregar = function () { if (TOKEN && !document.querySelector('dialog[open]')) carregar(null, true); };
   if (TOKEN) {
     document.body.classList.remove('deslogado');
     // Mostra na hora o dia de hoje guardado neste aparelho (se for mesmo de hoje) e atualiza em seguida
