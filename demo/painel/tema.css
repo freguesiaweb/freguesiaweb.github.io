@@ -78,3 +78,31 @@ body { padding-bottom: 70px; }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 /* celular: a chave de tema cabe no topo sem encostar no nome */
 @media (max-width: 640px) { .marca__txt small { display: none; } .top__in .tema { margin-right: 0; } .top__in { gap: 10px; } }
+
+/* ---- topo: nada passa por cima de nada, em nenhuma largura ---- */
+@media (min-width: 901px) { .top__ferr { flex-wrap: nowrap; } }
+.dia { flex: 1 1 auto; min-width: 0; }
+.dia__label { min-width: 0; flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; line-height: 44px; }
+.dia .btn--sm, .dia .icon { flex: none; }
+.acoes { flex: none; align-items: center; }
+/* menu "Ajustes" (Preços, Horário e Equipe) */
+.ajustes { position: relative; }
+.ajustes[hidden] { display: none !important; }
+.ajustes__menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; min-width: 220px; display: grid; gap: 4px; padding: 8px; border-radius: 16px;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 24px 50px -20px rgba(21,19,31,.35), 0 8px 18px -12px rgba(79,59,217,.25); }
+.ajustes__menu[hidden] { display: none; }
+.ajustes__menu .ajustes__item { justify-content: flex-start; width: 100%; border-color: transparent; border-radius: 12px; min-height: 44px; padding: 0 12px !important; }
+.ajustes__menu .ajustes__item[hidden] { display: none; }
+.ajustes__menu .ajustes__item:hover, .ajustes__menu .ajustes__item:focus-visible { background: var(--brand-50); border-color: transparent; }
+.acoes .ajustes__menu .btn span, .ajustes__menu .btn span { display: inline !important; }
+#btn-ajustes[aria-expanded="true"] { border-color: var(--brand); }
+/* computador médio e tablet deitado: botões do dia a dia só com ícone, data com reticências se faltar espaço */
+@media (max-width: 1280px) { #btn-ajustes span { display: none; } }
+/* tablet em pé: a data ocupa a primeira linha inteira e os botões a segunda */
+@media (min-width: 601px) and (max-width: 900px) {
+  .top__ferr { flex-wrap: wrap; padding-block: 10px; gap: 8px; }
+  .dia { width: 100%; }
+  .dia__label { flex: 1 1 auto; text-align: center; }
+  .acoes { width: 100%; justify-content: flex-end; }
+}
+@media (max-width: 600px) { .acoes { justify-content: space-between; } .ajustes__menu { right: auto; left: 50%; translate: -50% 0; } }
