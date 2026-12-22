@@ -165,20 +165,23 @@
     enviado = compartilhado(); salvar();
     if (window.__demoRecarregar) window.__demoRecarregar();
   }
-  let buscando = false;
+  let buscando = null;
   function buscar() {
-    if (!API || buscando || restaurando || enviando || compartilhado() !== enviado) return; // mudança daqui ainda não enviada: ela vence
-    buscando = true;
-    api({ acao: 'demoLer', desde: versao })
+    if (!API || restaurando || enviando || compartilhado() !== enviado) return Promise.resolve(); // mudança daqui ainda não enviada: ela vence
+    if (buscando) return buscando;
+    buscando = api({ acao: 'demoLer', desde: versao })
       .then((r) => {
         if (!r || !r.ok) return;
         if (r.estado && r.versao > versao) aplicarRemoto(r.estado, r.versao);
         else if (!r.versao) { enviado = ''; enviar(); } // planilha ainda vazia: esta demonstração vira a compartilhada
       })
       .catch(() => {})
-      .then(() => { buscando = false; });
+      .then(() => { buscando = null; });
+    return buscando;
   }
   window.__demoSincronizar = buscar;
+  // Site de demonstração (/demo/): depois de agendar, salva aqui e manda para os outros aparelhos (o painel vê na hora)
+  window.__demoDepois = function () { salvar(); agendarEnvio(); };
   if (API) {
     buscar();
     setInterval(() => { if (!document.hidden) buscar(); }, 8000);
