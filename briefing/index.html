@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Briefing · Área da equipe · Freguesia</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Briefing e envio de arquivos: visual escuro da Freguesia (manual da marca). */
+:root { --bg: #121019; --bg2: #1a1724; --card: #1f1b2b; --linha: #302a40; --ink: #f3f0f9; --muted: #a9a3ba; --fraco: #7b748e;
+  --acc: #a993ff; --ok: #3fc48a; --erro: #ff8a7a; --grad: linear-gradient(100deg, #6b4fe0, #8b46c9 45%, #f06a4b); --r: 16px; }
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(900px 500px at 85% -10%, rgba(139,70,201,.22), transparent 70%), var(--bg); color: var(--ink); font: 400 1rem/1.55 Figtree, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; letter-spacing: -0.03em; line-height: 1.1; margin: 0; }
+a { color: var(--acc); }
+button, input, select, textarea { font: inherit; color: inherit; }
+.wrap { width: min(760px, 100% - 32px); margin: 0 auto; padding: 20px 0 120px; }
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0 22px; }
+.marca { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 800 1.2rem/1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.04em; }
+.marca svg { width: 30px; height: 26px; }
+.marca small { font: 600 .7rem/1 Figtree, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-left: 4px; }
+.quem { color: var(--muted); font-size: .86rem; display: flex; gap: 12px; align-items: center; }
+.quem button { background: none; border: 1px solid var(--linha); border-radius: 999px; padding: 6px 12px; cursor: pointer; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--linha); border-radius: 22px; padding: 26px 22px; }
+@media (min-width: 640px) { .card { padding: 32px 34px; } }
+.rot { font: 700 .72rem/1 Figtree, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #ff9f8a; }
+h1 { font-size: clamp(1.8rem, 6vw, 2.4rem); margin: 10px 0 8px; }
+.sub { color: var(--muted); margin: 0 0 18px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid transparent; background: #fff; color: #15131f; font-weight: 700; cursor: pointer; text-decoration: none; }
+.btn.sec { background: transparent; color: var(--ink); border-color: var(--linha); }
+.btn.grad { background: var(--grad); color: #fff; }
+.btn:disabled { opacity: .5; cursor: default; }
+.btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .opc input:focus-visible + span { outline: 2px solid var(--acc); outline-offset: 2px; }
+.busca { width: 100%; margin: 6px 0 14px; }
+.leads { display: grid; gap: 10px; }
+.lead { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; text-align: left; width: 100%; padding: 14px 16px; border-radius: var(--r); border: 1px solid var(--linha); background: var(--bg2); cursor: pointer; }
+.lead:hover { border-color: #4a4160; }
+.lead b { font-size: 1.02rem; }
+.lead span { color: var(--muted); font-size: .86rem; grid-column: 1; }
+.selo { font-style: normal; grid-row: 1 / 3; grid-column: 2; font-size: .74rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #2a2438; color: var(--muted); white-space: nowrap; }
+.selo.rasc { background: rgba(169,147,255,.14); color: var(--acc); }
+.selo.conf { background: rgba(63,196,138,.14); color: var(--ok); }
+.progresso { display: flex; gap: 6px; margin: 0 0 22px; }
+.progresso i { flex: 1; height: 5px; border-radius: 9px; background: var(--linha); }
+.progresso i.on { background: var(--grad); }
+.etapa-n { color: var(--muted); font-size: .86rem; margin-bottom: 4px; }
+.campos { display: grid; gap: 18px; margin-top: 18px; }
+.campo { display: grid; gap: 7px; }
+.campo > label, .campo > .nome { font-weight: 600; font-size: .95rem; }
+.campo .ob { color: #ff9f8a; font-weight: 700; margin-left: 4px; }
+.campo .dica { color: var(--fraco); font-size: .84rem; margin: -3px 0 0; }
+input[type=text], input[type=tel], input[type=time], input[type=number], select, textarea { width: 100%; background: var(--bg2); border: 1px solid var(--linha); border-radius: 12px; padding: 12px 14px; }
+textarea { min-height: 96px; resize: vertical; }
+.opcs { display: flex; flex-wrap: wrap; gap: 8px; }
+.opc { position: relative; }
+.opc input { position: absolute; opacity: 0; inset: 0; }
+.opc span { display: inline-block; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--linha); background: var(--bg2); cursor: pointer; font-size: .92rem; }
+.opc input:checked + span { border-color: transparent; background: var(--grad); color: #fff; font-weight: 600; }
+.depois { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); font-size: .88rem; cursor: pointer; }
+.cores { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.cores input[type=color] { width: 52px; height: 44px; border: 1px solid var(--linha); border-radius: 12px; background: var(--bg2); padding: 4px; cursor: pointer; }
+.tabela { display: grid; gap: 8px; }
+.tabela .lin { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)) 36px; gap: 6px; }
+.tabela .lin input, .tabela .lin select { padding: 10px; font-size: .9rem; }
+.tabela .cab { color: var(--fraco); font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; }
+.tabela .x { border: 0; background: none; color: var(--fraco); cursor: pointer; font-size: 1.2rem; }
+.mais { justify-self: start; background: none; border: 1px dashed var(--linha); color: var(--muted); border-radius: 12px; padding: 8px 14px; cursor: pointer; }
+.anexos { display: grid; gap: 10px; }
+.anexo { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; align-items: center; padding: 12px 14px; border: 1px dashed var(--linha); border-radius: 14px; }
+.anexo b { font-size: .92rem; }
+.anexo small { grid-column: 1 / -1; color: var(--muted); }
+.anexo label.btn { min-height: 38px; padding: 0 14px; font-size: .86rem; }
+.anexo input[type=file] { display: none; }
+.barra { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(18,16,25,.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--linha); padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); }
+.barra .in { width: min(760px, 100%); margin: 0 auto; display: flex; gap: 10px; align-items: center; justify-content: space-between; }
+.barra .status { color: var(--fraco); font-size: .82rem; }
+.aviso { color: var(--erro); font-size: .9rem; min-height: 1.2em; }
+.ok-ic { width: 56px; height: 56px; border-radius: 50%; background: var(--ok); display: grid; place-items: center; color: #0b2a1c; font-size: 1.6rem; font-weight: 800; margin-bottom: 14px; }
+.pend { margin: 14px 0; padding: 14px 16px; border-radius: 14px; background: var(--bg2); border: 1px solid var(--linha); }
+.pend ul { margin: 6px 0 0; padding-left: 20px; color: var(--muted); }
+.acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.faltam { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(255,138,122,.4); color: var(--erro); font-size: .9rem; }
+.faltam button { background: none; border: 0; color: var(--acc); text-decoration: underline; cursor: pointer; padding: 0; }
+.novo { display: grid; gap: 12px; margin-top: 14px; }
+[hidden] { display: none !important; }
+.tabela .cel { display: grid; gap: 4px; min-width: 0; }
+.tabela .cel small { display: none; color: var(--fraco); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; }
+/* celular: cada linha da tabela vira um bloco, com o nome de cada campo em cima */
+@media (max-width: 640px) {
+  .tabela .cab { display: none; }
+  .tabela .lin { grid-template-columns: 1fr 1fr; padding: 12px; border: 1px solid var(--linha); border-radius: 14px; position: relative; padding-right: 40px; }
+  .tabela .cel small { display: block; }
+  .tabela .x { position: absolute; top: 6px; right: 6px; }
+}
+
+</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" width="0" height="0" style="position:absolute"><defs><linearGradient id="g-face" gradientUnits="userSpaceOnUse" x1="260" y1="-40" x2="860" y2="260"><stop offset="0" stop-color="#ff9800"/><stop offset=".26" stop-color="#fd4a12"/><stop offset=".45" stop-color="#fc232d"/><stop offset=".62" stop-color="#e31f5b"/><stop offset=".8" stop-color="#ae21a0"/><stop offset="1" stop-color="#6a1fd6"/></linearGradient><linearGradient id="g-face-s" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="215"><stop offset="0" stop-color="#ffb000" stop-opacity=".18"/><stop offset=".55" stop-color="#ff0040" stop-opacity="0"/><stop offset="1" stop-color="#c0003a" stop-opacity=".22"/></linearGradient><linearGradient id="g-dobra" gradientUnits="userSpaceOnUse" x1="40" y1="450" x2="530" y2="222"><stop offset="0" stop-color="#fd4014"/><stop offset=".3" stop-color="#f2151a"/><stop offset=".6" stop-color="#d80c2a"/><stop offset=".84" stop-color="#9c0843"/><stop offset="1" stop-color="#5a0347"/></linearGradient><linearGradient id="g-dobra-s" gradientUnits="userSpaceOnUse" x1="0" y1="212" x2="0" y2="340"><stop offset="0" stop-color="#4a0020" stop-opacity=".65"/><stop offset="1" stop-color="#4a0020" stop-opacity="0"/></linearGradient><linearGradient id="g-fita" gradientUnits="userSpaceOnUse" x1="40" y1="430" x2="700" y2="600"><stop offset="0" stop-color="#ffa000"/><stop offset=".16" stop-color="#fd580d"/><stop offset=".31" stop-color="#fd3518"/><stop offset=".45" stop-color="#f91a31"/><stop offset=".58" stop-color="#e31555"/><stop offset=".72" stop-color="#c0147e"/><stop offset=".9" stop-color="#8018c4"/><stop offset="1" stop-color="#5f17d4"/></linearGradient><linearGradient id="g-dobra2" gradientUnits="userSpaceOnUse" x1="195" y1="770" x2="375" y2="505"><stop offset="0" stop-color="#f22a3a"/><stop offset=".22" stop-color="#d7122a"/><stop offset=".45" stop-color="#b30d48"/><stop offset=".68" stop-color="#85065a"/><stop offset="1" stop-color="#4e0342"/></linearGradient></defs><symbol id="ico" viewBox="0 0 955 799"><path d="M186.7 786.9C237.8 780.0 291.0 746.7 319.3 704.2C334.8 680.8 343.8 657.3 349.0 626.0C359.1 565.3 391.4 528.1 448.6 511.5C465.0 506.7 474.0 506.0 528.5 505.0C618.9 503.3 647.1 499.0 681.4 481.5C742.8 450.2 773.0 374.5 735.9 344.8C720.2 332.3 721.9 332.6 651.0 332.2C513.2 331.4 414.3 334.5 362.2 341.0C340.5 343.7 340.4 343.6 352.0 329.2C394.3 276.6 442.9 244.2 501.5 229.6C536.9 220.7 593.6 215.8 712.5 211.0C750.8 209.4 771.3 207.0 793.8 201.4C869.4 182.6 930.0 120.3 942.5 48.7C945.9 29.3 944.4 18.6 937.6 13.7C934.5 11.5 934.5 11.5 720.0 11.8C470.2 12.1 464.8 12.3 415.5 22.1C264.5 52.2 156.8 141.3 85.6 294.9C51.9 367.5 25.4 453.2 16.1 520.0C10.2 562.2 8.4 619.9 12.3 641.5C27.0 722.5 77.9 775.6 152.0 787.3C157.4 788.2 179.3 787.9 186.7 786.9Z" fill="url(#g-dobra)"/><path d="M16.8 573.1C19.0 569.3 22.8 561.9 25.3 556.6C67.4 467.7 166.9 389.3 277.9 357.4C291.6 353.5 300.1 351.5 333.3 344.3C341.2 342.6 341.2 342.6 350.5 331.0C400.2 269.1 454.1 236.5 526.5 224.6C548.3 221.0 595.6 216.3 614.0 215.9C638.6 215.3 583.7 214.1 514.0 213.7C368.5 212.9 330.3 215.7 266.6 231.9C187.4 252.2 132.3 283.1 82.5 335.4C73.7 344.7 65.0 353.3 63.1 354.6C55.0 360.1 31.0 438.7 20.1 495.0C14.1 526.5 8.7 582.6 11.9 580.6C12.4 580.2 14.6 576.9 16.8 573.1Z" fill="url(#g-dobra)" stroke="url(#g-dobra)" stroke-width="2"/><path d="M16.8 573.1C19.0 569.3 22.8 561.9 25.3 556.6C67.4 467.7 166.9 389.3 277.9 357.4C291.6 353.5 300.1 351.5 333.3 344.3C341.2 342.6 341.2 342.6 350.5 331.0C400.2 269.1 454.1 236.5 526.5 224.6C548.3 221.0 595.6 216.3 614.0 215.9C638.6 215.3 583.7 214.1 514.0 213.7C368.5 212.9 330.3 215.7 266.6 231.9C187.4 252.2 132.3 283.1 82.5 335.4C73.7 344.7 65.0 353.3 63.1 354.6C55.0 360.1 31.0 438.7 20.1 495.0C14.1 526.5 8.7 582.6 11.9 580.6C12.4 580.2 14.6 576.9 16.8 573.1Z" fill="url(#g-dobra-s)"/><path d="M204.2 783.5C282.4 763.6 335.7 705.7 349.0 626.0C358.3 570.1 387.6 532.9 436.1 515.6C446.7 511.8 446.6 511.4 433.5 509.9C418.8 508.3 395.9 510.4 355.5 516.9C333.1 520.5 295.7 535.8 274.6 549.8C222.5 584.6 194.2 637.2 185.0 716.0C183.7 727.1 181.9 782.0 182.7 785.1C183.4 787.7 188.9 787.3 204.2 783.5Z" fill="url(#g-dobra2)" stroke="url(#g-dobra2)" stroke-width="2"/><path d="M83.5 334.6C106.0 311.7 112.5 305.9 129.2 293.7C186.9 251.7 265.5 225.1 357.4 216.5C390.3 213.4 513.6 212.4 600.5 214.5C618.6 215.0 635.6 214.7 656.5 213.6C673.0 212.7 698.0 211.6 712.0 211.0C750.3 209.5 772.0 207.0 794.0 201.4C869.7 182.3 930.1 120.3 942.5 48.7C945.9 29.3 944.4 18.6 937.6 13.7C934.5 11.5 934.5 11.5 720.0 11.8C491.8 12.1 484.7 12.2 447.0 17.0C365.2 27.5 285.6 60.0 226.9 107.0C155.2 164.3 106.6 236.7 60.3 354.8C58.6 358.9 64.8 353.5 83.5 334.6Z" fill="url(#g-face)"/><path d="M83.5 334.6C106.0 311.7 112.5 305.9 129.2 293.7C186.9 251.7 265.5 225.1 357.4 216.5C390.3 213.4 513.6 212.4 600.5 214.5C618.6 215.0 635.6 214.7 656.5 213.6C673.0 212.7 698.0 211.6 712.0 211.0C750.3 209.5 772.0 207.0 794.0 201.4C869.7 182.3 930.1 120.3 942.5 48.7C945.9 29.3 944.4 18.6 937.6 13.7C934.5 11.5 934.5 11.5 720.0 11.8C491.8 12.1 484.7 12.2 447.0 17.0C365.2 27.5 285.6 60.0 226.9 107.0C155.2 164.3 106.6 236.7 60.3 354.8C58.6 358.9 64.8 353.5 83.5 334.6Z" fill="url(#g-face-s)"/><path d="M182.7 763.0C184.0 677.1 200.6 624.3 240.7 578.4C264.4 551.2 316.8 523.2 355.5 516.9C402.5 509.3 425.9 507.7 441.8 511.1C445.0 511.8 447.7 511.6 452.3 510.4C466.3 506.7 476.3 506.0 528.0 505.0C619.1 503.3 647.1 499.0 681.4 481.5C742.8 450.2 773.0 374.5 735.9 344.8C720.2 332.3 721.9 332.6 651.0 332.2C500.3 331.4 376.4 335.9 343.2 343.5C341.9 343.8 341.1 343.7 341.4 343.2C341.7 342.7 338.5 343.1 334.2 344.1C330.0 345.1 319.1 347.5 310.0 349.4C183.9 376.5 77.5 453.7 25.8 555.8C20.9 565.4 15.3 575.7 13.3 578.7C7.1 588.1 9.3 634.7 17.4 664.2C34.6 726.9 82.8 774.0 141.5 785.4C153.8 787.8 153.7 787.8 168.4 787.6L182.3 787.5 L182.7 763.0Z" fill="url(#g-fita)"/><path d="M182.7 763.0C184.0 677.1 200.6 624.3 240.7 578.4C264.4 551.2 316.8 523.2 355.5 516.9C402.5 509.3 425.9 507.7 441.8 511.1C445.0 511.8 447.7 511.6 452.3 510.4C466.3 506.7 476.3 506.0 528.0 505.0C619.1 503.3 647.1 499.0 681.4 481.5C742.8 450.2 773.0 374.5 735.9 344.8C720.2 332.3 721.9 332.6 651.0 332.2C500.3 331.4 376.4 335.9 343.2 343.5C341.9 343.8 341.1 343.7 341.4 343.2C341.7 342.7 338.5 343.1 334.2 344.1C330.0 345.1 319.1 347.5 310.0 349.4C183.9 376.5 77.5 453.7 25.8 555.8C20.9 565.4 15.3 575.7 13.3 578.7C7.1 588.1 9.3 634.7 17.4 664.2C34.6 726.9 82.8 774.0 141.5 785.4C153.8 787.8 153.7 787.8 168.4 787.6L182.3 787.5 L182.7 763.0Z" fill="url(#g-fita-luz)"/></symbol><symbol id="ico-branco" viewBox="0 0 955 799"><path d="M186.7 786.9C237.8 780.0 291.0 746.7 319.3 704.2C334.8 680.8 343.8 657.3 349.0 626.0C359.1 565.3 391.4 528.1 448.6 511.5C465.0 506.7 474.0 506.0 528.5 505.0C618.9 503.3 647.1 499.0 681.4 481.5C742.8 450.2 773.0 374.5 735.9 344.8C720.2 332.3 721.9 332.6 651.0 332.2C513.2 331.4 414.3 334.5 362.2 341.0C340.5 343.7 340.4 343.6 352.0 329.2C394.3 276.6 442.9 244.2 501.5 229.6C536.9 220.7 593.6 215.8 712.5 211.0C750.8 209.4 771.3 207.0 793.8 201.4C869.4 182.6 930.0 120.3 942.5 48.7C945.9 29.3 944.4 18.6 937.6 13.7C934.5 11.5 934.5 11.5 720.0 11.8C470.2 12.1 464.8 12.3 415.5 22.1C264.5 52.2 156.8 141.3 85.6 294.9C51.9 367.5 25.4 453.2 16.1 520.0C10.2 562.2 8.4 619.9 12.3 641.5C27.0 722.5 77.9 775.6 152.0 787.3C157.4 788.2 179.3 787.9 186.7 786.9Z" fill="#cfc9dc"/><path d="M16.8 573.1C19.0 569.3 22.8 561.9 25.3 556.6C67.4 467.7 166.9 389.3 277.9 357.4C291.6 353.5 300.1 351.5 333.3 344.3C341.2 342.6 341.2 342.6 350.5 331.0C400.2 269.1 454.1 236.5 526.5 224.6C548.3 221.0 595.6 216.3 614.0 215.9C638.6 215.3 583.7 214.1 514.0 213.7C368.5 212.9 330.3 215.7 266.6 231.9C187.4 252.2 132.3 283.1 82.5 335.4C73.7 344.7 65.0 353.3 63.1 354.6C55.0 360.1 31.0 438.7 20.1 495.0C14.1 526.5 8.7 582.6 11.9 580.6C12.4 580.2 14.6 576.9 16.8 573.1Z" fill="#cfc9dc"/><path d="M204.2 783.5C282.4 763.6 335.7 705.7 349.0 626.0C358.3 570.1 387.6 532.9 436.1 515.6C446.7 511.8 446.6 511.4 433.5 509.9C418.8 508.3 395.9 510.4 355.5 516.9C333.1 520.5 295.7 535.8 274.6 549.8C222.5 584.6 194.2 637.2 185.0 716.0C183.7 727.1 181.9 782.0 182.7 785.1C183.4 787.7 188.9 787.3 204.2 783.5Z" fill="#cfc9dc"/><path d="M83.5 334.6C106.0 311.7 112.5 305.9 129.2 293.7C186.9 251.7 265.5 225.1 357.4 216.5C390.3 213.4 513.6 212.4 600.5 214.5C618.6 215.0 635.6 214.7 656.5 213.6C673.0 212.7 698.0 211.6 712.0 211.0C750.3 209.5 772.0 207.0 794.0 201.4C869.7 182.3 930.1 120.3 942.5 48.7C945.9 29.3 944.4 18.6 937.6 13.7C934.5 11.5 934.5 11.5 720.0 11.8C491.8 12.1 484.7 12.2 447.0 17.0C365.2 27.5 285.6 60.0 226.9 107.0C155.2 164.3 106.6 236.7 60.3 354.8C58.6 358.9 64.8 353.5 83.5 334.6Z" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"/><path d="M182.7 763.0C184.0 677.1 200.6 624.3 240.7 578.4C264.4 551.2 316.8 523.2 355.5 516.9C402.5 509.3 425.9 507.7 441.8 511.1C445.0 511.8 447.7 511.6 452.3 510.4C466.3 506.7 476.3 506.0 528.0 505.0C619.1 503.3 647.1 499.0 681.4 481.5C742.8 450.2 773.0 374.5 735.9 344.8C720.2 332.3 721.9 332.6 651.0 332.2C500.3 331.4 376.4 335.9 343.2 343.5C341.9 343.8 341.1 343.7 341.4 343.2C341.7 342.7 338.5 343.1 334.2 344.1C330.0 345.1 319.1 347.5 310.0 349.4C183.9 376.5 77.5 453.7 25.8 555.8C20.9 565.4 15.3 575.7 13.3 578.7C7.1 588.1 9.3 634.7 17.4 664.2C34.6 726.9 82.8 774.0 141.5 785.4C153.8 787.8 153.7 787.8 168.4 787.6L182.3 787.5 L182.7 763.0Z" fill="#ffffff" stroke="#ffffff" stroke-width="1.5"/></symbol></svg>
+<div class="wrap">
+  <header class="topo">
+    <a class="marca" href="../"><svg aria-hidden="true"><use href="#ico"/></svg>freguesia<small>Briefing</small></a>
+    <div class="quem"><span id="quem"></span><button type="button" id="sair">Sair</button></div>
+  </header>
+
+  <!-- 1. escolher o lead -->
+  <section class="card" id="tela-leads">
+    <span class="rot">Área da equipe</span>
+    <h1>Briefing</h1>
+    <p class="sub">Escolha o cliente da reunião. Os dados do cadastro já vêm preenchidos.</p>
+    <input class="busca" type="text" id="busca" placeholder="Buscar por nome, negócio ou WhatsApp" autocomplete="off">
+    <div class="acoes" style="margin:0 0 16px"><button class="btn sec" type="button" id="bt-novo">+ Cliente sem cadastro</button></div>
+    <form class="novo" id="form-novo" hidden>
+      <input type="text" name="nome" placeholder="Nome do responsável" required maxlength="80">
+      <input type="text" name="negocio" placeholder="Nome do negócio" required maxlength="80">
+      <input type="text" name="segmento" placeholder="Segmento (ex.: academia de jiu-jitsu)" maxlength="60">
+      <input type="tel" name="whatsapp" placeholder="WhatsApp com DDD (opcional)" maxlength="16">
+      <button class="btn grad" type="submit">Começar briefing</button>
+    </form>
+    <p class="aviso" id="aviso-leads" role="status"></p>
+    <div class="leads" id="leads"><p class="sub">Carregando…</p></div>
+  </section>
+
+  <!-- 2. etapas -->
+  <section class="card" id="tela-etapa" hidden>
+    <div class="progresso" id="progresso" aria-hidden="true"></div>
+    <div class="etapa-n" id="etapa-n"></div>
+    <h1 id="etapa-titulo"></h1>
+    <p class="sub" id="etapa-texto"></p>
+    <form class="campos" id="campos" novalidate></form>
+    <div class="faltam" id="faltam" hidden></div>
+  </section>
+
+  <!-- 3. confirmado -->
+  <section class="card" id="tela-ok" hidden>
+    <div class="ok-ic" aria-hidden="true">✓</div>
+    <span class="rot">Briefing confirmado</span>
+    <h1 id="ok-titulo">A produção já pode começar.</h1>
+    <p class="sub">O aviso verde foi para o e-mail e o Telegram da Freguesia, e o lead mudou para "Briefing feito".</p>
+    <div class="pend" id="ok-pend" hidden><b>O cliente ainda vai mandar</b><ul id="ok-pend-lista"></ul></div>
+    <div class="acoes">
+      <button class="btn" type="button" id="bt-pacote">Baixar pacote da produção</button>
+      <a class="btn sec" id="bt-pasta" href="#" target="_blank" rel="noopener" hidden>Abrir a pasta no Drive</a>
+      <button class="btn sec" type="button" id="bt-msg" hidden>Copiar mensagem para o cliente</button>
+      <button class="btn sec" type="button" id="bt-voltar-lista">Outro briefing</button>
+    </div>
+    <p class="aviso" id="aviso-ok" role="status" style="color:var(--ok)"></p>
+  </section>
+</div>
+
+<div class="barra" id="barra" hidden>
+  <div class="in">
+    <button class="btn sec" type="button" id="bt-voltar">Voltar</button>
+    <span class="status" id="status" role="status"></span>
+    <button class="btn grad" type="button" id="bt-seguir">Salvar e continuar</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbw800gnGubEaoGGhembjeyU76nSlBbsd6So9NzEfmICq-170cr5oRHeLHid3vGuSfJ8/exec';
+  var chave = '', email = '', nomeEquipe = '';
+  try { chave = sessionStorage.getItem('freguesia-equipe') || ''; email = sessionStorage.getItem('freguesia-equipe-email') || ''; nomeEquipe = sessionStorage.getItem('freguesia-equipe-nome') || ''; } catch (e) {}
+  if (!chave) { try { sessionStorage.setItem('freguesia-volta', 'briefing/'); } catch (e) {} location.href = '../#entrar'; return; }
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  $('#quem').textContent = nomeEquipe || email;
+  $('#sair').onclick = function () { try { ['freguesia-equipe', 'freguesia-equipe-email', 'freguesia-equipe-nome'].forEach(function (k) { sessionStorage.removeItem(k); }); } catch (e) {} location.href = '../'; };
+
+  function api(acao, dados) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ acao: acao, chave: chave }, dados || {})) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (j && j.sair) { try { sessionStorage.removeItem('freguesia-equipe'); sessionStorage.setItem('freguesia-volta', 'briefing/'); } catch (e) {} location.href = '../#entrar'; } return j; })
+      .catch(function () { return { ok: false, erro: 'Sem conexão com a Freguesia. O rascunho ficou salvo neste aparelho.' }; });
+  }
+
+  // ---------------- as etapas (freguesia-docs/briefing.md) ----------------
+  var SIM = function (c) { return true; };
+  var ETAPAS = [
+    { t: 'O projeto', x: 'O que o cliente quer da Freguesia. Define quais perguntas aparecem.', c: [
+      { id: 'projeto.tipo', n: 'Qual é o projeto?', tipo: 'um', ob: true, op: ['PlanUp (site com agenda)', 'Sob medida'] },
+      { id: 'projeto.descricao', n: 'O que o sistema precisa fazer?', tipo: 'area', ob: true, se: function (c) { return c['projeto.tipo'] === 'Sob medida'; },
+        ph: 'Ex.: prontuário dos pacientes, com histórico de procedimentos e fotos de antes e depois', dica: 'Liste as funções. Dados de saúde (prontuário, ficha de paciente) são sensíveis: a Tecnologia avalia antes da proposta.' },
+      { id: 'projeto.temAgenda', n: 'O projeto tem agenda online?', tipo: 'um', ob: true, op: ['Sim', 'Não'], se: function (c) { return c['projeto.tipo'] === 'Sob medida'; } },
+    ]},
+    { t: 'O negócio', x: 'Em poucas palavras, do jeito que o dono contaria para um amigo.', c: [
+      { id: 'negocio.descricao', n: 'O que vocês fazem e desde quando?', tipo: 'texto', ob: true, ph: 'Ex.: academia de jiu-jitsu para adultos e crianças, desde 2015' },
+      { id: 'negocio.diferencial', n: 'Por que os clientes escolhem vocês?', tipo: 'texto', ob: true, dica: 'Essa frase costuma virar o título do site.' },
+      { id: 'negocio.endereco', n: 'Endereço', tipo: 'texto', dica: 'Em branco se atende a domicílio ou online.' },
+      { id: 'negocio.whatsapp', n: 'WhatsApp que vai aparecer no site', tipo: 'tel', ob: true, dica: 'Vem do cadastro; troque se for outro.' },
+      { id: 'negocio.instagram', n: 'Instagram', tipo: 'texto', ph: '@perfil' },
+      { id: 'contas.dominio', n: 'Endereço do site', tipo: 'um', ob: true, op: ['Já tem', 'Quer um novo'] },
+      { id: 'contas.dominio_nome', n: 'Qual endereço (ou sugestão de nome)?', tipo: 'texto', ph: 'seunegocio.com.br', se: function (c) { return !!c['contas.dominio']; } },
+    ]},
+    { t: 'O que vocês oferecem', x: 'Nem todo negócio tem uma tabela de preços. Escolha como ele cobra e descreva do jeito dele.', c: [
+      { id: 'escopo.cobranca', n: 'Como o negócio cobra?', tipo: 'varios', ob: true, op: ['Tabela com preço fixo', 'Faixa de preço', 'Pacotes ou protocolos', 'Sob avaliação ou orçamento'] },
+      { id: 'escopo.oferta', n: 'Descreva o que vocês oferecem', tipo: 'area', ob: function (c) { return !temTabela(c); },
+        ph: 'Ex.: botox masculino de R$ 900 a R$ 1.500 conforme a região; protocolo mensal de R$ 400 com limpeza e peeling' },
+      { id: 'escopo.servicos', n: 'Tabela de serviços', tipo: 'area', ob: function (c) { return temTabela(c); }, depois: true, se: temTabela,
+        ph: 'Um por linha: nome · preço · duração\nCorte masculino · R$ 50 · 30 min', dica: 'Pode colar a lista que o cliente manda no WhatsApp.' },
+      { id: 'escopo.lista_precos', n: 'Mostrar o preço no site?', tipo: 'um', ob: true, op: ['Sim', 'A partir de', 'Faixa (de R$ X a R$ Y)', 'Não mostrar (sob avaliação)'],
+        dica: 'Saúde e odontologia: não mostrar (código de ética).' },
+      { id: 'escopo.ramo', n: 'Pergunta do ramo', tipo: 'texto', dica: 'Salão: serviços combinados? · Pet: o preço muda pelo porte? · Clínica: convênio? · Estética: o valor muda pela área ou quantidade? · Academia: tem aula experimental?' },
+    ]},
+    { t: 'Agenda e equipe', x: 'Como os horários funcionam hoje. É isso que define o tipo de agenda do site.', pula: function (c) { return c['projeto.tipo'] === 'Sob medida' && c['projeto.temAgenda'] === 'Não'; }, c: [
+      { id: 'agenda.modo', n: 'Como o cliente marca?', tipo: 'um', ob: true, op: ['Escolhe um horário livre', 'Entra numa aula ou turma com horário fixo'] },
+      { id: 'objetivo.hoje', n: 'Como marcam hoje?', tipo: 'varios', op: ['WhatsApp', 'Caderno', 'Aplicativo', 'Outro'] },
+      { id: 'negocio.horario', n: 'Dias e horário de funcionamento', tipo: 'tabela', ob: true, se: livre, cols: [['Dia', ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']], ['Abre', 'time'], ['Fecha', 'time']] },
+      { id: 'escopo.profissionais', n: 'Quem atende e o que cada um faz', tipo: 'area', se: livre, ob: function (c) { return /Premium/i.test(plano); }, ph: 'Um por linha: nome · serviços' },
+      { id: 'agenda.regras', n: 'Antecedência mínima e prazo para cancelar', tipo: 'texto', se: livre, ph: 'Ex.: marcar com 2 h de antecedência; cancelar até 5 h antes' },
+      { id: 'agenda.grade', n: 'Grade de aulas', tipo: 'tabela', ob: true, se: turma,
+        cols: [['Modalidade', 'text'], ['Dia', ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']], ['Início', 'time'], ['Fim', 'time'], ['Professor', 'text'], ['Vagas', 'number']] },
+      { id: 'agenda.experimental', n: 'Como funciona a aula experimental?', tipo: 'texto', se: turma },
+      { id: 'agenda.planos_aluno', n: 'Planos do aluno para mostrar no site', tipo: 'texto', se: turma, ph: 'Ex.: mensal R$ 180 · 2x por semana R$ 140' },
+    ]},
+    { t: 'Visual e mood board', x: 'A cara do negócio. Daqui saem o site, a moldura de stories e o banner do QR code.', c: [
+      { id: 'identidade.logo', n: 'Logo', tipo: 'um', ob: true, op: ['Tem o arquivo', 'Só no Instagram', 'Não tem'] },
+      { id: 'identidade.cores', n: 'Cores que marcam o negócio', tipo: 'cores', ob: true, dica: 'Fachada, uniforme, embalagem. Até 4 cores.' },
+      { id: 'identidade.palavras', n: '3 palavras que descrevem o negócio', tipo: 'texto', ob: true, ph: 'Ex.: disciplina, família, respeito' },
+      { id: 'identidade.referencias', n: 'Perfis, sites ou imagens que o dono acha bonitos, e o porquê', tipo: 'area', ph: 'Links do Pinterest, Instagram ou sites' },
+      { id: 'identidade.evitar', n: 'Algo que não quer de jeito nenhum', tipo: 'texto' },
+      { id: 'conteudo.fotos', n: 'Fotos do espaço e dos trabalhos', tipo: 'um', op: ['Tem boas', 'Tem poucas', 'Não tem'] },
+      { id: 'conteudo.autorizacao', n: 'Quem aparece nas fotos autorizou?', tipo: 'um', op: ['Sim', 'Verificar', 'Não aparecem pessoas'], se: function (c) { return c['conteudo.fotos'] && c['conteudo.fotos'] !== 'Não tem'; } },
+      { id: 'identidade.arquivos', n: 'Arquivos do mood board', tipo: 'anexos', dica: 'Anexe agora o que o cliente tiver. O resto ele manda depois pelo link de envio (aparece no fim).' },
+    ]},
+    { t: 'Objetivo', x: 'Para o site resolver o que mais pesa hoje.', c: [
+      { id: 'objetivo.dor', n: 'O que mais dá trabalho hoje com a agenda e o atendimento?', tipo: 'texto', ob: true },
+      { id: 'contas.google_maps', n: 'O negócio aparece no Google Maps?', tipo: 'um', op: ['Sim', 'Não', 'Não sei'], ob: function () { return /Premium/i.test(plano); } },
+      { id: 'contas.quem_atualiza', n: 'Quem vai mexer no painel no dia a dia?', tipo: 'texto' },
+      { id: 'prazo.data', n: 'Alguma data importante para o site estar no ar?', tipo: 'texto' },
+      { id: 'notas.gerais', n: 'Mais alguma coisa?', tipo: 'area' },
+    ]},
+  ];
+  function temTabela(c) { return [].concat(c['escopo.cobranca'] || []).indexOf('Tabela com preço fixo') >= 0; }
+  function livre(c) { return c['agenda.modo'] === 'Escolhe um horário livre'; }
+  function turma(c) { return c['agenda.modo'] === 'Entra numa aula ou turma com horário fixo'; }
+  var PASTAS = [['Logo', 'Logo em arquivo (PNG, PDF, SVG)'], ['Fotos', 'Fotos do espaço e dos trabalhos'], ['Referências', 'Imagens de referência e prints do que o cliente gosta'], ['Materiais', 'Cartão, cardápio, fachada, uniforme']];
+
+  // ---------------- estado ----------------
+  var lead = null, plano = '', campos = {}, etapa = 0, pastaUrl = '', envioUrl = '', status = '';
+  var CHAVE_RASC = function () { return 'freguesia-briefing-' + lead.linha; };
+  function guardaLocal() { try { localStorage.setItem(CHAVE_RASC(), JSON.stringify({ campos: campos, etapa: etapa })); } catch (e) {} }
+
+  // ---------------- tela 1: leads ----------------
+  var todos = [];
+  function carregaLeads() {
+    api('briefingLeads').then(function (r) {
+      if (!r.ok) { $('#leads').innerHTML = ''; $('#aviso-leads').textContent = r.erro === 'Ação desconhecida.' ? 'O briefing espera a atualização da API da Freguesia no Google (Apps Script). Avise o Gabriel.' : (r.erro || 'Não foi possível carregar os leads.'); return; }
+      todos = r.leads; pinta();
+    });
+  }
+  function pinta() {
+    var q = $('#busca').value.trim().toLowerCase(), box = $('#leads');
+    var lista = todos.filter(function (l) { return !q || (l.nome + ' ' + l.negocio + ' ' + l.whatsapp + ' ' + l.segmento).toLowerCase().indexOf(q) >= 0; });
+    box.innerHTML = lista.length ? '' : '<p class="sub">Nenhum lead encontrado.</p>';
+    lista.forEach(function (l) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'lead';
+      var sel = l.briefing === 'Confirmado' ? '<i class="selo conf">Confirmado</i>' : l.briefing === 'Rascunho' ? '<i class="selo rasc">Em andamento</i>' : '<i class="selo">' + esc(l.fase || 'Novo') + '</i>';
+      b.innerHTML = '<b>' + esc(l.negocio || l.nome) + '</b>' + sel + '<span>' + esc([l.nome, l.segmento, l.plano].filter(Boolean).join(' · ')) + '</span>';
+      b.onclick = function () { abre(l.linha); };
+      box.appendChild(b);
+    });
+  }
+  $('#busca').addEventListener('input', pinta);
+  $('#bt-novo').onclick = function () { $('#form-novo').hidden = !$('#form-novo').hidden; };
+  $('#form-novo').onsubmit = function (e) {
+    e.preventDefault(); var f = e.target, bt = f.querySelector('button'); bt.disabled = true;
+    api('briefingNovoLead', { nome: f.nome.value, negocio: f.negocio.value, segmento: f.segmento.value, whatsapp: f.whatsapp.value })
+      .then(function (r) { bt.disabled = false; if (!r.ok) { $('#aviso-leads').textContent = r.erro; return; } abre(r.linha); });
+  };
+
+  function abre(linha) {
+    $('#aviso-leads').textContent = 'Abrindo…';
+    api('briefingLer', { linha: linha }).then(function (r) {
+      if (!r.ok) { $('#aviso-leads').textContent = r.erro; return; }
+      $('#aviso-leads').textContent = '';
+      lead = r.lead; plano = lead.plano || ''; status = r.status; pastaUrl = r.pasta; envioUrl = r.envio;
+      campos = r.campos || {}; etapa = 0;
+      try { var loc = JSON.parse(localStorage.getItem(CHAVE_RASC()) || 'null'); if (loc && loc.campos && Object.keys(loc.campos).length > Object.keys(campos).length) { campos = loc.campos; etapa = loc.etapa || 0; } } catch (e) {}
+      if (!campos['negocio.whatsapp'] && lead.whatsapp) campos['negocio.whatsapp'] = lead.whatsapp;
+      if (!campos['projeto.tipo']) campos['projeto.tipo'] = /sob medida|projeto|orçamento/i.test(plano) ? 'Sob medida' : 'PlanUp (site com agenda)';
+      mostra('etapa'); desenha();
+    });
+  }
+
+  // ---------------- tela 2: etapas ----------------
+  function mostra(t) {
+    ['leads', 'etapa', 'ok'].forEach(function (x) { $('#tela-' + x).hidden = x !== t; });
+    $('#barra').hidden = t !== 'etapa'; scrollTo(0, 0);
+  }
+  function etapasVisiveis() { return ETAPAS.map(function (e, i) { return i; }).filter(function (i) { return !(ETAPAS[i].pula && ETAPAS[i].pula(campos)); }); }
+  function desenha() {
+    var vis = etapasVisiveis(); if (vis.indexOf(etapa) < 0) etapa = vis[0];
+    var pos = vis.indexOf(etapa), E = ETAPAS[etapa];
+    $('#progresso').innerHTML = vis.map(function (i, k) { return '<i class="' + (k <= pos ? 'on' : '') + '"></i>'; }).join('');
+    $('#etapa-n').textContent = (lead.negocio || lead.nome) + ' · etapa ' + (pos + 1) + ' de ' + vis.length;
+    $('#etapa-titulo').textContent = E.t; $('#etapa-texto').textContent = E.x;
+    var f = $('#campos'); f.innerHTML = '';
+    E.c.forEach(function (c) { if (c.se && !c.se(campos)) return; f.appendChild(campo(c)); });
+    $('#bt-voltar').textContent = pos === 0 ? 'Lista' : 'Voltar';
+    $('#bt-seguir').textContent = pos === vis.length - 1 ? 'Confirmar briefing' : 'Salvar e continuar';
+    $('#faltam').hidden = true; $('#status').textContent = status === 'Confirmado' ? 'Já confirmado: edições atualizam a planilha.' : '';
+  }
+  function obrig(c) { return typeof c.ob === 'function' ? c.ob(campos) : !!c.ob; }
+  function campo(c) {
+    var d = document.createElement('div'); d.className = 'campo';
+    var titulo = '<span class="nome">' + esc(c.n) + (obrig(c) ? '<b class="ob" aria-label="obrigatório">*</b>' : '') + '</span>';
+    var v = campos[c.id];
+    if (c.tipo === 'texto' || c.tipo === 'tel') {
+      d.innerHTML = '<label for="c-' + c.id + '">' + esc(c.n) + (obrig(c) ? '<b class="ob">*</b>' : '') + '</label><input id="c-' + c.id + '" type="' + (c.tipo === 'tel' ? 'tel' : 'text') + '" maxlength="300">';
+      var i = d.querySelector('input'); i.value = v || ''; if (c.ph) i.placeholder = c.ph; i.oninput = function () { set(c.id, i.value); };
+    } else if (c.tipo === 'area') {
+      d.innerHTML = '<label for="c-' + c.id + '">' + esc(c.n) + (obrig(c) ? '<b class="ob">*</b>' : '') + '</label><textarea id="c-' + c.id + '" maxlength="4000"></textarea>';
+      var t = d.querySelector('textarea'); t.value = v || ''; if (c.ph) t.placeholder = c.ph; t.oninput = function () { set(c.id, t.value); };
+    } else if (c.tipo === 'um' || c.tipo === 'varios') {
+      d.innerHTML = titulo + '<div class="opcs" role="' + (c.tipo === 'um' ? 'radiogroup' : 'group') + '"></div>';
+      var box = d.querySelector('.opcs');
+      c.op.forEach(function (o) {
+        var l = document.createElement('label'); l.className = 'opc';
+        var inp = document.createElement('input'); inp.type = c.tipo === 'um' ? 'radio' : 'checkbox'; inp.name = c.id; inp.value = o;
+        inp.checked = c.tipo === 'um' ? v === o : [].concat(v || []).indexOf(o) >= 0;
+        inp.onchange = function () {
+          if (c.tipo === 'um') set(c.id, o);
+          else set(c.id, [].slice.call(box.querySelectorAll('input:checked')).map(function (x) { return x.value; }));
+          desenhaMantendo();
+        };
+        var s = document.createElement('span'); s.textContent = o; l.appendChild(inp); l.appendChild(s); box.appendChild(l);
+      });
+    } else if (c.tipo === 'cores') {
+      d.innerHTML = titulo + '<div class="cores"></div><label class="depois"><input type="checkbox"> A Freguesia propõe as cores</label>';
+      var cx = d.querySelector('.cores'), lista = Array.isArray(v) ? v.slice() : [], propoe = d.querySelector('.depois input');
+      propoe.checked = v === 'A Freguesia propõe';
+      function pintaCores() {
+        cx.innerHTML = '';
+        if (propoe.checked) return;
+        lista.forEach(function (cor, k) {
+          var w = document.createElement('span'); w.style.display = 'inline-flex'; w.style.alignItems = 'center'; w.style.gap = '4px';
+          var i = document.createElement('input'); i.type = 'color'; i.value = cor; i.setAttribute('aria-label', 'Cor ' + (k + 1));
+          i.oninput = function () { lista[k] = i.value; set(c.id, lista.slice()); };
+          var x = document.createElement('button'); x.type = 'button'; x.className = 'mais'; x.textContent = '×'; x.setAttribute('aria-label', 'Tirar a cor ' + (k + 1));
+          x.onclick = function () { lista.splice(k, 1); set(c.id, lista.slice()); pintaCores(); };
+          w.appendChild(i); w.appendChild(x); cx.appendChild(w);
+        });
+        if (lista.length < 4) { var m = document.createElement('button'); m.type = 'button'; m.className = 'mais'; m.textContent = '+ cor'; m.onclick = function () { lista.push('#8b46c9'); set(c.id, lista.slice()); pintaCores(); }; cx.appendChild(m); }
+      }
+      propoe.onchange = function () { set(c.id, propoe.checked ? 'A Freguesia propõe' : lista.slice()); pintaCores(); };
+      pintaCores();
+    } else if (c.tipo === 'tabela') {
+      d.innerHTML = titulo + '<div class="tabela" style="--cols:' + c.cols.length + '"></div><button type="button" class="mais">+ linha</button>';
+      var tb = d.querySelector('.tabela'), linhas = Array.isArray(v) && v.length ? v.map(function (l) { return l.slice(); }) : [c.cols.map(function () { return ''; })];
+      function pintaTab() {
+        tb.innerHTML = '<div class="lin cab">' + c.cols.map(function (k) { return '<span>' + esc(k[0]) + '</span>'; }).join('') + '<span></span></div>';
+        linhas.forEach(function (l, r) {
+          var row = document.createElement('div'); row.className = 'lin';
+          c.cols.forEach(function (k, ci) {
+            var el;
+            if (Array.isArray(k[1])) { el = document.createElement('select'); el.innerHTML = '<option value=""></option>' + k[1].map(function (o) { return '<option>' + o + '</option>'; }).join(''); }
+            else { el = document.createElement('input'); el.type = k[1]; if (k[1] === 'number') el.min = '0'; }
+            el.value = l[ci] || ''; el.setAttribute('aria-label', k[0] + ', linha ' + (r + 1));
+            var cel = document.createElement('label'); cel.className = 'cel'; cel.innerHTML = '<small>' + esc(k[0]) + '</small>';
+            el.oninput = el.onchange = function () { linhas[r][ci] = el.value; set(c.id, linhas.map(function (x) { return x.slice(); })); };
+            cel.appendChild(el); row.appendChild(cel);
+          });
+          var x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.textContent = '×'; x.setAttribute('aria-label', 'Apagar linha ' + (r + 1));
+          x.onclick = function () { linhas.splice(r, 1); if (!linhas.length) linhas.push(c.cols.map(function () { return ''; })); set(c.id, linhas.map(function (q) { return q.slice(); })); pintaTab(); };
+          row.appendChild(x); tb.appendChild(row);
+        });
+      }
+      d.querySelector('.mais').onclick = function () { var u = linhas[linhas.length - 1] || []; linhas.push(c.cols.map(function (k, i) { return k[0] === 'Dia' ? '' : (u[i] || ''); })); set(c.id, linhas.map(function (x) { return x.slice(); })); pintaTab(); };  // nova linha repete a anterior, menos o dia
+      pintaTab();
+    } else if (c.tipo === 'anexos') {
+      d.innerHTML = titulo + '<div class="anexos"></div>';
+      var ax = d.querySelector('.anexos'), enviados = campos['identidade.arquivos'] || {};
+      PASTAS.forEach(function (p) {
+        var a = document.createElement('div'); a.className = 'anexo';
+        var n = (enviados[p[0]] || []).length;
+        a.innerHTML = '<b>' + p[0] + '</b><label class="btn sec">Anexar<input type="file" multiple accept="image/*,application/pdf"></label><small>' + esc(p[1]) + (n ? ' · ' + n + ' enviado(s)' : '') + '</small>';
+        a.querySelector('input').onchange = function (e) { envia(p[0], [].slice.call(e.target.files), a.querySelector('small'), p[1]); };
+        ax.appendChild(a);
+      });
+    }
+    if (c.depois) {
+      var dep = document.createElement('label'); dep.className = 'depois';
+      dep.innerHTML = '<input type="checkbox"> O cliente manda depois';
+      var ck = dep.querySelector('input'); ck.checked = !!campos[c.id + '.depois'];
+      ck.onchange = function () { set(c.id + '.depois', ck.checked); };
+      d.appendChild(dep);
+    }
+    if (c.dica) { var p = document.createElement('p'); p.className = 'dica'; p.textContent = c.dica; d.appendChild(p); }
+    return d;
+  }
+  function set(id, val) { campos[id] = val; guardaLocal(); $('#status').textContent = 'Não salvo ainda'; }
+  function desenhaMantendo() { var y = scrollY; desenha(); scrollTo(0, y); }
+
+  // anexos: imagem grande é reduzida aqui (até 2400 px, JPEG) antes de subir; PDF e SVG vão como estão
+  function envia(pasta, arquivos, info, texto) {
+    if (!arquivos.length) return;
+    var feitos = 0, erros = 0;
+    info.textContent = 'Enviando ' + arquivos.length + ' arquivo(s)…';
+    arquivos.reduce(function (p, arq) {
+      return p.then(function () { return prepara(arq); }).then(function (x) {
+        return api('briefingArquivo', { linha: lead.linha, pasta: pasta, nome: x.nome, tipo: x.tipo, base64: x.b64 });
+      }).then(function (r) {
+        if (r.ok) { feitos++; pastaUrl = r.pastaUrl || pastaUrl; envioUrl = r.envio || envioUrl; var a = campos['identidade.arquivos'] || {}; (a[pasta] = a[pasta] || []).push(r.nome); campos['identidade.arquivos'] = a; guardaLocal(); }
+        else { erros++; info.textContent = r.erro; }
+      });
+    }, Promise.resolve()).then(function () {
+      var tot = (campos['identidade.arquivos'] || {})[pasta] || [];
+      info.textContent = texto + ' · ' + tot.length + ' enviado(s)' + (erros ? ' · ' + erros + ' com erro' : '');
+      if (feitos) salvar(false);
+    });
+  }
+  function prepara(arq) {
+    return new Promise(function (ok) {
+      var leitor = new FileReader();
+      var reduz = /^image\/(png|jpe?g|webp)$/.test(arq.type) && arq.size > 1.5e6;
+      leitor.onload = function () {
+        if (!reduz) return ok({ nome: arq.name, tipo: arq.type || 'application/octet-stream', b64: String(leitor.result).split(',')[1] });
+        var img = new Image();
+        img.onload = function () {
+          var k = Math.min(1, 2400 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
+          cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          var png = arq.type === 'image/png';
+          ok({ nome: arq.name.replace(/\.\w+$/, png ? '.png' : '.jpg'), tipo: png ? 'image/png' : 'image/jpeg', b64: cv.toDataURL(png ? 'image/png' : 'image/jpeg', .88).split(',')[1] });
+        };
+        img.onerror = function () { ok({ nome: arq.name, tipo: arq.type, b64: String(leitor.result).split(',')[1] }); };
+        img.src = leitor.result;
+      };
+      leitor.readAsDataURL(arq);
+    });
+  }
+
+  function salvar(confirmar) {
+    $('#status').textContent = 'Salvando…';
+    return api('briefingSalvar', { linha: lead.linha, campos: campos, status: confirmar ? 'Confirmado' : 'Rascunho', por: nomeEquipe || email }).then(function (r) {
+      if (r.ok) { status = r.status; $('#status').textContent = 'Salvo na planilha'; } else $('#status').textContent = r.erro || 'Não salvou. O rascunho está neste aparelho.';
+      return r;
+    });
+  }
+  function faltando() {
+    var f = [];
+    etapasVisiveis().forEach(function (i) {
+      ETAPAS[i].c.forEach(function (c) {
+        if (c.se && !c.se(campos)) return;
+        if (!obrig(c)) return;
+        if (campos[c.id + '.depois']) return;
+        var v = campos[c.id];
+        var vazio = v == null || v === '' || (Array.isArray(v) && (!v.length || (Array.isArray(v[0]) && !v.some(function (l) { return l.some(Boolean); }))));
+        if (vazio) f.push([i, c.n]);
+      });
+    });
+    return f;
+  }
+  $('#bt-seguir').onclick = function () {
+    var vis = etapasVisiveis(), pos = vis.indexOf(etapa), bt = this;
+    bt.disabled = true;
+    if (pos < vis.length - 1) {
+      salvar(false).then(function () { bt.disabled = false; etapa = vis[pos + 1]; guardaLocal(); desenha(); scrollTo(0, 0); });
+      return;
+    }
+    var f = faltando();
+    if (f.length) {
+      bt.disabled = false;
+      var box = $('#faltam'); box.hidden = false; box.innerHTML = '<b>Falta preencher:</b> ';
+      f.forEach(function (x, k) { var b = document.createElement('button'); b.type = 'button'; b.textContent = x[1]; b.onclick = function () { etapa = x[0]; desenha(); }; box.appendChild(b); if (k < f.length - 1) box.appendChild(document.createTextNode(' · ')); });
+      box.appendChild(document.createTextNode('. Onde houver a opção, dá para marcar "O cliente manda depois".'));
+      return;
+    }
+    salvar(true).then(function (r) {
+      bt.disabled = false;
+      if (!r.ok) return;
+      try { localStorage.removeItem(CHAVE_RASC()); } catch (e) {}
+      telaOk();
+    });
+  };
+  $('#bt-voltar').onclick = function () {
+    var vis = etapasVisiveis(), pos = vis.indexOf(etapa);
+    if (pos === 0) { salvar(false); mostra('leads'); carregaLeads(); return; }
+    etapa = vis[pos - 1]; guardaLocal(); desenha();
+  };
+
+  // ---------------- tela 3: confirmado ----------------
+  function pendencias() {
+    var p = [];
+    if (campos['escopo.servicos.depois']) p.push('Lista completa de serviços e preços');
+    if (campos['identidade.logo'] === 'Tem o arquivo' && !((campos['identidade.arquivos'] || {}).Logo || []).length) p.push('Logo em arquivo');
+    if (['Tem boas', 'Tem poucas'].indexOf(campos['conteudo.fotos']) >= 0 && !((campos['identidade.arquivos'] || {}).Fotos || []).length) p.push('Fotos do espaço e dos trabalhos');
+    if (campos['conteudo.autorizacao'] === 'Verificar') p.push('Confirmar a autorização de quem aparece nas fotos');
+    return p;
+  }
+  function telaOk() {
+    mostra('ok');
+    $('#ok-titulo').textContent = (lead.negocio || 'O cliente') + ': a produção já pode começar.';
+    var p = pendencias(); $('#ok-pend').hidden = !p.length; $('#ok-pend-lista').innerHTML = p.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
+    function liga() {
+      $('#bt-pasta').hidden = !pastaUrl; if (pastaUrl) $('#bt-pasta').href = pastaUrl;
+      $('#bt-msg').hidden = !envioUrl;
+    }
+    liga();
+    if (!envioUrl) api('briefingArquivo', { linha: lead.linha, soPasta: true }).then(function (r) { if (r.ok) { pastaUrl = r.pasta; envioUrl = r.envio; liga(); } });
+  }
+  $('#bt-msg').onclick = function () {
+    var p = pendencias(), primeiro = (lead.nome || '').split(' ')[0];
+    var msg = 'Olá, ' + primeiro + '! Obrigado pela reunião. Para começarmos a produção do seu site, envie por este link' + (p.length ? ' o que ficou faltando (' + p.join(', ').toLowerCase() + ')' : ' a sua logo, fotos e referências') + ':\n' + envioUrl + '\nO link é só seu e serve apenas para enviar arquivos.';
+    (navigator.clipboard ? navigator.clipboard.writeText(msg) : Promise.reject()).then(function () { $('#aviso-ok').textContent = 'Mensagem copiada. É só colar no WhatsApp do cliente.'; }, function () { prompt('Copie a mensagem:', msg); });
+  };
+  $('#bt-voltar-lista').onclick = function () { mostra('leads'); carregaLeads(); };
+  $('#bt-pacote').onclick = function () {
+    var md = pacote(), a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }));
+    a.download = 'briefing-' + (lead.negocio || 'cliente').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.md';
+    a.click();
+  };
+  function val(id) {
+    var v = campos[id];
+    if (campos[id + '.depois']) return 'PENDENTE (o cliente manda depois)';
+    if (v == null || v === '' || (Array.isArray(v) && !v.length)) return 'PENDENTE';
+    if (Array.isArray(v) && Array.isArray(v[0])) return '\n' + v.filter(function (l) { return l.some(Boolean); }).map(function (l) { return '  - ' + l.filter(Boolean).join(' · '); }).join('\n');
+    if (Array.isArray(v)) return v.join(', ');
+    if (typeof v === 'object') return Object.keys(v).map(function (k) { return k + ': ' + v[k].join(', '); }).join(' · ');
+    return String(v).replace(/\n/g, '\n  ');
+  }
+  function pacote() {
+    var L = ['# Briefing: ' + (lead.negocio || 'PENDENTE'), ''];
+    var hoje = new Date().toLocaleDateString('pt-BR');
+    L.push('## 1. Resumo');
+    L.push('- Projeto: ' + val('projeto.tipo') + ' <!-- projeto.tipo -->');
+    if (campos['projeto.tipo'] === 'Sob medida') L.push('- O que o sistema precisa fazer: ' + val('projeto.descricao') + ' <!-- projeto.descricao -->');
+    L.push('- Negócio: ' + lead.negocio + ' · Responsável: ' + lead.nome + ' · Segmento: ' + (lead.segmento || '—') + ' · Plano: ' + (plano || '—'));
+    L.push('- Modo da agenda: ' + val('agenda.modo') + ' <!-- agenda.modo -->');
+    L.push('- Como cobra: ' + val('escopo.cobranca') + ' <!-- escopo.cobranca -->');
+    L.push('- Reunião: ' + hoje + ' · Preenchido por: ' + (nomeEquipe || email), '');
+    var secoes = [['2. Textos', ['negocio.descricao', 'negocio.diferencial', 'objetivo.dor']],
+      ['3. O que oferecem', ['escopo.oferta', 'escopo.servicos', 'escopo.lista_precos', 'escopo.ramo']],
+      ['4. Agenda', livre(campos) ? ['negocio.horario', 'escopo.profissionais', 'agenda.regras', 'objetivo.hoje'] : ['agenda.grade', 'agenda.experimental', 'agenda.planos_aluno', 'objetivo.hoje']],
+      ['5. Visual e mood board', ['identidade.cores', 'identidade.palavras', 'identidade.referencias', 'identidade.evitar', 'identidade.logo', 'conteudo.fotos', 'conteudo.autorizacao', 'identidade.arquivos']],
+      ['6. Contatos e endereço', ['negocio.whatsapp', 'negocio.instagram', 'negocio.endereco', 'contas.dominio', 'contas.dominio_nome', 'contas.google_maps', 'contas.quem_atualiza', 'prazo.data', 'notas.gerais']]];
+    var nomes = {}; ETAPAS.forEach(function (e) { e.c.forEach(function (c) { nomes[c.id] = c.n; }); });
+    secoes.forEach(function (s) { L.push('## ' + s[0]); s[1].forEach(function (id) { L.push('- ' + (nomes[id] || id) + ': ' + val(id) + ' <!-- ' + id + ' -->'); }); L.push(''); });
+    if (pastaUrl) L.push('- Pasta do cliente no Drive (logo, fotos, referências, materiais): ' + pastaUrl, '');
+    var p = pendencias();
+    L.push('## 7. Pendências', p.length ? p.map(function (x) { return '- ' + x; }).join('\n') : '- Nenhuma', '');
+    L.push('---', 'Para o Claude: use a skill briefing-site (modo 2) e o modelo do nicho. Para o design system e o Kit de Lançamento, use também freguesia-docs/identidade/kit-lancamento/brief-claude-design.md com as cores e a pasta acima.');
+    return L.join('\n');
+  }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  carregaLeads();
+})();
+</script>
+</body>
+</html>

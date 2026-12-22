@@ -1703,7 +1703,8 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
   }
   function abrirEquipe(email, res) {
     try { sessionStorage.setItem('freguesia-equipe', res.chave); sessionStorage.setItem('freguesia-equipe-email', email); sessionStorage.setItem('freguesia-equipe-nome', res.nome || ''); } catch (er) {}
-    location.href = 'equipe/manual/';
+    var volta = ''; try { volta = sessionStorage.getItem('freguesia-volta') || ''; sessionStorage.removeItem('freguesia-volta'); } catch (er) {}
+    location.href = /^(briefing\/)$/.test(volta) ? volta : 'equipe/manual/'; // quem veio do briefing volta para ele
   }
   // Primeiro acesso (criar a senha): só enquanto a equipe se cadastra. Depois que todos tiverem senha, a API fecha sozinha
   // e este valor vira false, para o link sumir do site.
