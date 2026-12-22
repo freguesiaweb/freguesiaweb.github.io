@@ -15,6 +15,10 @@ h1, h2, h3, .hero__tag, .logo__nome, .bk-header__title strong { font-family: 'Br
 .demo-faixa b { font-weight: 700; }
 .demo-faixa a { color: #fff; font-weight: 700; text-decoration: none; padding: 4px 12px; border-radius: 999px; background: linear-gradient(100deg, #4f3bd9, #8b46c9 45%, #f06a4b); white-space: nowrap; }
 .demo-banner { display: none; }
+/* data escolhida: degradê sem sangrar na borda e sombra que cabe na faixa (a faixa rola de lado e cortava a sombra) */
+.days { padding: 6px 6px 20px; margin-inline: -6px; }
+.day { background-clip: padding-box; }
+.day[aria-pressed='true'] { border-color: transparent; background: var(--gold-grad) padding-box; box-shadow: 0 10px 18px -12px rgba(79,59,217,.75); }
 /* logo: ícone da Freguesia + nome do negócio de exemplo */
 .logo__emb.f-ico, .bk-header__logo .f-ico { width: 40px; height: 34px; }
 .hero__logo .f-lock { display: inline-flex; align-items: center; gap: 18px; font: 800 clamp(2.6rem, 9vw, 4.6rem)/1 'Bricolage Grotesque', sans-serif; letter-spacing: -0.05em; color: var(--ink); }
@@ -25,3 +29,98 @@ h1, h2, h3, .hero__tag, .logo__nome, .bk-header__title strong { font-family: 'Br
 /* fundo do topo nas cores da Freguesia (o modelo usa o verde-petróleo da clínica) */
 .hero { background: radial-gradient(60% 50% at 50% 0%, rgba(139,70,201,.14), transparent 70%), linear-gradient(180deg, #fff 0%, #fff 30%, var(--surface-2) 100%); }
 @media (min-width: 960px) { .hero { background: radial-gradient(45% 60% at 22% 45%, rgba(139,70,201,.12), transparent 70%), radial-gradient(40% 50% at 85% 0%, rgba(240,106,75,.08), transparent 70%), linear-gradient(180deg, #fff 0%, #fff 35%, var(--surface-2) 100%); } }
+
+/* ===================== acabamento do site da Freguesia (22/12/2026) ===================== */
+:root { --bg-2: #f2eee7; --night: #15121e; --night-2: #1d1a28; --night-line: #332e44; --night-ink: #f4f2fa; --night-muted: #a7a1b9; --coral-ink: #b8432a;
+  --sombra-c: 0 1px 0 rgba(255,255,255,.9) inset, 0 1px 2px rgba(21,19,31,.06), 0 22px 44px -22px rgba(21,19,31,.22); --card-bg: linear-gradient(180deg, #ffffff, #fbf9ff); --raio: 22px; }
+body { background: var(--bg); color: var(--ink); }
+h1, h2, h3 { text-wrap: balance; }
+h2, .section-head h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 800; letter-spacing: -0.045em; line-height: 1.04; }
+.section { padding-block: clamp(64px, 9vw, 120px); }
+.section--alt { background: var(--bg-2); }
+/* rótulo (como o .label do site da Freguesia) */
+.eyebrow { font: 700 .72rem/1 'Figtree', sans-serif; letter-spacing: .12em; color: var(--coral-ink); gap: 0; }
+.eyebrow::before, .eyebrow--center::after { display: none; }
+/* botões: pílula escura com seta; o claro com borda */
+.btn { --_bg: #15131f; --_fg: #fff; --_bd: #15131f; font-weight: 700; letter-spacing: 0; background-size: auto; }
+.btn:hover { box-shadow: 0 12px 26px -12px rgba(79,59,217,.75); background-position: 0 0; }
+.btn .seta { transition: transform .2s cubic-bezier(.23,1,.32,1); }
+.btn:hover .seta { transform: translateX(4px); }
+.btn--ghost { --_bg: transparent; --_fg: #15131f; --_bd: var(--line); }
+.btn--ghost:hover { --_bd: #15131f; --_fg: #15131f; box-shadow: none; }
+.btn--wa { --_bg: #1f8a5b; --_bd: #1f8a5b; }
+.header__cta { --_bg: #15131f; }
+/* cabeçalho de vidro */
+.header { background: rgba(250,248,244,.78); }
+.header.is-scrolled { border-bottom-color: var(--line); }
+/* luzes desfocadas no topo (como as orbes do site da Freguesia) */
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.orbes { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.orbe { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .5; }
+.orbe.a { width: 420px; height: 420px; left: -120px; top: -80px; background: #8f7dff; }
+.orbe.b { width: 380px; height: 380px; right: -110px; top: 40px; background: #ffb3a1; }
+.orbe.c { width: 300px; height: 300px; left: 40%; bottom: -160px; background: #d7b8ff; opacity: .4; }
+@media (prefers-reduced-motion: no-preference) { .orbe { animation: flutua-orbe 14s ease-in-out infinite alternate; } .orbe.b { animation-duration: 17s; } }
+@keyframes flutua-orbe { to { transform: translate(30px, 24px) scale(1.06); } }
+.hero__tag { font-size: clamp(1.7rem, 4.6vw, 2.6rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1.05; }
+.hero__hours { background: #fff; box-shadow: var(--sombra-c); }
+/* cartões */
+.trat, .passo, .card, .faq details { border-radius: var(--raio); border: 1px solid var(--line); background: var(--card-bg); box-shadow: var(--sombra-c); }
+.trat { padding: 26px 24px 18px; }
+.trat:hover { border-color: #cfc6f5; box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 30px 50px -26px rgba(79,59,217,.35); }
+.trat__icon { border-radius: 14px; }
+.passo__n { background: linear-gradient(135deg, #4f3bd9, #8b46c9 55%, #f06a4b); color: #fff; }
+.faq details[open] { border-color: #cfc6f5; }
+/* preços numa faixa escura, como o "Investimento" do site da Freguesia */
+#precos { position: relative; overflow: hidden; isolation: isolate; background: var(--night); color: var(--night-ink); border-radius: 36px; margin: 0 clamp(8px, 2vw, 24px); }
+#precos .orbe.a { left: auto; right: -140px; top: -120px; opacity: .35; background: #6b4fe0; }
+#precos .orbe.b { right: auto; left: -140px; top: auto; bottom: -160px; opacity: .25; background: #f06a4b; }
+#precos h2 { color: #fff; }
+#precos .section-head p { color: var(--night-muted); }
+#precos .eyebrow { color: #ff9f8a; }
+#precos .tab { background: transparent; border-color: var(--night-line); color: var(--night-ink); }
+#precos .tab:hover { border-color: #fff; color: #fff; }
+#precos .tab[aria-selected='true'] { background: #fff; border-color: #fff; color: #15131f; }
+#precos .price-list { background: var(--night-2); border: 1px solid var(--night-line); border-radius: var(--raio); padding: 6px 18px; }
+#precos .price-item { border-bottom-color: var(--night-line); }
+#precos .price-item__name { color: #fff; font-weight: 600; }
+#precos .price-item__meta { color: var(--night-muted); }
+#precos .price-item__price { color: #fff; font-weight: 700; }
+#precos .price-item .btn, #precos .price-item a { --_bg: transparent; --_fg: #fff; --_bd: var(--night-line); }
+#precos .services-foot .btn { --_bg: #fff; --_fg: #15131f; --_bd: #fff; }
+/* bloco final escuro (como o "Próximo passo" do site da Freguesia) */
+.fecho-demo { position: relative; overflow: hidden; isolation: isolate; background: var(--night); color: var(--night-ink); border-radius: 30px; padding: clamp(36px, 7vw, 80px); display: grid; gap: 18px; }
+.fecho-demo .eyebrow { color: #ff9f8a; }
+.fecho-demo h2 { color: #fff; font-size: clamp(2.2rem, 6vw, 4.2rem); max-width: 12em; }
+.fecho-demo h2 .accent { background: linear-gradient(100deg, #ff8a65, #ffb3c7 35%, #b9a8ff 70%); -webkit-background-clip: text; background-clip: text; }
+.fecho-demo p { color: #b7b0cc; max-width: 32em; font-size: 1.05rem; margin: 0; }
+.fecho-demo .btn { justify-self: start; --_bg: #fff; --_fg: #15131f; --_bd: #fff; min-height: 56px; padding: 0 30px; font-size: 1.06rem; }
+.fecho-demo .orbe.a { left: auto; right: -120px; top: -140px; opacity: .45; background: #8b46c9; }
+.fecho-demo .orbe.b { right: auto; left: 30%; top: auto; bottom: -200px; opacity: .3; background: #f06a4b; }
+/* rodapé escuro da Freguesia */
+.footer { background: var(--night); }
+.mobile-bar .btn { --_bg: #15131f; }
+/* agendamento: títulos pequenos como o rótulo da Freguesia; ocupado nos tons da marca (o modelo usa o azul da clínica) */
+.bk-group__title, .roteiro__title, .mine__title, .summary__label { font: 700 .72rem/1.3 'Figtree', sans-serif; letter-spacing: .12em; color: var(--coral-ink); }
+.bk-step h1, .bk-step h2 { font-weight: 800; letter-spacing: -0.04em; }
+.opt, .day, .slot { border-radius: 16px; }
+.slot[aria-pressed='true'] { background: var(--gold-grad) padding-box; border-color: transparent; }
+.slot--cheio { border-color: #d6d0c6; background: #f2eee7; color: var(--ink-2); }
+.slot--cheio[aria-pressed='true'] { background: #eeebff; border: 1.5px solid #4f3bd9; color: #4f3bd9; }
+.slot--cheio[aria-pressed='true'] small { color: #4f3bd9; }
+.slot-mini { border-color: #d6d0c6; background: #f2eee7; }
+.bar .btn[disabled], .btn[disabled] { --_bg: #15131f; opacity: .28; }
+.opt:has(input:checked) { border-color: #4f3bd9; box-shadow: 0 0 0 3px #eeebff; }
+/* ---- correções da revisão de design (22/12) ---- */
+/* celular: "Como funciona" volta a ser linha do tempo (sem cartão), com a linha nas cores da marca */
+@media (max-width: 759px) {
+  .passo { border: 0; background: none; box-shadow: none; border-radius: 0; }
+  .passo:not(:last-child)::before { background: linear-gradient(180deg, #8b46c9, #f3c2b6); opacity: .5; }
+  /* topo: ícone em cima do nome, tudo centralizado */
+  .hero__logo .f-lock { flex-direction: column; gap: 12px; font-size: clamp(2.4rem, 11vw, 3.4rem); text-align: center; }
+  .hero__logo .f-lock svg { width: 64px; height: 56px; }
+}
+/* subtítulo da logo: rótulo da Freguesia (não o espaçamento largo do modelo) */
+.logo__sub { letter-spacing: .12em; color: var(--coral-ink); font-weight: 700; }
+.logo--claro .logo__sub, .footer .logo__sub { color: #a7a1b9; }
+.hero__logo .f-lock small { letter-spacing: .12em; }

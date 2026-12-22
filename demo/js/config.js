@@ -13,7 +13,7 @@ window.SALAO = {
 
   fallback: {
     cfg: {
-      nome: 'Studio Exemplo',
+      nome: 'Studio Freguesia',
       whatsapp: '61995078697',
       endereco: 'Endereço fictício · Sua cidade',
       instagram: 'freguesiaweb',
@@ -31,7 +31,7 @@ window.SALAO = {
       { id: 'servico-1', categoria: 'Procedimentos', nome: 'Corte feminino', descricao: '', duracao: 60, preco: null, aPartirDe: false },
     ],
     profissionais: [
-      { id: 'principal', nome: 'Studio Exemplo', categorias: ['Consultas', 'Procedimentos'], foto: '' },
+      { id: 'principal', nome: 'Studio Freguesia', categorias: ['Consultas', 'Procedimentos'], foto: '' },
       { id: 'prof-2', nome: 'Carla Nunes', categorias: ['Consultas'], foto: '' },
       { id: 'prof-3', nome: 'Rafael Lima', categorias: ['Procedimentos'], foto: '' },
     ],

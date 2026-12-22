@@ -472,7 +472,7 @@
   function abrirRecibo(a) {
     var valor = a.valorPago != null ? a.valorPago : a.valor;
     $('#recibo-area').innerHTML =
-      '<h3>Studio Exemplo</h3>' +
+      '<h3>Studio Freguesia</h3>' +
       '<div class="sub">Salão e barbearia · Demonstração<br>Sua cidade - BR · (11) 90000-0000</div>' +
       '<table>' +
         '<tr><td>Cliente</td><td>' + esc(a.cliente) + '</td></tr>' +

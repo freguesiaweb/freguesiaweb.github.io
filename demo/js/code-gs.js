@@ -1,6 +1,6 @@
 // Servidor do modelo (apps-script/Code.gs) rodando no navegador, só na demonstração. Gerado por fonte/demo/montar_site.py.
 /**
- * Studio Exemplo — API de agendamento
+ * Studio Freguesia — API de agendamento
  * ------------------------------------------------------------------
  * Este script fica DENTRO da Planilha "Config do Consultório" (Extensões > Apps Script).
  * Arquivos do projeto: Code (este), Setup e MotorAgenda (cópia de site/js/motor-agenda.js).
@@ -52,7 +52,7 @@ function doGet(e) {
         CacheService.getScriptCache().remove(CACHE_KEY);
         return json_({ ok: true, data: 'ok' });
       default:
-        return json_({ ok: true, data: 'API do Studio Exemplo funcionando.' });
+        return json_({ ok: true, data: 'API do Studio Freguesia funcionando.' });
     }
   } catch (err) {
     return json_({ ok: false, error: String(err.message || err) });
@@ -177,7 +177,7 @@ function loadConfig_() {
 
   const out = {
     cfg: {
-      nome: cfg.nome_do_salao || 'Studio Exemplo',
+      nome: cfg.nome_do_salao || 'Studio Freguesia',
       whatsapp: onlyDigits_(cfg.whatsapp),
       endereco: String(cfg.endereco || ''),
       instagram: String(cfg.instagram || ''),

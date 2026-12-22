@@ -33,7 +33,7 @@
   // a aba Acessos é criada quando o Painel.gs (hashSenha_) já estiver carregado
   window.__criarAcessos = function () {
     const h = (s) => hashSenha_(s, 'ab12cd34');
-    __sheets['Acessos'] = [['h'], [true, 'Studio Exemplo', 'demo', 'Dona', '', h('freguesia'), ''],
+    __sheets['Acessos'] = [['h'], [true, 'Studio Freguesia', 'demo', 'Dona', '', h('freguesia'), ''],
       [true, 'Recepção', 'recepcao', 'Recepção', '', h('freguesia'), ''], [true, 'Bia Souza', 'bia', 'Profissional', 'Bia Souza', h('freguesia'), '']];
   };
 })();

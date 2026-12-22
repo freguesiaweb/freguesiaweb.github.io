@@ -144,7 +144,7 @@
     $('.bk-header__title strong').textContent = st.reagendar ? 'Alterar horário' : (servicoUnico() ? 'Agendar horário' : 'Agendar horário');
     $('#passo-label').textContent = `Passo ${i + 1} de ${ativos.length} · ${ativos[i].nome}`;
     $('#progress').style.width = `${((i + 1) / ativos.length) * 100}%`;
-    document.title = `${ativos[i].nome} · Agendar | Studio Exemplo`;
+    document.title = `${ativos[i].nome} · Agendar | Studio Freguesia`;
   }
 
   function setBar(info, label, enabled, onClick) {

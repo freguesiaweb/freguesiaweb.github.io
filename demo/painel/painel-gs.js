@@ -13,7 +13,7 @@
 const PLANILHA_ID = 'COLE_AQUI_O_ID_DA_PLANILHA_DO_CONSULTORIO'; // ⚠️ preencher na fase do backend
 const SITE_URL = 'https://freguesiaweb.com.br/demo'; // trocar pelo domínio próprio quando existir
 const PAINEL_URL = SITE_URL + '/painel/'; // a tela do painel (GitHub Pages)
-const PREFIXO_AGENDA = 'Agenda Studio Exemplo — '; // igual ao Setup.gs
+const PREFIXO_AGENDA = 'Agenda Studio Freguesia — '; // igual ao Setup.gs
 // Categorias padrão (só valem enquanto a aba Configurações não tiver o item "categorias"; depois, quem manda é a planilha)
 const CATEGORIAS = ['Avaliação', 'Prevenção', 'Tratamentos', 'Outros'];
 

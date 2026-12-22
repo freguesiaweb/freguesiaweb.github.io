@@ -1,9 +1,9 @@
 // Painel de DEMONSTRAÇÃO da Freguesia: o painel de verdade (Painel.gs) rodando no navegador, sem o Google.
-// Negócio fictício "Studio Exemplo" (salão e barbearia), com clientes fictícios.
+// Negócio fictício "Studio Freguesia" (salão e barbearia), com clientes fictícios.
 // O que a pessoa muda fica SALVO NESTE NAVEGADOR (localStorage): F5, fechar e abrir de novo, e continua lá.
 // "Restaurar exemplo" apaga o que foi salvo e volta aos dados iniciais.
 (function () {
-  const CHAVE = 'freguesia-demo-painel-v1';
+  const CHAVE = 'freguesia-demo-painel-v2'; // v2: Studio Freguesia, agenda com mais horário livre
   const OFF = -3 * 3600e3;
   const pad = (n) => String(n).padStart(2, '0');
   window.Utilities = {
@@ -52,7 +52,7 @@
   };
   window.Calendar = { Acl: { insert() {}, remove() {} } };
 
-  // ---------- dados iniciais do Studio Exemplo ----------
+  // ---------- dados iniciais do Studio Freguesia ----------
   const PROFS = [['Bia Souza', 'calB', 'Cabelo, Maquiagem'], ['Carla Nunes', 'calC', 'Unhas'], ['Rafael Lima', 'calR', 'Barbearia']];
   const SERV = [ // [categoria, nome, minutos, preço, profissional]
     ['Cabelo', 'Corte feminino', 60, 90, 'Bia Souza'], ['Cabelo', 'Escova', 45, 60, 'Bia Souza'], ['Cabelo', 'Coloração', 120, 220, 'Bia Souza'],
@@ -78,8 +78,8 @@
       if (wd === 0) continue; // domingo: fechado
       const iso = U.formatDate(dia, '', 'yyyy-MM-dd');
       PROFS.forEach(([prof], pi) => {
-        let ini = 9 * 60 + pi * 30;
-        const qtd = off > 10 ? (Math.abs(off + pi) % 3) : 3 + (Math.abs(off * 7 + pi * 3) % 4);
+        let ini = off > 0 ? 9 * 60 + (Math.abs(off * 3 + pi * 5) % 14) * 30 : 9 * 60 + pi * 30; // daqui para frente, os horários marcados se espalham pelo dia
+        const qtd = off <= 0 ? 3 + (Math.abs(off * 7 + pi * 3) % 4) : (Math.abs(off * 5 + pi * 2) % 4 === 0 ? 2 : Math.abs(off + pi) % 2); // passado e hoje cheios; daqui para frente, quase sempre 0 ou 1 por profissional (sobra horário para quem testa)
         for (let k = 0; k < qtd; k++) {
           const servs = SERV.filter((s) => s[4] === prof), sv = servs[(Math.abs(off) + k + pi) % servs.length];
           const c = POOL[(Math.abs(off) * 5 + k * 3 + pi * 7) % POOL.length];
@@ -121,7 +121,8 @@
   const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
   const reviver = (k, v) => (typeof v === 'string' && ISO.test(v) ? new Date(v) : v);
   let restaurando = false, versao = 0, enviado = '';
-  const compartilhado = () => JSON.stringify({ v: 1, n: estado.n, cals: estado.cals, sheets: estado.sheets });
+  const SEMENTE = 2; // muda quando os dados iniciais mudam: a demonstração compartilhada antiga é trocada pela nova
+  const compartilhado = () => JSON.stringify({ v: 1, semente: SEMENTE, n: estado.n, cals: estado.cals, sheets: estado.sheets });
   function salvar() {
     if (restaurando) return;
     try { localStorage.setItem(CHAVE, JSON.stringify({ v: 1, salvoEm: Date.now(), versao, n: estado.n, cals: estado.cals, sheets: estado.sheets, props: estado.props, cache: estado.cache })); } catch (e) { console.warn('[demo] não deu para salvar:', e); }
@@ -160,6 +161,7 @@
   function aplicarRemoto(txt, v) {
     const d = JSON.parse(txt, reviver);
     if (!d || !d.sheets || !d.sheets.Agendamentos) return;
+    if ((d.semente || 1) < SEMENTE) { enviado = ''; enviar(); return; } // a compartilhada é de antes: esta (nova) passa a valer
     estado.n = d.n || 0; estado.cals = d.cals || {}; estado.sheets = d.sheets; versao = v;
     Object.keys(estado.cache).forEach((k) => delete estado.cache[k]); // cache do painel pode ter dado velho
     enviado = compartilhado(); salvar();
