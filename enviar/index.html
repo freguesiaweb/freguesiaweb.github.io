@@ -97,6 +97,26 @@ textarea { min-height: 96px; resize: vertical; }
   .tabela .cel small { display: block; }
   .tabela .x { position: absolute; top: 6px; right: 6px; }
 }
+/* fila de envio (fila-envio.js): barra com porcentagem e estado de cada arquivo */
+.envio { margin-top: 16px; padding: 16px; border-radius: 16px; background: var(--bg2); border: 1px solid var(--linha); }
+.envio__topo { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.envio__txt { font-size: .98rem; font-variant-numeric: tabular-nums; }
+.envio__barra { height: 10px; border-radius: 99px; background: var(--linha); overflow: hidden; margin: 10px 0 8px; }
+.envio__barra i { display: block; height: 100%; width: 0; background: var(--grad); border-radius: inherit; transition: width .35s ease; }
+.envio.is-fim .envio__barra i { background: var(--ok); }
+.envio.is-fim .envio__txt { color: var(--ok); }
+.envio.is-falha .envio__txt { color: var(--erro); }
+.envio__fica { margin: 0 0 10px; color: #ffcf8a; font-size: .88rem; font-weight: 600; }
+.envio__lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 300px; overflow-y: auto; }
+.envio__lista li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--card); font-size: .88rem; }
+.envio__nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.envio__lista small { grid-column: 1; color: var(--fraco); font-size: .76rem; }
+.envio__lista em { grid-column: 2; grid-row: 1 / 3; font-style: normal; font-size: .76rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: #2a2438; color: var(--muted); white-space: nowrap; }
+.envio__lista .is-enviando em, .envio__lista .is-preparando em { background: rgba(169,147,255,.16); color: var(--acc); }
+.envio__lista .is-ok em { background: rgba(63,196,138,.14); color: var(--ok); }
+.envio__lista .is-erro em { background: rgba(255,138,122,.14); color: var(--erro); }
+.envio__erro { grid-column: 1 / -1; color: var(--erro); font-size: .8rem; }
+.envio__denovo { grid-column: 1 / -1; justify-self: start; margin-top: 4px; background: none; border: 1px solid var(--linha); color: var(--ink); border-radius: 99px; padding: 6px 12px; font-size: .82rem; font-weight: 600; cursor: pointer; }
 
 </style>
 </head>
@@ -114,39 +134,126 @@ textarea { min-height: 96px; resize: vertical; }
   </section>
 </div>
 <script>
-(function () {
-  var API = 'https://script.google.com/macros/s/AKfycbw800gnGubEaoGGhembjeyU76nSlBbsd6So9NzEfmICq-170cr5oRHeLHid3vGuSfJ8/exec', t = new URLSearchParams(location.search).get('t') || '';
-  var $ = function (s) { return document.querySelector(s); };
-  var PASTAS = [['Logo', 'Sua logo em arquivo'], ['Fotos', 'Fotos do espaço, da equipe e dos trabalhos'], ['Referências', 'Imagens e prints de que você gosta'], ['Materiais', 'Cartão, cardápio, fachada, uniforme']];
-  function api(acao, d) {
-    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ acao: acao, t: t }, d || {})) })
-      .then(function (r) { return r.json(); }).catch(function () { return { ok: false, erro: 'Sem conexão. Tente de novo em instantes.' }; });
-  }
-  if (!t) { $('#aviso').textContent = 'Link incompleto. Peça um novo à Freguesia.'; return; }
-  api('envioInfo').then(function (r) {
-    if (!r.ok) { $('#aviso').textContent = r.erro; return; }
-    $('#titulo').textContent = r.negocio + ': arquivos para o site';
-    var box = $('#anexos'); box.hidden = false;
-    PASTAS.forEach(function (p) {
-      var a = document.createElement('div'); a.className = 'anexo';
-      a.innerHTML = '<b>' + p[0] + '</b><label class="btn sec">Escolher<input type="file" multiple accept="image/*,application/pdf"></label><small>' + p[1] + '</small>';
-      var info = a.querySelector('small'), n = 0;
-      a.querySelector('input').onchange = function (e) {
-        var arqs = [].slice.call(e.target.files); if (!arqs.length) return;
-        info.textContent = 'Enviando…';
-        arqs.reduce(function (pr, arq) {
-          return pr.then(function () { return prepara(arq); }).then(function (x) { return api('envioArquivo', { pasta: p[0], nome: x.nome, tipo: x.tipo, base64: x.b64 }); })
-            .then(function (r) { if (r.ok) n++; else $('#aviso').textContent = r.erro; });
-        }, Promise.resolve()).then(function () { info.textContent = p[1] + (n ? ' · ' + n + ' enviado(s). Obrigado!' : ''); });
-      };
-      box.appendChild(a);
+/* Fila de envio de arquivos com progresso. Usada no /enviar/ (cliente) e nos anexos do /briefing/ (equipe).
+   Um arquivo por vez, na ordem em que entram. Os botões "Escolher" de qualquer pasta jogam na mesma fila.
+   Progresso honesto: conta o tamanho dos arquivos que o servidor JÁ confirmou. Dentro do arquivo atual há um
+   avanço estimado pela velocidade dos anteriores, que para em 90% do arquivo e só completa com a confirmação.
+   (Não usamos XMLHttpRequest.upload: ele faz o navegador mandar um pedido prévio que o Apps Script não responde.) */
+window.FilaEnvio = function (op) {
+  // op.envia(item, x) -> Promise<{ok, erro, rede?, limite?, nome?}>; op.aoReceber(item, r); op.aoTerminar(resumo)
+  var MAX = 8 * 1024 * 1024, TIPOS = /^(image\/(png|jpe?g|webp|gif|svg\+xml|heic|heif)|application\/pdf)$/;
+  var VEL0 = 120 * 1024;  // 1º arquivo: supõe ~120 KB/s (celular em 3G/4G fraco); depois usa a velocidade medida
+  var itens = [], rodando = false, semRede = false, atual = null, inicio = 0, vel = VEL0, medidos = 0, mediuMs = 0, timer = null;
+  var caixa = document.createElement('div'); caixa.className = 'envio'; caixa.hidden = true;
+  caixa.innerHTML = '<div class="envio__topo"><b class="envio__txt" role="status" aria-live="polite"></b></div>' +
+    '<div class="envio__barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso do envio"><i></i></div>' +
+    '<p class="envio__fica">Não feche esta página até terminar.</p><ul class="envio__lista"></ul>';
+  var txt = caixa.querySelector('.envio__txt'), barra = caixa.querySelector('.envio__barra'),
+    fill = barra.querySelector('i'), fica = caixa.querySelector('.envio__fica'), lista = caixa.querySelector('.envio__lista');
+  var ROT = { fila: 'na fila', preparando: 'preparando', enviando: 'enviando', ok: 'enviado', erro: 'falhou' };
+
+  function prende(el, antes) { if (el && caixa.parentNode !== el) el.insertBefore(caixa, antes || null); }  // põe a caixa da fila na tela (de novo, se a tela foi redesenhada)
+  function kb(n) { return n >= 1048576 ? (n / 1048576).toFixed(1).replace('.', ',') + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function adiciona(pasta, arquivos) {
+    // rodada nova depois de terminar: os já enviados e os recusados (tipo, tamanho) saem da lista; os que falharam por conexão ficam, com o botão
+    if (!rodando) itens = itens.filter(function (it) { if (it.estado === 'ok' || it.semVolta) { lista.removeChild(it.li); return false; } return true; });
+    [].slice.call(arquivos || []).forEach(function (arq) {
+      var it = { arq: arq, pasta: pasta, linha: op.linha ? op.linha() : '', estado: 'fila', peso: arq.size || 1, erro: '', li: document.createElement('li') };
+      itens.push(it); lista.appendChild(it.li); pinta(it);
     });
-  });
+    caixa.hidden = !itens.length;
+    if (!rodando) roda(); else resumo();
+  }
+  function pinta(it) {
+    it.li.className = 'is-' + it.estado;
+    it.li.innerHTML = '<span class="envio__nome">' + esc(it.arq.name) + '</span><small>' + esc(it.pasta) + ' · ' + kb(it.peso) + '</small>' +
+      '<em>' + ROT[it.estado] + '</em>' + (it.estado === 'erro' ? '<span class="envio__erro">' + esc(it.erro) + '</span>' : '');
+    if (it.estado === 'erro' && !it.semVolta) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'envio__denovo'; b.textContent = 'Tentar de novo';
+      b.onclick = function () { it.estado = 'fila'; it.erro = ''; it.li.parentNode.appendChild(it.li); itens.splice(itens.indexOf(it), 1); itens.push(it); pinta(it); if (!rodando) roda(); else resumo(); };
+      it.li.appendChild(b);
+    }
+  }
+  function conta() {
+    var c = { tot: itens.length, ok: 0, erro: 0, feitoPeso: 0, okPeso: 0, totPeso: 0 };
+    itens.forEach(function (it) { c.totPeso += it.peso; if (it.estado === 'ok') { c.ok++; c.feitoPeso += it.peso; c.okPeso += it.peso; } else if (it.estado === 'erro') { c.erro++; c.feitoPeso += it.peso; } });
+    return c;
+  }
+  function resumo() {
+    var c = conta(), parcial = 0;
+    if (atual && atual.estado === 'enviando') parcial = Math.min(0.9, (Date.now() - inicio) * vel / 1000 / atual.peso) * atual.peso;
+    var p = c.totPeso ? Math.floor((c.feitoPeso + parcial) / c.totPeso * 100) : 0;
+    if (rodando) p = Math.min(p, 99);  // 100% só quando o último arquivo for confirmado
+    else if (c.totPeso) p = Math.floor(c.okPeso / c.totPeso * 100);  // no fim, a barra mostra só o que chegou de verdade
+    fill.style.width = p + '%'; barra.setAttribute('aria-valuenow', p);
+    if (rodando) {
+      var n = itens.indexOf(atual) + 1;
+      txt.textContent = semRede ? 'Sem internet. Tentando de novo… (' + n + ' de ' + c.tot + ')'
+        : (atual && atual.estado === 'preparando' ? 'Preparando ' : 'Enviando ') + n + ' de ' + c.tot + ' · ' + p + '%';
+    }
+    fica.hidden = !rodando;
+  }
+
+  function roda() {
+    var prox = itens.filter(function (it) { return it.estado === 'fila'; })[0];
+    if (!prox) return fim();
+    if (!rodando) { rodando = true; caixa.classList.remove('is-fim', 'is-falha'); timer = setInterval(resumo, 300); }
+    atual = prox; atual.estado = 'preparando'; pinta(atual); resumo();
+    prepara(atual.arq).then(function (x) {
+      var bytes = Math.floor(x.b64.length * 3 / 4);
+      atual.peso = bytes || atual.peso;
+      if (!x.b64) return falha(atual, 'Não consegui ler este arquivo no aparelho. Escolha de novo.');
+      if (!TIPOS.test(x.tipo)) return falha(atual, 'Tipo não aceito. Envie imagem (PNG, JPG, WEBP, SVG, HEIC) ou PDF.', true);
+      if (bytes > MAX) return falha(atual, 'Maior que 8 MB (' + kb(bytes) + '). Reduza o arquivo ou mande pelo WhatsApp.', true);
+      atual.estado = 'enviando'; pinta(atual); inicio = Date.now(); resumo();
+      return tenta(atual, x, 0);
+    }).then(function () { roda(); });
+  }
+  // Sem internet: espera e tenta de novo (3 vezes, 3 s, 8 s e 15 s, ou assim que a conexão voltar). Depois, "Tentar de novo".
+  function tenta(it, x, vez) {
+    return op.envia(it, x).then(function (r) {
+      if (r && r.ok) {
+        var ms = Date.now() - inicio; medidos += it.peso; mediuMs += ms; if (mediuMs > 0) vel = Math.max(20 * 1024, medidos / mediuMs * 1000);
+        it.estado = 'ok'; pinta(it); if (op.aoReceber) op.aoReceber(it, r); resumo(); return;
+      }
+      if (r && r.rede && vez < 3) {
+        semRede = true; resumo();
+        return espera([3000, 8000, 15000][vez]).then(function () { semRede = false; inicio = Date.now(); resumo(); return tenta(it, x, vez + 1); });
+      }
+      if (r && r.limite) {  // limite do link: o resto da fila fica para depois, com o botão de tentar de novo
+        itens.forEach(function (o) { if (o.estado === 'fila') falha(o, r.erro); });
+      }
+      return falha(it, (r && r.erro) || 'Não deu certo.');
+    });
+  }
+  function espera(ms) {
+    return new Promise(function (ok) {
+      var t = setTimeout(feito, ms); function feito() { clearTimeout(t); removeEventListener('online', feito); ok(); }
+      addEventListener('online', feito);
+    });
+  }
+  function falha(it, erro, semVolta) { it.estado = 'erro'; it.erro = erro; it.semVolta = !!semVolta; pinta(it); resumo(); }
+  function fim() {
+    rodando = false; atual = null; clearInterval(timer); resumo();
+    var c = conta(), ruins = itens.filter(function (it) { return it.estado === 'erro'; });
+    if (!c.erro) txt.textContent = 'Tudo certo: ' + c.ok + (c.ok === 1 ? ' arquivo recebido.' : ' arquivos recebidos.');
+    else txt.textContent = c.ok + ' de ' + c.tot + ' recebidos. ' + (c.erro === 1 ? 'Não foi: ' : 'Não foram: ') + ruins.map(function (it) { return it.arq.name; }).join(', ') + '.';
+    caixa.classList.add(c.erro ? 'is-falha' : 'is-fim');
+    if (op.aoTerminar) op.aoTerminar(c);
+  }
+  // Fechar ou recarregar no meio do envio: o navegador pede confirmação
+  addEventListener('beforeunload', function (e) { if (rodando) { e.preventDefault(); e.returnValue = ''; return ''; } });
+
+  // Imagem grande (PNG, JPG, WEBP acima de 1,5 MB) é reduzida aqui (até 2400 px) antes de subir; PDF, SVG e HEIC vão como estão
   function prepara(arq) {
     return new Promise(function (ok) {
       var f = new FileReader(), reduz = /^image\/(png|jpe?g|webp)$/.test(arq.type) && arq.size > 1.5e6;
+      var cru = function () { return { nome: arq.name, tipo: arq.type || 'application/octet-stream', b64: String(f.result || '').split(',')[1] || '' }; };
+      f.onerror = function () { ok({ nome: arq.name, tipo: arq.type || '', b64: '' }); };
       f.onload = function () {
-        if (!reduz) return ok({ nome: arq.name, tipo: arq.type || 'application/octet-stream', b64: String(f.result).split(',')[1] });
+        if (!reduz) return ok(cru());
         var img = new Image();
         img.onload = function () {
           var k = Math.min(1, 2400 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
@@ -154,12 +261,43 @@ textarea { min-height: 96px; resize: vertical; }
           var png = arq.type === 'image/png';
           ok({ nome: arq.name.replace(/\.\w+$/, png ? '.png' : '.jpg'), tipo: png ? 'image/png' : 'image/jpeg', b64: cv.toDataURL(png ? 'image/png' : 'image/jpeg', .88).split(',')[1] });
         };
-        img.onerror = function () { ok({ nome: arq.name, tipo: arq.type, b64: String(f.result).split(',')[1] }); };
+        img.onerror = function () { ok(cru()); };
         img.src = f.result;
       };
       f.readAsDataURL(arq);
     });
   }
+  return { adiciona: adiciona, prende: prende, ocupado: function () { return rodando; } };
+};
+
+</script>
+<script>
+(function () {
+  var API = 'https://script.google.com/macros/s/AKfycbw800gnGubEaoGGhembjeyU76nSlBbsd6So9NzEfmICq-170cr5oRHeLHid3vGuSfJ8/exec', t = new URLSearchParams(location.search).get('t') || '';
+  var $ = function (s) { return document.querySelector(s); };
+  var PASTAS = [['Logo', 'Sua logo em arquivo'], ['Fotos', 'Fotos do espaço, da equipe e dos trabalhos'], ['Referências', 'Imagens e prints de que você gosta'], ['Materiais', 'Cartão, cardápio, fachada, uniforme']];
+  function api(acao, d) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ acao: acao, t: t }, d || {})) })
+      .then(function (r) { return r.json(); }).catch(function () { return { ok: false, rede: true, erro: 'Sem conexão. Confira a internet e toque em "Tentar de novo".' }; });
+  }
+  if (!t) { $('#aviso').textContent = 'Link incompleto. Peça um novo à Freguesia.'; return; }
+  api('envioInfo').then(function (r) {
+    if (!r.ok) { $('#aviso').textContent = r.erro; return; }
+    $('#titulo').textContent = r.negocio + ': arquivos para o site';
+    var box = $('#anexos'), infos = {}, conta = {}; box.hidden = false;
+    var fila = FilaEnvio({
+      envia: function (it, x) { return api('envioArquivo', { pasta: it.pasta, nome: x.nome, tipo: x.tipo, base64: x.b64 }); },
+      aoReceber: function (it) { conta[it.pasta] = (conta[it.pasta] || 0) + 1; infos[it.pasta].textContent = infos[it.pasta].dataset.t + ' · ' + conta[it.pasta] + ' enviado(s)'; }
+    });
+    PASTAS.forEach(function (p) {
+      var a = document.createElement('div'); a.className = 'anexo';
+      a.innerHTML = '<b>' + p[0] + '</b><label class="btn sec">Escolher<input type="file" multiple accept="image/*,application/pdf"></label><small>' + p[1] + '</small>';
+      infos[p[0]] = a.querySelector('small'); infos[p[0]].dataset.t = p[1];
+      a.querySelector('input').onchange = function (e) { fila.adiciona(p[0], e.target.files); e.target.value = ''; };
+      box.appendChild(a);
+    });
+    fila.prende(box.parentNode, $('#aviso'));
+  });
 })();
 </script>
 </body>
