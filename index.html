@@ -26,14 +26,16 @@
 // Fase da promoção, decidida no <head>: a página já abre com o preço certo, sem piscar o preço velho.
 // Troca sozinha pela data, no horário de Brasília. Ninguém precisa publicar à meia-noite.
 // Calendário em freguesia-docs/empresa.md. Para testar uma data: ?promo=2027-01-10
-// Natal até 26/12; Ano Novo de 27/12 a 09/01 (uma fase só, sem "última semana", decisão de 16/12/2026).
+// Uma fase só, do Natal até 09/01/2027, com o mesmo visual (decisão do Gabriel, 24/12/2026). O id continua "natal"
+// porque é o nome do visual no CSS; quem visita vê "Promoção de fim de ano".
+// Depois de 26/12 o gorro do P vira uma estrela dourada (GORRO_ATE). Para manter o gorro até o fim: GORRO_ATE = a data do "ate".
 // De 10/01/2027 em diante: data-promo="fim" = sem faixa, sem cronômetro, sem enfeites e preço cheio
 // (implantação e 1ª mensalidade cheias; valores em fonte/planos/planos.py).
 (function () {
   var FASES = [
-    { id: 'natal',   nome: 'Promoção de Natal',    curto: 'Promoção de Natal',    ate: '2026-12-26T23:59:59-03:00', conta: '2026-12-26T23:59:59-03:00' },
-    { id: 'anonovo', nome: 'Promoção de Ano Novo', curto: 'Promoção de Ano Novo', ate: '2027-01-09T23:59:59-03:00', conta: '2027-01-09T23:59:59-03:00' }
+    { id: 'natal', nome: 'Promoção de fim de ano', curto: 'Promoção de fim de ano', ate: '2027-01-09T23:59:59-03:00', conta: '2027-01-09T23:59:59-03:00' }
   ];
+  var GORRO_ATE = '2026-12-26T23:59:59-03:00';
   // Botão de desligar: true encerra a promoção na hora (faixa, cronômetro, enfeites e preço promocional), mesmo antes de 10/01.
   var ENCERRADA = false;
   var desloca = 0, q = null;
@@ -43,6 +45,7 @@
   if (!ENCERRADA) for (var i = 0; i < FASES.length; i++) if (agora <= Date.parse(FASES[i].ate)) { fase = FASES[i]; break; }
   window.FREG_PROMO = { fase: fase, desloca: desloca };
   document.documentElement.setAttribute('data-promo', fase ? fase.id : 'fim');
+  if (fase) document.documentElement.setAttribute('data-enfeite', agora <= Date.parse(GORRO_ATE) ? 'gorro' : 'estrela');
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -877,8 +880,8 @@ footer.rodape { margin-top: 64px; border-top: 1px solid var(--line); padding-blo
   .intro { display: none; }
 }
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-/* ---------- promoção por fase (Natal, Ano Novo, última semana) ----------
-   A fase vem de promo-fase.js (no <head>) em <html data-promo="natal|anonovo|fim">.
+/* ---------- promoção por fase (uma fase só até 09/01/2027; depois, "fim") ----------
+   A fase vem de promo-fase.js (no <head>) em <html data-promo="natal|fim">.
    Regra dos ímpares: 3 enfeites de tamanhos e alturas diferentes, nunca em linha. */
 .cp-aviso, .promo-faixa { overflow: hidden; }
 .promo-faixa { position: relative; display: block; overflow: hidden; color: #fff; text-decoration: none; background: linear-gradient(100deg, #4f3bd9, #8b46c9 48%, #f06a4b); }
@@ -904,30 +907,19 @@ html[data-promo="fim"] .promo-faixa { display: none; }
 
 /* enfeites: escondidos por padrão, cada fase acende os seus */
 .enfeite { position: absolute; pointer-events: none; display: none; }
-html[data-promo="natal"] .enfeite.natal, html[data-promo="anonovo"] .enfeite.anonovo { display: block; }
+html[data-promo="natal"] .enfeite.natal { display: block; }
 
 /* bolas de árvore penduradas no topo da faixa: 3, de tamanhos e fios diferentes */
 /* o bloco de texto abre espaço à esquerda só quando a fase tem enfeite */
 .pf-esq { position: relative; min-width: 0; }
-html[data-promo="natal"] .pf-esq, html[data-promo="anonovo"] .pf-esq { padding-left: calc(var(--pf-enfeite) + var(--pf-gap)); }
+html[data-promo="natal"] .pf-esq { padding-left: calc(var(--pf-enfeite) + var(--pf-gap)); }
 /* os fios começam acima da faixa (cortados pela borda), como se viessem do teto */
 .bolas { left: 0; top: -24px; width: var(--pf-enfeite); height: 60px; }
 @keyframes balanca { from { rotate: -6deg; } to { rotate: 6deg; } }
 @keyframes balanca-longa { from { rotate: -1.6deg; } to { rotate: 1.6deg; } }
 
-/* brilhos de Ano Novo: 3 estrelas de 4 pontas, tamanhos diferentes */
-.brilhos { left: 0; top: 50%; translate: 0 -50%; width: var(--pf-enfeite); height: 36px; }
-.brilhos svg { position: absolute; fill: #fff; animation: pisca 2.4s ease-in-out infinite; }
-.brilhos svg:nth-child(1) { left: 0; top: 4px; width: 22px; height: 22px; }
-.brilhos svg:nth-child(2) { left: 24px; top: 20px; width: 13px; height: 13px; fill: #ffd2c4; animation-delay: -.8s; }
-.brilhos svg:nth-child(3) { left: 32px; top: 0; width: 8px; height: 8px; animation-delay: -1.6s; }
-@keyframes pisca { 50% { opacity: .35; scale: .7; } }
-
-/* no Ano Novo, um brilho no logo */
 .lock, .lock-full { position: relative; }
-.brilho-logo { left: 1.05em; top: -.32em; width: .5em; fill: #fff; filter: drop-shadow(0 0 .12em rgba(240,106,75,.9)); animation: pisca 2.4s ease-in-out infinite; }
-:root:not([data-theme="dark"]) header.top .brilho-logo { fill: #f06a4b; filter: none; }
-@media (prefers-reduced-motion: reduce) { .bolas i, .en-hero i, .en-preco i, .brilhos svg, .brilho-logo { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .bolas i, .en-hero i, .en-preco i { animation: none; } }
 
 /* texto da faixa numa linha só: assim o espaço até o cronômetro é sempre o --pf-gap */
 .pf-esq b, .pf-txt > span, .cp-aviso [data-aviso] { white-space: nowrap; }
@@ -941,7 +933,6 @@ html[data-promo="natal"] .pf-esq { padding-left: calc(var(--pf-enfeite) + var(--
   .pf-conta b { font-size: .95rem; }
   .cp-cont .cx { width: 42px; height: 44px; }
   .cp-cont .cx b { font-size: 1.2rem; }
-  .brilhos svg:nth-child(1) { width: 19px; height: 19px; } .brilhos svg:nth-child(2) { left: 21px; } .brilhos svg:nth-child(3) { left: 28px; }
 }
 @media (max-width: 430px) { .cp-aviso .cp-cont { gap: 4px; } .cp-aviso .cp-cont .cx { width: 46px; } }
 @media (max-width: 380px) { .cp-aviso .cp-cont .cx { width: 40px; } }
@@ -1008,6 +999,9 @@ html[data-promo="natal"] .promo-faixa, html[data-promo="natal"] .cp-aviso {
    então o P sumia e só o gorro aparecia. O P ganha o próprio degradê, na cor do começo da palavra. */
 .grad .pu-p, .pu-g .pu-p { background: linear-gradient(100deg, #8f7dff, #a477ee); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 .gorro { left: -.1825em; top: -.175em; width: .6425em; aspect-ratio: 257 / 221; z-index: 2; filter: drop-shadow(0 .02em .03em rgba(0,0,0,.25)); }
+/* depois de 26/12: sai o gorro, entra uma estrela dourada na mesma quina do P (data-enfeite vem de promo-fase.js) */
+.estrela-p { left: -.1em; top: -.13em; width: .38em; aspect-ratio: 195 / 213; z-index: 2; rotate: -10deg; background: url(/img/natal/estrela.webp) no-repeat center / contain; filter: drop-shadow(0 .02em .03em rgba(0,0,0,.3)); }
+html[data-promo="natal"][data-enfeite="estrela"] .gorro, html[data-promo="natal"][data-enfeite="gorro"] .estrela-p { display: none; }
 
 /* hero: 3 enfeites flutuando em volta do celular, com parallax (promo.js) */
 html[data-promo="natal"] #home > .orbes { display: none; }
@@ -1130,7 +1124,7 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
 </div>
 
 <header class="top" id="topo">
-  <div class="promo-faixa" id="promo-faixa"><div class="wrap pf-w"><span class="pf-esq"><span class="enfeite natal bolas" aria-hidden="true"><i class="bd"></i><i class="bv"></i><i class="bd p"></i></span><span class="enfeite anonovo brilhos" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg></span><span class="pf-txt"><b><span class="pf-l" data-promo-nome>Promoção de fim de ano</span><span class="pf-c" data-promo-curto>Promoção de fim de ano</span></b><span>1ª mensalidade a R$ 9,90</span></span></span><span class="pf-fim">Termina em</span><span class="pf-conta" data-promo-conta role="timer" aria-label="Tempo até o fim da promoção"><span class="pf-u"><b data-d>--</b><small>dias</small></span><i class="pf-sep" aria-hidden="true">:</i><span class="pf-u"><b data-h>--</b><small><span class="pf-pc">horas</span><span class="pf-mo">h</span></small></span><i class="pf-sep" aria-hidden="true">:</i><span class="pf-u"><b data-m>--</b><small>min</small></span><i class="pf-sep pf-pc" aria-hidden="true">:</i><span class="pf-u pf-pc"><b data-s>--</b><small>seg</small></span></span><a class="pf-bt" href="#investimento">Quero meu PlanUp <span aria-hidden="true">→</span></a><button class="pf-x" type="button" aria-label="Fechar o aviso da promoção">×</button></div></div>
+  <div class="promo-faixa" id="promo-faixa"><div class="wrap pf-w"><span class="pf-esq"><span class="enfeite natal bolas" aria-hidden="true"><i class="bd"></i><i class="bv"></i><i class="bd p"></i></span><span class="pf-txt"><b><span class="pf-l" data-promo-nome>Promoção de fim de ano</span><span class="pf-c" data-promo-curto>Promoção de fim de ano</span></b><span>1ª mensalidade a R$ 9,90</span></span></span><span class="pf-fim">Termina em</span><span class="pf-conta" data-promo-conta role="timer" aria-label="Tempo até o fim da promoção"><span class="pf-u"><b data-d>--</b><small>dias</small></span><i class="pf-sep" aria-hidden="true">:</i><span class="pf-u"><b data-h>--</b><small><span class="pf-pc">horas</span><span class="pf-mo">h</span></small></span><i class="pf-sep" aria-hidden="true">:</i><span class="pf-u"><b data-m>--</b><small>min</small></span><i class="pf-sep pf-pc" aria-hidden="true">:</i><span class="pf-u pf-pc"><b data-s>--</b><small>seg</small></span></span><a class="pf-bt" href="#investimento">Quero meu PlanUp <span aria-hidden="true">→</span></a><button class="pf-x" type="button" aria-label="Fechar o aviso da promoção">×</button></div></div>
   <div class="wrap top-row">
     <a class="marca" href="#inicio" aria-label="Freguesia Web, início"><span class="lock-full"><svg class="ico" aria-hidden="true"><use href="#ico"/></svg><span class="wm">fregues<span class="i">ı<b></b></span>a</span><span class="web">web</span></span></a>
     <nav class="menu" aria-label="Seções">
@@ -1151,14 +1145,14 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
   <main id="inicio">
     <div class="wrap hero">
       <div class="hero-txt">
-        <span class="eyebrow-pu"><span class="pu"><span class="pu-p">P<span class="enfeite natal gorro" aria-hidden="true"></span></span>lan<i>Up</i></span><span>Site com agenda online</span></span>
+        <span class="eyebrow-pu"><span class="pu"><span class="pu-p">P<span class="enfeite natal gorro" aria-hidden="true"></span><span class="enfeite natal estrela-p" aria-hidden="true"></span></span>lan<i>Up</i></span><span>Site com agenda online</span></span>
         <h1 id="h1"><span class="linha"><span>Seu cliente</span></span><span class="linha"><span>marca sozinho.</span></span><span class="linha"><span class="grad">Você só atende.</span></span></h1>
         <p class="lede">Com o <b class="pu-lede">PlanUp</b>, seu negócio ganha site com agenda online ligada ao WhatsApp e um painel para a equipe. Nossa equipe cria, publica em até 7 dias e mantém tudo, todo mês.</p>
         <div class="ctas"><a class="btn" href="#cadastro">Quero meu site <span class="seta">→</span></a><a class="btn claro" href="#trabalhos">Ver trabalhos</a></div>
         <div class="fatos"><div><b>7 dias</b><span>do briefing ao site no ar</span></div><div><b>24 h</b><span>agenda aberta</span></div><div><b>R$ 79</b><span>por mês</span></div></div>
       </div>
       <div class="palco" id="palco">
-        <span class="enfeite natal en-hero" aria-hidden="true"><i class="bl bv-l" data-par="1.1"></i><i class="bl bd-l" data-par=".7"></i><i class="pr" data-par="1"></i></span>
+        <span class="enfeite natal en-hero" aria-hidden="true"><i class="bl bv-l" data-par="1.1"></i><i class="bl bd-l" data-par=".7"></i><i class="pr troca-tacas" data-par="1"></i></span>
         <span class="luz-cel" aria-hidden="true"></span>
         <span class="raio v" aria-hidden="true"></span><span class="raio n" aria-hidden="true"></span><span class="raio h" aria-hidden="true"></span><span class="raio a" aria-hidden="true"></span><span class="raio b" aria-hidden="true"></span>
         <div class="cartao-flut cf-agenda" aria-hidden="true"><i>+</i><div><span class="label">Agora</span><b>Novo agendamento</b><span>Consulta de avaliação · ter, 9h</span></div></div>
@@ -1242,7 +1236,7 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
     <div class="fitas base-f" aria-hidden="true"><div class="fita g"><div class="fita-t"><span>Agendamento online</span><span>Painel da equipe</span><span>Lembrete de horário</span><span>Cartão fidelidade</span><span>Botão de WhatsApp</span><span>Avaliações do Google</span><span>Cardápio e catálogo</span><span>Domínio próprio</span><span>Agendamento online</span><span>Painel da equipe</span><span>Lembrete de horário</span><span>Cartão fidelidade</span><span>Botão de WhatsApp</span><span>Avaliações do Google</span><span>Cardápio e catálogo</span><span>Domínio próprio</span></div></div></div>
     <div class="wrap">
       <div class="precos-cab">
-        <span class="label">Investimento</span><h2>Conheça o <span class="grad"><span class="pu-p">P<span class="enfeite natal gorro" aria-hidden="true"></span></span>lanUp</span>.</h2><p class="pu-sub">Seu site com agenda online, criado e mantido pela nossa equipe. Você paga a implantação uma vez e uma mensalidade que cobre todo o resto.</p><ul class="pu-pilares"><li>Site com a sua cara</li><li>Agenda aberta 24 horas</li><li>Tudo no seu WhatsApp</li><li>Manutenção e suporte todo mês</li></ul>
+        <span class="label">Investimento</span><h2>Conheça o <span class="grad"><span class="pu-p">P<span class="enfeite natal gorro" aria-hidden="true"></span><span class="enfeite natal estrela-p" aria-hidden="true"></span></span>lanUp</span>.</h2><p class="pu-sub">Seu site com agenda online, criado e mantido pela nossa equipe. Você paga a implantação uma vez e uma mensalidade que cobre todo o resto.</p><ul class="pu-pilares"><li>Site com a sua cara</li><li>Agenda aberta 24 horas</li><li>Tudo no seu WhatsApp</li><li>Manutenção e suporte todo mês</li></ul>
         <p class="promo-c so-promo"><b data-promo-nome>Promoção de fim de ano</b><span>Implantação com desconto e 1ª mensalidade a partir de R$ 9,90</span></p>
         <div class="vantagens"><span>Pix sem acréscimo</span><span>Premium em até 3x no cartão</span><span>Fidelidade de 6 meses</span></div>
       </div>
@@ -1279,7 +1273,7 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
   </section>
 
   <div class="wrap">
-    <section class="bloco" id="duvidas"><span class="enfeite natal en-lado" aria-hidden="true"><i class="pr grande meio" data-par="0.6" style="left:calc(50% + -566px);top:336px;width:360px"></i></span>
+    <section class="bloco" id="duvidas"><span class="enfeite natal en-lado" aria-hidden="true"><i class="pr grande troca-relogio meio" data-par="0.6" style="left:calc(50% + -566px);top:336px;width:360px"></i></span>
       <div class="faq-grade">
         <div class="lado"><span class="label">Dúvidas</span><h2>Perguntas de quem vai contratar.</h2><p>Não achou a sua? <a href="https://wa.me/5561995078697?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Freguesia%20e%20quero%20um%20site%20com%20agenda%20online%20para%20o%20meu%20neg%C3%B3cio.%20Podemos%20agendar%20uma%20reuni%C3%A3o%3F" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">Chame no WhatsApp.</a></p></div>
         <div class="faq" id="faq">
@@ -1936,7 +1930,7 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
   if (!fase) return;
   document.querySelectorAll('[data-promo-nome]').forEach(function (el) { el.textContent = fase.nome; });
   document.querySelectorAll('[data-promo-curto]').forEach(function (el) { el.textContent = fase.curto; });
-  // contagem até o fim da fase (Natal: 26/12; depois: 09/01). Celular: dias, horas e minutos; computador: também segundos
+  // contagem até o fim da promoção (09/01). Celular: dias, horas e minutos; computador: também segundos
   // computador: o × fecha a faixa até o fim da visita
   var faixa = document.getElementById('promo-faixa'), FECHOU = 'freguesia-faixa-fechada';
   try { if (faixa && sessionStorage.getItem(FECHOU)) faixa.hidden = true; } catch (e) {}
