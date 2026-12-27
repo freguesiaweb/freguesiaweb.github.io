@@ -13,12 +13,12 @@ window.SALAO = {
 
   fallback: {
     cfg: {
-      nome: 'Studio Freguesia',
+      nome: 'Urucum Beauty',
       whatsapp: '61995078697',
-      endereco: 'Endereço fictício · Sua cidade',
+      endereco: 'Asa Sul, Brasília',
       instagram: 'freguesiaweb',
       linkAvaliacao: '',
-      linkMapa: 'https://www.google.com/maps/search/?api=1&query=Brasil',
+      linkMapa: 'https://www.google.com/maps/search/?api=1&query=Asa+Sul%2C+Bras%C3%ADlia',
       antecedenciaHoras: 2,
       diasAFrente: 60,
       passoMin: 30,
@@ -31,7 +31,7 @@ window.SALAO = {
       { id: 'servico-1', categoria: 'Procedimentos', nome: 'Corte feminino', descricao: '', duracao: 60, preco: null, aPartirDe: false },
     ],
     profissionais: [
-      { id: 'principal', nome: 'Studio Freguesia', categorias: ['Consultas', 'Procedimentos'], foto: '' },
+      { id: 'principal', nome: 'Urucum Beauty', categorias: ['Consultas', 'Procedimentos'], foto: '' },
       { id: 'prof-2', nome: 'Carla Nunes', categorias: ['Consultas'], foto: '' },
       { id: 'prof-3', nome: 'Rafael Lima', categorias: ['Procedimentos'], foto: '' },
     ],

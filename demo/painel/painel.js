@@ -1,6 +1,6 @@
-/* Painel do estúdio — a tela fica no GitHub Pages e conversa com o Google Apps Script (painel/Painel.gs) por POST. */
+/* Painel do salão — a tela fica no GitHub Pages e conversa com o Google Apps Script (painel/Painel.gs) por POST. */
 (function () {
-  // Endereço do painel no Google (Painel.gs publicado como App da Web na conta do estúdio).
+  // Endereço do painel no Google (Painel.gs publicado como App da Web na conta do salão).
   // ⚠️ Vazio até o backend do Bia Souza existir: o painel avisa que ainda não está ligado.
   var API = '';
   // API do site (Code.gs): depois de mudar preços ou equipe, pede para o site ler a planilha de novo
@@ -60,7 +60,7 @@
   // "text/plain" evita a consulta extra (preflight) do navegador, como no site.
   function chamar(fn, args) {
     if (window.__PAINEL_MOCK) return window.__PAINEL_MOCK(fn, args); // npm run painel-dev (dados de exemplo)
-    if (!API) return Promise.reject(new Error('O painel ainda está em preparação: a agenda do estúdio ainda não foi ligada.'));
+    if (!API) return Promise.reject(new Error('O painel ainda está em preparação: a agenda do salão ainda não foi ligada.'));
     return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args }) })
       .then(function (r) {
         if (!r.ok) throw new Error('O Google não respondeu agora (' + r.status + '). Tente de novo em instantes.');
@@ -136,7 +136,7 @@
   // O titular (Dona) e o login "adm" (Administrador) podem tudo
   var podeTudo = function () { return !!(D && D.usuario && (D.usuario.perfil === 'Dona' || D.usuario.perfil === 'Administrador')); };
   function semAcento(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
-  var TAG_ORIGEM = { 'Painel': 'encaixe', 'Recepção': 'marcado no estúdio' };
+  var TAG_ORIGEM = { 'Painel': 'encaixe', 'Recepção': 'marcado no salão' };
   var primeiraVez = function (a) { var h = a.historico || {}; return !h.visitas && !h.faltas && !h.cancelados; };
 
   /* ---------- carregar ---------- */
@@ -307,7 +307,7 @@
       return '<button type="button" data-status="' + s + '" class="st-' + CLASSE[s] + '" aria-pressed="' + (a.status === s) + '"' + (trava || cancelado ? ' disabled' : '') + '>' + ROTULO[s] + '</button>';
     }).join('');
     var histTags = primeiraVez(a)
-      ? '<span class="novo">✨ Primeira vez no estúdio</span>'
+      ? '<span class="novo">✨ Primeira vez no salão</span>'
       : h.visitas === 0 ? '<span>Ainda não teve atendimento concluído</span>'
       : '<span>' + h.visitas + (h.visitas === 1 ? ' visita' : ' visitas') + ' antes</span>' + (h.ultimaVisita ? '<span>Última: ' + dataBR(h.ultimaVisita) + '</span>' : '') + (h.gasto ? '<span>Já gastou ' + brl(h.gasto) + '</span>' : '');
     if (h.faltas) histTags += '<span class="alerta">' + h.faltas + (h.faltas === 1 ? ' falta' : ' faltas') + '</span>';
@@ -356,7 +356,7 @@
             (a.email ? '<div class="dado" style="margin-top:6px"><span>E-mail</span>' + esc(a.email) + '</div>' : '') +
             (a.obs ? '<div class="dado" style="margin-top:6px"><span>Observação do cliente</span>📝 ' + esc(a.obs) + '</div>' : '') +
             '<div class="hist">' + histTags + '</div>' +
-            (a.fone ? '<div style="margin-top:12px"><a class="btn btn--wa btn--sm" target="_blank" rel="noopener" href="' + wa(a.fone, 'Oi, ' + String(a.cliente).split(' ')[0] + '! Aqui é do estúdio do Bia Souza.') + '">' + ICON.wa + 'Chamar no WhatsApp</a></div>' : '') +
+            (a.fone ? '<div style="margin-top:12px"><a class="btn btn--wa btn--sm" target="_blank" rel="noopener" href="' + wa(a.fone, 'Oi, ' + String(a.cliente).split(' ')[0] + '! Aqui é do salão do Bia Souza.') + '">' + ICON.wa + 'Chamar no WhatsApp</a></div>' : '') +
           '</div>' +
         '</div>' +
         '<div class="bloco"><div class="bloco__t">Pagamento</div>' + pagamentoHTML + '</div>' +
@@ -472,8 +472,8 @@
   function abrirRecibo(a) {
     var valor = a.valorPago != null ? a.valorPago : a.valor;
     $('#recibo-area').innerHTML =
-      '<h3>Studio Freguesia</h3>' +
-      '<div class="sub">Salão e barbearia · Demonstração<br>Sua cidade - BR · (11) 90000-0000</div>' +
+      '<h3>Urucum Beauty</h3>' +
+      '<div class="sub">Salão e barbearia · Demonstração<br>Brasília - DF · (11) 90000-0000</div>' +
       '<table>' +
         '<tr><td>Cliente</td><td>' + esc(a.cliente) + '</td></tr>' +
         '<tr><td>Data do atendimento</td><td>' + dataBR(D.data) + ', ' + esc(a.hora) + '</td></tr>' +
@@ -783,7 +783,7 @@
   var DIAS_SEMANA = [1, 2, 3, 4, 5, 6, 0]; // segunda primeiro
   var CURTO = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
   var PASSOS = ['Nome e o que faz', 'Dias e horários', 'Acesso ao painel', 'Agenda no celular'];
-  var PERFIL_TXT = { 'Dona': 'acesso total (titular)', 'Administrador': 'acesso total (computador do estúdio)', 'Recepção': 'vê a agenda de todos e marca horários' };
+  var PERFIL_TXT = { 'Dona': 'acesso total (titular)', 'Administrador': 'acesso total (computador do salão)', 'Recepção': 'vê a agenda de todos e marca horários' };
 
   // O site guarda os preços por alguns minutos; isso pede para ele ler a planilha de novo agora.
   function avisarSite() {
@@ -832,7 +832,7 @@
     }).join('');
     $('#salao-corpo').innerHTML = (avisoHorario ? avisoHorario : '') +
       '<details class="como"><summary>Como funciona</summary><ul>' +
-        '<li>Marque os dias em que o estúdio abre e mude a hora de abrir e de fechar.</li>' +
+        '<li>Marque os dias em que o salão abre e mude a hora de abrir e de fechar.</li>' +
         '<li><b>Almoço</b> é opcional: nesse intervalo ninguém marca horário. Deixe em branco se não tiver.</li>' +
         '<li>Toque em <b>Salvar horário</b>. O site passa a mostrar os horários novos na hora.</li>' +
         '<li>Quem já está marcado continua marcado. Se alguém ficar fora do horário novo, o painel avisa para você remarcar.</li>' +
@@ -1046,7 +1046,7 @@
       var px = editandoProf;
       confirmar('Excluir ' + px.nome + ' da equipe?',
         'Isso NÃO pode ser desfeito. ' + px.nome + ' some do site e do painel, os dias de trabalho são apagados' + (px.usuario ? ' e o login "' + px.usuario + '" para de funcionar' : '') +
-        '. O histórico de atendimentos continua guardado. Para um afastamento temporário, prefira "Bloquear > Vários dias (férias)" ou desmarcar "Atende no estúdio".',
+        '. O histórico de atendimentos continua guardado. Para um afastamento temporário, prefira "Bloquear > Vários dias (férias)" ou desmarcar "Atende no salão".',
         'Sim, excluir para sempre', 'Voltar').then(function (sim) {
         if (!sim) return;
         rodar('excluirProfissional', px.id).then(function (r) {
@@ -1110,7 +1110,7 @@
 
   /* Equipe */
   function resumoEscala(p) {
-    if (!p.escala.length) return p.escalaComDatas ? 'escala com datas (na planilha)' : 'todo o horário do estúdio';
+    if (!p.escala.length) return p.escalaComDatas ? 'escala com datas (na planilha)' : 'todo o horário do salão';
     return p.escala.slice().sort(function (a, b) { return ((a.dia + 6) % 7) - ((b.dia + 6) % 7); })
       .map(function (e) { return CURTO[e.dia] + ' ' + e.ini + '–' + e.fim; }).join(' · ');
   }
@@ -1145,9 +1145,9 @@
     $('#salao-corpo').innerHTML =
       (avisoEquipe ? '<div class="aviso aviso--ok">' + avisoEquipe + '</div>' : '') + como +
       '<div class="topo-lista"><h3 class="sec-t">Profissionais</h3><button class="btn btn--sm" type="button" id="prof-nova">+ Cadastrar profissional</button></div>' +
-      '<p class="dica" style="margin:-6px 0 0">Quem atende no estúdio. Quem está ativo aparece no site para os clientes escolherem.</p>' + profs +
+      '<p class="dica" style="margin:-6px 0 0">Quem atende no salão. Quem está ativo aparece no site para os clientes escolherem.</p>' + profs +
       '<div class="topo-lista" style="margin-top:10px"><h3 class="sec-t">Acessos ao painel</h3><button class="btn btn--ghost btn--sm" type="button" id="acesso-novo">+ Novo acesso</button></div>' +
-      '<p class="dica" style="margin:-6px 0 0">Logins que não são de profissional: o titular, o administrador (computador do estúdio) e a recepção.</p>' + acessos;
+      '<p class="dica" style="margin:-6px 0 0">Logins que não são de profissional: o titular, o administrador (computador do salão) e a recepção.</p>' + acessos;
   }
 
   /* Cadastro de profissional: nova = passo a passo (4 passos); editar = tudo numa tela */
@@ -1169,7 +1169,7 @@
         '</div><p class="dica">O site só oferece cada serviço com quem faz aquela categoria.</p></div>') +
       secao(2,
         '<div><div class="rot">Dias e horários</div><div class="opcoes" id="pf-modo">' +
-          '<button type="button" data-modo="salao" aria-pressed="' + !temEscala + '">Todo o horário do estúdio</button>' +
+          '<button type="button" data-modo="salao" aria-pressed="' + !temEscala + '">Todo o horário do salão</button>' +
           '<button type="button" data-modo="escala" aria-pressed="' + temEscala + '">Só em alguns dias</button></div>' +
           '<div class="escala" id="pf-escala"' + (temEscala ? '' : ' hidden') + '>' + DIAS_SEMANA.map(function (d) {
             var e = porDia[d], on = !!e;
@@ -1192,7 +1192,7 @@
         '<div class="bloco"><div class="bloco__t">Agenda no celular <span style="text-transform:none;letter-spacing:0;color:var(--muted)">(opcional)</span></div>' +
           '<label class="f">Gmail do profissional<input class="input" id="pf-gmail" type="email" inputmode="email" autocomplete="off" placeholder="nome@gmail.com" value="' + esc(p.gmail || '') + '"></label>' +
           '<p class="dica">O profissional recebe um convite do Google Agenda e passa a ver os próprios horários no app do celular, com aviso antes de cada cliente. A agenda é só para ver; quem marca e desmarca é o painel.</p></div>') +
-      (nova ? '' : '<label class="check"><input type="checkbox" id="pf-ativo"' + (p.ativo ? ' checked' : '') + '> Atende no estúdio (aparece no site)</label>') +
+      (nova ? '' : '<label class="check"><input type="checkbox" id="pf-ativo"' + (p.ativo ? ' checked' : '') + '> Atende no salão (aparece no site)</label>') +
       '<div id="pf-aviso" aria-live="assertive"></div>' +
       '<div class="pf-botoes">' +
         (nova ? '<button class="btn btn--ghost" type="button" id="pf-ant" hidden>‹ Voltar</button><button class="btn" type="button" id="pf-prox">Próximo ›</button><button class="btn" type="button" id="pf-salvar" hidden>Cadastrar profissional</button>'
@@ -1238,7 +1238,7 @@
     var d = lerFormProf(), nova = !!editandoProf.nova;
     if (n === 1 && nova && d.nome.length < 2) return 'Escreva o nome.';
     if (n === 1 && !d.todas && !d.categorias.length) return 'Toque no que o profissional atende (pode marcar mais de um).';
-    if (n === 2 && d.escala && !d.escala.length) return 'Marque pelo menos um dia de trabalho (ou escolha "Todo o horário do estúdio").';
+    if (n === 2 && d.escala && !d.escala.length) return 'Marque pelo menos um dia de trabalho (ou escolha "Todo o horário do salão").';
     if (n === 2 && d.escala && d.escala.some(function (e) { return !e.ini || !e.fim || e.fim <= e.ini; })) return 'Confira os horários: o fim precisa ser depois do início.';
     if (n === 3 && nova && (!d.usuario || d.senha.length < 6)) return 'Crie o usuário e a senha (mínimo 6 letras ou números). São obrigatórios para entrar no painel.';
     if (n === 3 && !nova && d.senha && d.senha.length < 6) return 'A senha precisa ter pelo menos 6 letras ou números.';
@@ -1281,7 +1281,7 @@
         '<button type="button" data-perfil="Recepção" aria-pressed="true">Recepção<small>Vê a agenda de todas e marca horários</small></button>' +
         '<button type="button" data-perfil="Administrador" aria-pressed="false">Administrador<small>Acesso total, como o titular</small></button>' +
       '</div></div>' +
-      '<label class="f">Nome <small>(quem vai usar, ou "Computador do estúdio")</small><input class="input" id="ac-nome" maxlength="40" autocomplete="off"></label>' +
+      '<label class="f">Nome <small>(quem vai usar, ou "Computador do salão")</small><input class="input" id="ac-nome" maxlength="40" autocomplete="off"></label>' +
       '<div class="linha2"><label class="f">Usuário <small>(sem espaço)</small><input class="input" id="ac-usuario" autocomplete="off" autocapitalize="none" spellcheck="false"></label>' +
         '<div class="com-botao"><label class="f">Senha <small>(mínimo 6)</small><input class="input" id="ac-senha" type="text" autocomplete="off"></label><button class="btn btn--ghost btn--sm" type="button" data-gerar="ac-senha">Gerar</button></div></div>' +
       '<p class="dica">Profissionais não entram aqui: cadastre em <b>+ Cadastrar profissional</b>, que já cria o login.</p>' +
@@ -1309,8 +1309,8 @@
     var b = boasVindas, primeiro = String(b.nome).split(' ')[0];
     var oQue = b.perfil === 'Profissional' ? 'No painel você vê os seus atendimentos, marca o andamento e bloqueia os seus horários.'
       : b.perfil === 'Administrador' ? 'Esse acesso pode tudo no painel (agenda, preços, equipe e senhas).'
-      : 'No painel você vê a agenda do estúdio e marca os horários dos clientes.';
-    var msg = 'Oi, ' + primeiro + '! Este é o seu acesso ao painel do estúdio do Bia Souza 🦷\n\n' +
+      : 'No painel você vê a agenda do salão e marca os horários dos clientes.';
+    var msg = 'Oi, ' + primeiro + '! Este é o seu acesso ao painel do salão do Bia Souza 🦷\n\n' +
       '🔗 ' + CFG.painelUrl + '\n👤 Usuário: ' + b.usuario + '\n🔑 Senha: ' + b.senha + '\n\n' + oQue +
       '\nDica: abra o link no celular e toque em "Adicionar à tela inicial".' +
       (b.gmail ? '\n\n📅 Você também vai receber um convite do Google Agenda no ' + b.gmail + '. Aceite para ver seus horários no app do celular.' : '');

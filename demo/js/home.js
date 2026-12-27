@@ -8,8 +8,8 @@
   /* ---------- Interações de página ---------- */
   const header = $('.header');
   const bar = $('#mobile-bar');
-  const heroLogo = $('.hero__logo');
-  const hero = $('.hero');
+  const heroLogo = $('.topo-u h1');
+  const hero = $('.topo-u');
   const onScroll = () => {
     header.classList.toggle('is-scrolled', window.scrollY > 8);
     // A logo pequena do topo aparece quando a logo grande sai de vista

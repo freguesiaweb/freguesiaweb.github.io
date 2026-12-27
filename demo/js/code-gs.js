@@ -1,6 +1,6 @@
 // Servidor do modelo (apps-script/Code.gs) rodando no navegador, só na demonstração. Gerado por fonte/demo/montar_site.py.
 /**
- * Studio Freguesia — API de agendamento
+ * Urucum Beauty — API de agendamento
  * ------------------------------------------------------------------
  * Este script fica DENTRO da Planilha "Config do Consultório" (Extensões > Apps Script).
  * Arquivos do projeto: Code (este), Setup e MotorAgenda (cópia de site/js/motor-agenda.js).
@@ -52,7 +52,7 @@ function doGet(e) {
         CacheService.getScriptCache().remove(CACHE_KEY);
         return json_({ ok: true, data: 'ok' });
       default:
-        return json_({ ok: true, data: 'API do Studio Freguesia funcionando.' });
+        return json_({ ok: true, data: 'API do Urucum Beauty funcionando.' });
     }
   } catch (err) {
     return json_({ ok: false, error: String(err.message || err) });
@@ -177,7 +177,7 @@ function loadConfig_() {
 
   const out = {
     cfg: {
-      nome: cfg.nome_do_salao || 'Studio Freguesia',
+      nome: cfg.nome_do_salao || 'Urucum Beauty',
       whatsapp: onlyDigits_(cfg.whatsapp),
       endereco: String(cfg.endereco || ''),
       instagram: String(cfg.instagram || ''),

@@ -1,9 +1,9 @@
 // Painel de DEMONSTRAÇÃO da Freguesia: o painel de verdade (Painel.gs) rodando no navegador, sem o Google.
-// Negócio fictício "Studio Freguesia" (salão e barbearia), com clientes fictícios.
+// Negócio fictício "Urucum Beauty" (cabelo, unhas, barbearia e maquiagem), com clientes fictícios.
 // O que a pessoa muda fica SALVO NESTE NAVEGADOR (localStorage): F5, fechar e abrir de novo, e continua lá.
 // "Restaurar exemplo" apaga o que foi salvo e volta aos dados iniciais.
 (function () {
-  const CHAVE = 'freguesia-demo-painel-v2'; // v2: Studio Freguesia, agenda com mais horário livre
+  const CHAVE = 'freguesia-demo-painel-v3'; // v3: Urucum Beauty, com fotos da equipe e descrição dos serviços
   const OFF = -3 * 3600e3;
   const pad = (n) => String(n).padStart(2, '0');
   window.Utilities = {
@@ -52,13 +52,13 @@
   };
   window.Calendar = { Acl: { insert() {}, remove() {} } };
 
-  // ---------- dados iniciais do Studio Freguesia ----------
+  // ---------- dados iniciais da Urucum Beauty ----------
   const PROFS = [['Bia Souza', 'calB', 'Cabelo, Maquiagem'], ['Carla Nunes', 'calC', 'Unhas'], ['Rafael Lima', 'calR', 'Barbearia']];
-  const SERV = [ // [categoria, nome, minutos, preço, profissional]
-    ['Cabelo', 'Corte feminino', 60, 90, 'Bia Souza'], ['Cabelo', 'Escova', 45, 60, 'Bia Souza'], ['Cabelo', 'Coloração', 120, 220, 'Bia Souza'],
-    ['Maquiagem', 'Maquiagem social', 60, 150, 'Bia Souza'],
-    ['Unhas', 'Manicure', 40, 40, 'Carla Nunes'], ['Unhas', 'Pedicure', 50, 45, 'Carla Nunes'], ['Unhas', 'Mão e pé', 90, 80, 'Carla Nunes'],
-    ['Barbearia', 'Corte masculino', 30, 50, 'Rafael Lima'], ['Barbearia', 'Barba', 30, 40, 'Rafael Lima'], ['Barbearia', 'Corte e barba', 60, 85, 'Rafael Lima'],
+  const SERV = [ // [categoria, nome, minutos, preço, profissional, descrição]
+    ['Cabelo', 'Corte feminino', 60, 90, 'Bia Souza', 'Conversa no espelho, lavagem e finalização'], ['Cabelo', 'Escova', 45, 60, 'Bia Souza', 'Lisa ou com movimento'], ['Cabelo', 'Coloração', 120, 220, 'Bia Souza', 'Raiz, mechas ou cor inteira'],
+    ['Maquiagem', 'Maquiagem social', 60, 150, 'Bia Souza', 'Pele leve, feita para durar a festa'],
+    ['Unhas', 'Manicure', 40, 40, 'Carla Nunes', 'Cutícula, lixa e esmalte'], ['Unhas', 'Pedicure', 50, 45, 'Carla Nunes', 'Com escalda-pés'], ['Unhas', 'Mão e pé', 90, 80, 'Carla Nunes', 'Os dois na mesma cadeira'],
+    ['Barbearia', 'Corte masculino', 30, 50, 'Rafael Lima', 'Máquina, tesoura e acabamento na navalha'], ['Barbearia', 'Barba', 30, 40, 'Rafael Lima', 'Toalha quente e desenho pelo rosto'], ['Barbearia', 'Corte e barba', 60, 85, 'Rafael Lima', 'O combo do Rafael'],
   ];
   // nomes e telefones FICTÍCIOS (DDD 11, números que não existem: 9 0000-xxxx)
   const POOL = ['Ana Martins', 'Juliana Rocha', 'Fernanda Lima', 'Patrícia Alves', 'Camila Ribeiro', 'Luana Prado', 'Marina Costa', 'Gabriela Dias',
@@ -103,8 +103,8 @@
     }
     cal('calB').createEvent('🔒 Curso de coloração', at('18:00'), at('19:00'));
     estado.sheets = {
-      'Profissionais': [['h'], ...PROFS.map(([nome, calId, cats]) => [true, nome, cats, calId, '', ''])],
-      'Serviços': [['h'], ...SERV.map(([cat, nome, min, preco]) => [true, cat, nome, '', min, preco, false])],
+      'Profissionais': [['h'], ...PROFS.map(([nome, calId, cats]) => [true, nome, cats, calId, '/demo/img/rosto-' + nome.split(' ')[0].toLowerCase() + '.webp', ''])],
+      'Serviços': [['h'], ...SERV.map(([cat, nome, min, preco, , desc]) => [true, cat, nome, desc, min, preco, false])],
       'Horários': [['h'], ['Segunda', true, '09:00', '19:00', '12:00', '13:00'], ['Terça', true, '09:00', '19:00', '12:00', '13:00'], ['Quarta', true, '09:00', '19:00', '12:00', '13:00'],
         ['Quinta', true, '09:00', '19:00', '12:00', '13:00'], ['Sexta', true, '09:00', '19:00', '12:00', '13:00'], ['Sábado', true, '09:00', '15:00', '', ''], ['Domingo', false, '', '', '', '']],
       'Configurações': [['h'], ['intervalo_entre_horarios_min', 15, ''], ['categorias', 'Cabelo, Maquiagem, Unhas, Barbearia', '']],
@@ -121,7 +121,7 @@
   const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/;
   const reviver = (k, v) => (typeof v === 'string' && ISO.test(v) ? new Date(v) : v);
   let restaurando = false, versao = 0, enviado = '';
-  const SEMENTE = 2; // muda quando os dados iniciais mudam: a demonstração compartilhada antiga é trocada pela nova
+  const SEMENTE = 3; // muda quando os dados iniciais mudam: a demonstração compartilhada antiga é trocada pela nova
   const compartilhado = () => JSON.stringify({ v: 1, semente: SEMENTE, n: estado.n, cals: estado.cals, sheets: estado.sheets });
   function salvar() {
     if (restaurando) return;

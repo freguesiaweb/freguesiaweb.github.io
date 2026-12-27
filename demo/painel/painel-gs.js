@@ -1,19 +1,19 @@
 /**
- * PAINEL DO CONSULTÓRIO — uso interno (recepção / computador do estúdio)
+ * PAINEL DO CONSULTÓRIO — uso interno (recepção / computador do salão)
  * ------------------------------------------------------------------
- * Projeto SEPARADO do site, criado em script.google.com com a conta do estúdio (Gmail do negócio).
+ * Projeto SEPARADO do site, criado em script.google.com com a conta do salão (Gmail do negócio).
  * Implantar como App da Web:  Executar como: Eu  |  Quem pode acessar: Qualquer pessoa
  * A tela fica no GitHub Pages (site/painel/) e conversa com este script por doPost (API JSON).
  * A proteção é o LOGIN: cada pessoa tem usuário e senha (aba "Acessos" da planilha).
  * Sem login, nenhuma função devolve dados.
  *
- * Cole abaixo o ID da planilha "Config do Estúdio"
+ * Cole abaixo o ID da planilha "Config do Salão"
  * (é o trecho do link entre /d/ e /edit).
  */
 const PLANILHA_ID = 'COLE_AQUI_O_ID_DA_PLANILHA_DO_CONSULTORIO'; // ⚠️ preencher na fase do backend
 const SITE_URL = 'https://freguesiaweb.com.br/demo'; // trocar pelo domínio próprio quando existir
 const PAINEL_URL = SITE_URL + '/painel/'; // a tela do painel (GitHub Pages)
-const PREFIXO_AGENDA = 'Agenda Studio Freguesia — '; // igual ao Setup.gs
+const PREFIXO_AGENDA = 'Agenda Urucum Beauty — '; // igual ao Setup.gs
 // Categorias padrão (só valem enquanto a aba Configurações não tiver o item "categorias"; depois, quem manda é a planilha)
 const CATEGORIAS = ['Avaliação', 'Prevenção', 'Tratamentos', 'Outros'];
 
@@ -29,8 +29,8 @@ const DIAS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sáb
 const STATUS = ['Confirmado', 'Em atendimento', 'Concluído', 'Não compareceu', 'Cancelado'];
 const FORMAS = ['Pix', 'Dinheiro', 'Cartão de débito', 'Cartão de crédito'];
 const NOTA = ['Não precisa', 'Solicitada', 'Emitida'];
-const CORES = ['#4f3bd9', '#f06a4b', '#8b46c9', '#1f8a5b', '#b8432a', '#2f5a8b'];
-// Perfis com acesso total (preços, equipe e senhas). O Administrador é o login "adm" do computador do estúdio.
+const CORES = ['#a8452b', '#2f6b4c', '#c98a1e', '#7a4a6d', '#3c6e8f', '#8a5a3c'];
+// Perfis com acesso total (preços, equipe e senhas). O Administrador é o login "adm" do computador do salão.
 const TOTAL = ['Dona', 'Administrador'];
 const PERFIS_ACESSO = ['Administrador', 'Recepção']; // os que a Dona/ADM criam pelo painel (Profissional é pela Equipe)
 const MAX_DIAS_BLOQUEIO = 120;
@@ -41,7 +41,7 @@ function doGet() {
   return HtmlService.createHtmlOutput(
     '<base target="_top"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<div style="font:16px/1.5 system-ui,sans-serif;text-align:center;padding:40px 16px;color:#4d4436">' +
-    '<p>O painel do estúdio mudou de endereço.</p>' +
+    '<p>O painel do salão mudou de endereço.</p>' +
     '<p><a href="' + PAINEL_URL + '" style="display:inline-block;padding:12px 22px;border-radius:999px;background:#0f2a5c;color:#fff;text-decoration:none">Abrir o painel</a></p>' +
     '<p style="font-size:14px;color:#6f6556">Salve o novo endereço: ' + PAINEL_URL + '</p></div>' +
     '<script>try { window.top.location.href = ' + JSON.stringify(PAINEL_URL) + '; } catch (e) {}</script>')
@@ -589,7 +589,7 @@ function criarEncaixe_(d) {
     const agendar = d.tipo === 'agendar';
     if (!dentro && agendar) throw new Error('Esse horário fica fora do horário de trabalho de ' + prof.nome + '. Escolha um dos horários livres ou use a aba Encaixe.');
     if (!dentro && !d.confirmarForaHorario) {
-      return { foraDoHorario: true, mensagem: 'Das ' + d.hora + ' às ' + fmt_(fim, 'HH:mm') + ' fica fora do horário de trabalho de ' + prof.nome + ' (expediente do estúdio ou escala).' };
+      return { foraDoHorario: true, mensagem: 'Das ' + d.hora + ' às ' + fmt_(fim, 'HH:mm') + ' fica fora do horário de trabalho de ' + prof.nome + ' (expediente do salão ou escala).' };
     }
 
     const nomes = servs.map(function (s) { return s.nome; }).join(' + ');
@@ -914,7 +914,7 @@ function trocarProfissional_(atendToken, indice, profId, confirmar) {
     }
     const dentro = janelas_(novo, dia).some(function (j) { return toMin_(passo.ini) >= j[0] && toMin_(passo.fim) <= j[1]; });
     if (!dentro && !confirmar) {
-      return { foraDoHorario: true, mensagem: 'Das ' + passo.ini + ' às ' + passo.fim + ' fica fora do horário de trabalho de ' + novo.nome + ' (expediente do estúdio ou escala).' };
+      return { foraDoHorario: true, mensagem: 'Das ' + passo.ini + ' às ' + passo.fim + ' fica fora do horário de trabalho de ' + novo.nome + ' (expediente do salão ou escala).' };
     }
 
     // Aproveita a descrição do evento antigo (WhatsApp, valor, observação)

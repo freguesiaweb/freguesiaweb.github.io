@@ -144,7 +144,7 @@
     $('.bk-header__title strong').textContent = st.reagendar ? 'Alterar horário' : (servicoUnico() ? 'Agendar horário' : 'Agendar horário');
     $('#passo-label').textContent = `Passo ${i + 1} de ${ativos.length} · ${ativos[i].nome}`;
     $('#progress').style.width = `${((i + 1) / ativos.length) * 100}%`;
-    document.title = `${ativos[i].nome} · Agendar | Studio Freguesia`;
+    document.title = `${ativos[i].nome} · Agendar | Urucum Beauty`;
   }
 
   function setBar(info, label, enabled, onClick) {
@@ -653,7 +653,7 @@ Meu nome: `;
       dates: `${d}T${r.hora.replace(':', '')}00/${d}T${r.fim.replace(':', '')}00`,
       ctz: 'America/Bahia',
       details: r.plano.map((x) => `${x.ini} ${x.servico} (com ${x.prof})`).join('\n') + `\n\nPara ver ou alterar: ${linkGerenciar(r.token)}`,
-      location: C.cfg.endereco || 'Sua cidade - BR',
+      location: C.cfg.endereco || 'Brasília - DF',
     });
     return 'https://calendar.google.com/calendar/render?' + p.toString();
   }
@@ -818,7 +818,11 @@ Meu nome: `;
     }
     const pre = params.get('servico');
     if (pre && C.servicos.some((s) => s.id === pre)) st.servicos = [pre];
+    const quem = C.profissionais.find((p) => p.id === params.get('profissional'));
+    if (quem) C.servicos.filter((s) => atende(quem, s)).forEach((s) => { st.prefs[s.id] = quem.id; });
     if (servicoUnico()) st.servicos = [C.servicos[0].id];
     render();
+    const grupo = quem && [...document.querySelectorAll('.bk-group__title')].find((t) => quem.categorias.includes(t.textContent.trim()));
+    if (grupo) grupo.scrollIntoView({ block: 'center' });
   })();
 })();
