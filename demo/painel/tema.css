@@ -109,8 +109,11 @@ body { padding-bottom: 70px; }
 /* Young Serif só tem um peso: nada de negrito falso nem letras apertadas */
 h1, h2, h3, .login h1, .marca__txt b, .tile b, .sec-t, .dia__label, .login__logo-demo b { font-weight: 400 !important; letter-spacing: -0.01em !important; }
 .login__logo-demo b { font-family: var(--display); }
-.marca svg { width: 30px !important; height: 36px !important; }
-.login__logo-demo svg { width: 44px; height: 52px; }
+/* logo desenhado: nome e símbolo no mesmo vetor */
+.marca svg.u-logo { width: 153px !important; height: 45px !important; flex: none; }
+.marca__txt b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.marca__txt small { border-left: 1px solid var(--line-strong); padding-left: 12px; margin-left: 2px; letter-spacing: 0 !important; text-transform: none !important; font-size: .84rem !important; color: var(--muted) !important; }
+.login__logo-demo svg.u-logo { width: min(260px, 74vw); height: auto; aspect-ratio: 598 / 176; }
 /* números na letra de texto: os da Young Serif são de estilo antigo e "0,00" parece "o,oo" */
 .tile b, .dia__label { font-family: var(--font) !important; font-weight: 600 !important; font-variant-numeric: tabular-nums; }
 .login__logo-demo { margin-top: 26px; }

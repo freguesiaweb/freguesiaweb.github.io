@@ -35,7 +35,7 @@
 :root[data-theme="dark"] .agora-tag, :root[data-theme="dark"] .livres button[aria-pressed=true], :root[data-theme="dark"] .mes__qtd.n3 { color: #1c130d; }
 :root[data-theme="dark"] .livres button.junto[aria-pressed=true], :root[data-theme="dark"] .livres button.junto[aria-pressed=true] small { color: #1c130d; }
 
-:root[data-theme="dark"] { --marca: #e07a50; --semente: #1d2720; }
+:root[data-theme="dark"] { --vagem: #e9efe6; --semente: #ee9069; --letra: #f6efe6; }
 :root[data-theme="dark"] .bloq .card__status { background: rgba(20,27,22,.6); color: var(--ink-2); }
 
 @media (prefers-color-scheme: dark) {
@@ -76,7 +76,7 @@
 :root:not([data-theme="light"]) .agora-tag, :root:not([data-theme="light"]) .livres button[aria-pressed=true], :root:not([data-theme="light"]) .mes__qtd.n3 { color: #1c130d; }
 :root:not([data-theme="light"]) .livres button.junto[aria-pressed=true], :root:not([data-theme="light"]) .livres button.junto[aria-pressed=true] small { color: #1c130d; }
 
-:root:not([data-theme="light"]) { --marca: #e07a50; --semente: #1d2720; }
+:root:not([data-theme="light"]) { --vagem: #e9efe6; --semente: #ee9069; --letra: #f6efe6; }
 :root:not([data-theme="light"]) .bloq .card__status { background: rgba(20,27,22,.6); color: var(--ink-2); }
 
 }
