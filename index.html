@@ -244,7 +244,7 @@ nav.menu a:hover { color: var(--ink); }
 .luz-cel { position: absolute; z-index: 0; width: 880px; height: 880px; max-width: 190vw; left: 50%; top: 44%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgb(var(--l1)) 0%, rgba(var(--l2), .85) 20%, rgba(var(--l2), .5) 33%, rgba(var(--l2), .2) 48%, rgba(var(--l2), .06) 60%, transparent 70%); filter: blur(10px); transition: translate .6s var(--ease-out); opacity: var(--luz, .92); animation: acende 1.6s var(--ease-out) .5s both, respira 5s ease-in-out 2.1s infinite; pointer-events: none; }
 :root[data-theme="dark"] .luz-cel { --luz: 1; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .luz-cel { --luz: 1; } }
-.palco { --l1: 84, 58, 214; --l2: 58, 36, 178; --rc: 196, 184, 255; --rs: 66, 40, 190; }
+.palco { --w: 290px; --l1: 84, 58, 214; --l2: 58, 36, 178; --rc: 196, 184, 255; --rs: 66, 40, 190; }
 :root[data-theme="dark"] .palco { --l1: 255, 160, 120; --l2: 240, 106, 75; --rc: 255, 230, 210; --rs: 255, 120, 80; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .palco { --l1: 255, 160, 120; --l2: 240, 106, 75; --rc: 255, 230, 210; --rs: 255, 120, 80; } }
 .raio { position: absolute; z-index: 1; left: 50%; top: 30%; pointer-events: none; transform: translate(-50%, -50%); mix-blend-mode: screen; transition: translate .5s var(--ease-out); }
@@ -259,14 +259,15 @@ nav.menu a:hover { color: var(--ink); }
 @keyframes corta { 0% { opacity: 0; transform: translate(-50%, -50%) scaleX(0); } 40% { opacity: 1; } }
 @keyframes brilha { 50% { opacity: .55; transform: translate(-50%, -50%) scaleX(.85); } }
 @keyframes respira { 50% { transform: translate(-50%, -50%) scale(1.07); } }
-.cartao-flut { position: absolute; z-index: 4; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 12px 14px; display: grid; gap: 3px; font-size: .84rem; transition: opacity .35s ease, transform .45s var(--ease-out); }
-.cartao-flut .label { color: var(--muted); font-size: .6rem; }
+/* pop-ups na proporção do celular (--w): encolhem junto com ele em tela baixa */
+.cartao-flut { position: absolute; z-index: 4; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: calc(var(--w) * .05); box-shadow: var(--shadow); padding: calc(var(--w) * .036) calc(var(--w) * .042); display: grid; gap: 2px; font-size: calc(var(--w) * .042); line-height: 1.35; transition: opacity .35s ease, transform .45s var(--ease-out); }
+.cartao-flut .label { color: var(--muted); font-size: calc(var(--w) * .031); }
 .palco:hover .cartao-flut { opacity: 0; transform: translateY(10px) scale(.97); }
-.cf-agenda { top: 40%; left: 0; grid-template-columns: 32px 1fr; align-items: center; gap: 10px; width: 228px; }
-.cf-agenda i { width: 32px; height: 32px; border-radius: 10px; background: var(--grad); display: grid; place-items: center; color: #fff; font-style: normal; font-weight: 800; }
-.cf-agenda b { display: block; font-size: .88rem; }
-.cf-caixa { bottom: 18%; right: 0; width: 190px; }
-.cf-caixa b { font: 800 1.5rem/1 var(--font-display); letter-spacing: -0.04em; }
+.cf-agenda { top: 40%; left: calc(50% - var(--w) * .86); grid-template-columns: calc(var(--w) * .1) 1fr; align-items: center; gap: calc(var(--w) * .034); width: calc(var(--w) * .68); }
+.cf-agenda i { width: calc(var(--w) * .1); height: calc(var(--w) * .1); border-radius: calc(var(--w) * .032); background: var(--grad); display: grid; place-items: center; color: #fff; font-style: normal; font-weight: 800; }
+.cf-agenda b { display: block; font-size: calc(var(--w) * .046); }
+.cf-caixa { bottom: 18%; right: calc(50% - var(--w) * .86); width: calc(var(--w) * .54); }
+.cf-caixa b { font: 800 calc(var(--w) * .074)/1.05 var(--font-display); letter-spacing: -0.04em; }
 .cf-caixa small { color: var(--ok); font-weight: 700; }
 .passo-hero { display: flex; justify-content: center; gap: 4px; flex-wrap: wrap; position: relative; z-index: 2; }
 .passo-hero span { white-space: nowrap; font-size: .76rem; color: var(--muted); padding: 4px 10px; border-radius: 999px; border: 1px solid transparent; transition: color .2s ease, border-color .2s ease, background-color .2s ease; }
@@ -294,7 +295,7 @@ nav.menu a:hover { color: var(--ink); }
 @media (min-width: 961px) {
   .hero { min-height: calc(100svh - 140px); }
   .hero h1 { font-size: clamp(2.7rem, min(6.8vw, 9.4svh), 5.4rem); }
-  .palco .heroi, .heroi { --w: clamp(200px, calc((100svh - 300px) / 2.1), 290px); }
+  .palco, .palco .heroi, .heroi { --w: clamp(200px, calc((100svh - 300px) / 2.1), 290px); }
 }
 @media (min-width: 961px) and (max-height: 860px) {
   .hero { padding-block: 20px; gap: 24px; }
@@ -1101,9 +1102,51 @@ html[data-promo="fim"] .cp-impl { background: rgba(255,255,255,.04); border-colo
 html[data-promo="fim"] .cp-impl b { color: #fff; }
 html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-promo="fim"] .cp-chip-tempo, html[data-promo="fim"] .cp-barra .tempo { display: none !important; }
 
-.enfeite .pr.troca-tacas { background-image: url(/img/natal/tacas.webp) !important; aspect-ratio: 1; }
-@media (min-width: 960px) { .en-hero .pr.troca-tacas { left: -112px; bottom: 58px; width: 220px; } }
-@media (min-width: 1100px) { .enfeite .pr.troca-relogio { background-image: url(/img/natal/relogio.webp) !important; aspect-ratio: 1; } }
+
+/* ================= fim de ano, 2ª rodada (Gabriel, 27/12/2026) ================= */
+/* topo, computador: tudo na medida do celular (--w). Esquerda, de cima para baixo: bola dourada, pop-up, taças. Direita: bola vermelha, pop-up. */
+.en-hero .tc { background: url(/img/natal/tacas.webp) no-repeat center bottom / contain; aspect-ratio: 530 / 640; }
+@media (min-width: 960px) {
+  .en-hero .tc { width: calc(var(--w) * .84); left: calc(50% - var(--w) * 1.27); bottom: 74px; }
+  .en-hero .bd-l { width: calc(var(--w) * .34); top: -250px; left: calc(50% - var(--w) * .98); translate: var(--px, 0) calc(var(--py, 0px) - var(--w) * .16); }
+  .en-hero .bv-l { width: calc(var(--w) * .56); left: calc(50% + var(--w) * .46); right: auto; }
+  html[data-promo="natal"] .cf-agenda { top: 27%; left: calc(50% - var(--w) * 1.02); }
+  html[data-promo="natal"] .cf-caixa { bottom: 21%; }
+}
+@media (max-width: 959px) { .en-hero .tc { width: 128px; left: -10px; bottom: 58px; } }
+
+/* varal de luzes no alto dos Trabalhos, de ponta a ponta da tela */
+#trabalhos, #equipe { position: relative; }
+.varal { left: calc(50% - 50vw); width: 100vw; top: 4px; height: 84px; color: #6d5a3a; overflow: hidden; }
+.varal svg { position: absolute; inset: 0; width: 100%; height: 60px; opacity: .55; }
+.varal i { position: absolute; width: 12px; height: 17px; margin: 1px 0 0 -6px; border-radius: 48% 48% 50% 50% / 38% 38% 62% 62%; background: radial-gradient(circle at 50% 62%, #fffbe6 0 18%, #ffd777 46%, #e79a2c 100%); box-shadow: 0 0 14px 4px rgba(255,190,80,.5), 0 0 34px 10px rgba(255,170,60,.2); animation: luz-varal 3.6s ease-in-out calc(var(--k) * -.73s) infinite; }
+.varal i::before { content: ""; position: absolute; left: 3px; top: -4px; width: 6px; height: 6px; border-radius: 2px 2px 1px 1px; background: #4b3f2b; }
+.varal i:nth-of-type(4n+2) { background: radial-gradient(circle at 50% 62%, #ffe9e0 0 16%, #e2554a 50%, #a81f25 100%); box-shadow: 0 0 14px 4px rgba(226,70,60,.4), 0 0 34px 10px rgba(226,70,60,.16); }
+@keyframes luz-varal { 50% { opacity: .55; } }
+@media (max-width: 700px) { .varal { top: -8px; } .varal i:nth-of-type(even) { display: none; } }
+
+/* Como funciona: relógio e fogos dourados */
+#como-funciona .cab { position: relative; flex-wrap: nowrap; }
+.virada { margin-top: 12px; font-size: 1.05rem; font-weight: 600; color: var(--muted); }
+#como-funciona { position: relative; }
+/* fica no vazio à direita da linha do tempo */
+html[data-promo="natal"] .relogio { position: absolute; right: -24px; top: 34px; width: 300px; height: 318px; }
+@media (min-width: 701px) and (max-width: 1199px) { html[data-promo="natal"] .relogio { right: 0; width: 190px; height: 200px; top: -70px; } }
+.relogio i { position: absolute; inset: 0; z-index: 1; background: url(/img/natal/relogio.webp) no-repeat center bottom / contain; filter: drop-shadow(0 14px 16px rgba(70,40,20,.2)); }
+.relogio canvas { position: absolute; left: 50%; top: 44%; width: 860px; height: 620px; max-width: 100vw; translate: -50% -50%; }
+@media (max-width: 700px) {
+  html[data-promo="natal"] .relogio { position: relative; flex: none; top: 0; width: 112px; height: 116px; align-self: center; }
+  .relogio canvas { width: 340px; height: 300px; translate: -68% -50%; }
+}
+/* Equipe: ramo pela esquerda em tela larga; nas outras, no canto direito, acima do texto */
+#equipe > :not(.enfeite) { position: relative; z-index: 1; }
+html[data-promo="natal"] #equipe .en-lado { display: block; position: absolute; inset: 0; z-index: 0; }
+#equipe .en-lado .ga { position: absolute; display: block; aspect-ratio: 540 / 380; background-repeat: no-repeat; background-size: contain; width: clamp(240px, 17vw, 420px) !important; }
+@media (max-width: 1599px) { #equipe .en-lado .ga { left: auto !important; right: calc(50% - 50vw - 14px); top: -96px !important; width: clamp(190px, 21vw, 300px) !important; scale: -1 1; } }
+@media (min-width: 701px) and (max-width: 1099px) { #equipe .en-lado .ga { width: 150px !important; top: -52px !important; } }
+@media (max-width: 700px) { #equipe .en-lado .ga { width: 176px !important; top: -58px !important; } }
+@media (prefers-reduced-motion: reduce) { .varal i { animation: none; } }
+
 </style>
 </head>
 <body>
@@ -1147,7 +1190,7 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
         <div class="fatos"><div><b>7 dias</b><span>do briefing ao site no ar</span></div><div><b>24 h</b><span>agenda aberta</span></div><div><b>R$ 79</b><span>por mês</span></div></div>
       </div>
       <div class="palco" id="palco">
-        <span class="enfeite natal en-hero" aria-hidden="true"><i class="bl bv-l" data-par="1.1"></i><i class="bl bd-l" data-par=".7"></i><i class="pr troca-tacas" data-par="1"></i></span>
+        <span class="enfeite natal en-hero" aria-hidden="true"><i class="bl bv-l" data-par="1.1"></i><i class="bl bd-l" data-par=".7"></i><i class="tc" data-par=".6"></i></span>
         <span class="luz-cel" aria-hidden="true"></span>
         <span class="raio v" aria-hidden="true"></span><span class="raio n" aria-hidden="true"></span><span class="raio h" aria-hidden="true"></span><span class="raio a" aria-hidden="true"></span><span class="raio b" aria-hidden="true"></span>
         <div class="cartao-flut cf-agenda" aria-hidden="true"><i>+</i><div><span class="label">Agora</span><b>Novo agendamento</b><span>Consulta de avaliação · ter, 9h</span></div></div>
@@ -1160,7 +1203,7 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
 
     <div class="wrap manifesto"><p id="manifesto">Enquanto você atende, seu cliente marca o próximo horário pelo celular.</p></div>
 
-    <section class="bloco wrap" id="trabalhos">
+    <section class="bloco wrap" id="trabalhos"><span class="enfeite natal varal" aria-hidden="true"><svg viewBox="0 0 300 60" preserveAspectRatio="none"><path d="M0 10Q50 78 100 10Q150 78 200 10Q250 78 300 10" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><i style="left:3.85%;top:24px;--k:0"></i><i style="left:11.54%;top:41px;--k:1"></i><i style="left:19.23%;top:43px;--k:2"></i><i style="left:26.92%;top:31px;--k:3"></i><i style="left:34.62%;top:15px;--k:4"></i><i style="left:42.31%;top:37px;--k:5"></i><i style="left:50.00%;top:44px;--k:6"></i><i style="left:57.69%;top:37px;--k:7"></i><i style="left:65.38%;top:15px;--k:8"></i><i style="left:73.08%;top:31px;--k:9"></i><i style="left:80.77%;top:43px;--k:10"></i><i style="left:88.46%;top:41px;--k:11"></i><i style="left:96.15%;top:24px;--k:12"></i></span>
       <div class="cab"><div><span class="label">Trabalhos</span><h2>O que já fizemos.</h2></div><p>Abra um projeto para ver o site inteiro, o caminho do cliente e o painel.</p></div>
       <div class="blocos">
         <a class="bloco-t" href="#trabalho-elainy">
@@ -1184,7 +1227,7 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
     </section>
 
     <section class="bloco wrap" id="como-funciona">
-      <div class="cab"><div><span class="label">Como funciona o PlanUp</span><h2>Do briefing ao site no ar.</h2></div></div>
+      <div class="cab"><div><span class="label">Como funciona o PlanUp</span><h2>Do briefing ao site no ar.</h2><p class="so-promo virada">Feche agora e comece 2027 com a agenda online no ar.</p></div><span class="enfeite natal relogio" aria-hidden="true"><canvas></canvas><i></i></span></div>
       <div class="tempo" id="tempo">
         <span class="enche" id="enche"></span>
         <div class="marco ativo"><span class="n">1</span><div><b>Briefing e contrato</b><p>Entendemos o seu negócio e firmamos plano e prazo por escrito.</p></div><span class="quando">Dia 0</span></div>
@@ -1195,7 +1238,7 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
       </div>
     </section>
 
-    <section class="bloco wrap" id="equipe">
+    <section class="bloco wrap" id="equipe"><span class="enfeite natal en-lado" aria-hidden="true"><i class="ga borda" data-par="0.5" style="left:calc(50% - 50vw + -14px);top:-30px;width:400px"></i></span>
       <div class="cab"><div><span class="label">Equipe</span><h2>Quem faz.</h2></div><p>Toque em alguém para conhecer a história.</p></div>
       <div class="equipe">
         <button class="pessoa" type="button" data-p="gabriel"><div class="foto-p"><img src="img/equipe-2.webp" alt="Gabriel Veras" loading="lazy" width="560" height="700"><span class="ver">Conhecer →</span><span class="faixa"></span></div><span class="papel">Fundador · Gestor de Produtos · UI/UX</span><b>Gabriel Veras</b><span class="curto">Desenha os sites e o caminho do cliente.</span></button>
@@ -1269,7 +1312,7 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
   </section>
 
   <div class="wrap">
-    <section class="bloco" id="duvidas"><span class="enfeite natal en-lado" aria-hidden="true"><i class="pr grande troca-relogio meio" data-par="0.6" style="left:calc(50% + -566px);top:336px;width:360px"></i></span>
+    <section class="bloco" id="duvidas"><span class="enfeite natal en-lado" aria-hidden="true"><i class="pr grande meio" data-par="0.6" style="left:calc(50% + -566px);top:336px;width:360px"></i></span>
       <div class="faq-grade">
         <div class="lado"><span class="label">Dúvidas</span><h2>Perguntas de quem vai contratar.</h2><p>Não achou a sua? <a href="https://wa.me/5561995078697?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Freguesia%20e%20quero%20um%20site%20com%20agenda%20online%20para%20o%20meu%20neg%C3%B3cio.%20Podemos%20agendar%20uma%20reuni%C3%A3o%3F" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600">Chame no WhatsApp.</a></p></div>
         <div class="faq" id="faq">
@@ -1933,6 +1976,7 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
   var x = faixa && faixa.querySelector('.pf-x');
   if (x) x.addEventListener('click', function () { faixa.hidden = true; try { sessionStorage.setItem(FECHOU, '1'); } catch (e) {} });
   parallax();
+  fogos();
   // [data-promo-conta]: caixas do cronômetro. [data-promo-resta]: o mesmo tempo em texto curto ("13d 11h"), usado no /comecar.
   var caixas = document.querySelectorAll('[data-promo-conta]'), restos = document.querySelectorAll('[data-promo-resta]');
   if (!caixas.length && !restos.length) return;
@@ -1982,6 +2026,31 @@ html[data-promo="fim"] .cp-aviso, html[data-promo="fim"] .cp-oferta, html[data-p
     addEventListener('scroll', pede, { passive: true });
     pede();
     balanco();
+  }
+
+  // Fogos dourados atrás do relógio ("Como funciona"): uma vez, quando ele aparece na tela. Depois o desenho para de rodar.
+  function fogos() {
+    var c = document.querySelector('.relogio canvas');
+    if (!c || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var ob = new IntersectionObserver(function (e) { if (!e[0].isIntersecting) return; ob.disconnect(); solta(); }, { threshold: .9 });
+    ob.observe(c.parentNode);
+    function solta() {
+      var W = c.offsetWidth, H = c.offsetHeight, d = Math.min(2, devicePixelRatio || 1), g = c.getContext('2d'), ps = [], t0 = performance.now(), ant = t0;
+      c.width = W * d; c.height = H * d; g.scale(d, d); g.lineCap = 'round';
+      var CORES = ['#e9b44c', '#f6d58a', '#d98a2b', '#d6453e'];
+      var tiros = [[0, .24, .34], [380, .76, .26], [820, .5, .16], [1400, .16, .6], [1750, .84, .56], [2300, .34, .2], [2500, .68, .2]];
+      function estoura(x, y) { for (var k = 0, n = 46; k < n; k++) { var a = k / n * 6.283 + Math.random() * .1, v = (W < 400 ? 62 : 105) * (.45 + Math.random() * .75); ps.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, v: 1, q: .55 + Math.random() * .4, c: CORES[(Math.random() * 4.4 | 0) % 4] }); } }
+      (function passo(t) {
+        var dt = Math.min(.04, Math.max(0, (t - ant) / 1000)); ant = t; g.clearRect(0, 0, W, H);
+        while (tiros.length && t - t0 >= tiros[0][0]) { var s = tiros.shift(); estoura(s[1] * W, s[2] * H); }
+        ps = ps.filter(function (p) { return p.v > 0; });
+        ps.forEach(function (p) {
+          p.v -= dt * p.q; p.vx *= 1 - 1.5 * dt; p.vy = p.vy * (1 - 1.5 * dt) + 38 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+          g.globalAlpha = Math.max(0, p.v); g.strokeStyle = p.c; g.lineWidth = 2; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * .09, p.y - p.vy * .09); g.stroke();
+        });
+        if (tiros.length || ps.length) requestAnimationFrame(passo); else g.clearRect(0, 0, W, H);
+      })(t0);
+    }
   }
 
   // As bolas penduradas do topo balançam mais quando a página rola, como um pêndulo, e voltam devagar.
